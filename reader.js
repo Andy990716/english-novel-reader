@@ -212,7 +212,7 @@
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     list = window.NOVEL_CATALOG || [];
     if (!list.some(item => item.id === Number(state.chapter))) state.chapter = list[0]?.id || 1;
-    $('countLabel').textContent = list.length + ' chapters';
+    $('countLabel').textContent = list.length + (list.length === 1 ? ' chapter' : ' chapters');
     list.forEach(chapter => {
       const option = make('option', '', 'Chapter ' + chapter.id); option.value = chapter.id;
       $('chapterSelect').append(option);

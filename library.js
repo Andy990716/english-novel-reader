@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   const book = document.documentElement.dataset.book;
+  const homeTitle = document.title;
   const key = book ? 'novel-reader-bookmarks-v1-' + book : 'novel-reader-bookmarks-v1';
   const $ = id => document.getElementById(id);
   let bookmarks = [], lastRoute = '';
@@ -79,7 +80,7 @@
     const query = $('chapterSearch').value.trim().toLocaleLowerCase();
     const chapters = list.filter(ch => (ch.id + ' ' + ch.title + ' chapter ' + ch.id + ' 第' + ch.id + '章').toLocaleLowerCase().includes(query));
     $('homeContents').replaceChildren();
-    $('chapterCount').textContent = list.length + ' chapters';
+    $('chapterCount').textContent = list.length + (list.length === 1 ? ' chapter' : ' chapters');
     $('searchStatus').textContent = query ? '找到 ' + chapters.length + ' 個章節' : '';
     if (!chapters.length) $('homeContents').append(make('p', 'empty-state', '沒有符合的章節，試試其他標題或編號。'));
     chapters.forEach(chapter => {
@@ -115,7 +116,7 @@
     window.NovelReader.leave();
     $('libraryHome').hidden = false; $('readingView').hidden = true;
     $('progress').style.width = '0%';
-    document.title = '我的遊戲角色有問題！ · English Reader';
+    document.title = homeTitle;
     renderContents(); renderBookmarks();
     if (match) { history.replaceState(null, '', '#home'); window.NovelReader.notice('這個章節還沒上線，請從目錄選擇。'); }
     const target = hash === '#contents' ? $('contents') : hash === '#bookmarks' ? $('bookmarks') : $('libraryHome');

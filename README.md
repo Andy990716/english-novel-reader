@@ -1,6 +1,6 @@
-# My Game Character Has a Problem! — English Reader
+# English Novel Reader
 
-Mobile-friendly English-language reading practice site for the novel, with chapters 1–4, bilingual Key Vocabulary lists, chapter navigation, font-size controls, dark mode, and progress saved in your browser.
+Mobile-friendly English reading practice for *Wait, They’re All Real?* (Chapter 1) and *I Really Didn’t Mean to Control Them!* (Chapters 1–4). Each book has its own reading progress and bookmarks, with bilingual vocabulary and display controls.
 
 ## Publish with GitHub Pages
 

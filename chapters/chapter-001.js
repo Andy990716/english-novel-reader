@@ -1,1 +1,139 @@
-window.NovelReader.registerChapter({"id":1,"title":"I’m a Tutorial Mob","parts":[{"title":"Part 1 — The Wager on the Pier","paragraphs":["“Run! Run faster!”","“Shi Le!”","“Heads up! The scythe’s about to fly!”","On a lonely island in the pitch-black sea, a massive prison loomed over the rocks. On the pier beside it, a square-faced guard stood in front of a crowd of his fellow guards, spinning a scythe in his hand and laughing as he shouted at the figure ahead.","That figure was a black-haired boy named Shi Le, a helmet strapped to his head, sprinting down the pier for all he was worth.","Every few steps, Shi Le glanced back. The cold gleam of the scythe sent a trickle of sweat down his spine.","“The right hand! You’d better take his right hand!”","“Hey, Young Master Shi is the former deputy warden’s son, remember? If he loses his right hand, who’s going to scrub the toilets and mind the storeroom? You?”","“Watch this. I’m betting on the right leg!”","The guards watched the running boy with a feverish light in their eyes. They were gambling on which part of his body the scythe would hit.","Without warning, the scythe left the guard’s hand. Shi Le saw it coming, twisted sideways, and dropped to the ground in a heap. The hurled blade tore through his sleeve, whistled past him by a hair, and buried itself in the planks of the pier.","“Damn it, not even a scratch! What a useless idiot you are!”","The guard standing next to the square-faced one cursed him out for the miss, then dug a few coins from his pocket and tossed them to the others. Some of the men grumbled, some laughed, and so the game of life and death came to its close.","Having cheated death, Shi Le sat on the ground, panting. He had just brushed against his own end, yet his face was perfectly calm.","His deep brown eyes followed the guards squabbling in the distance as though he were watching a pack of corpses."],"vocab":["loom (v.) 聳立、隱約逼近","gleam (n.) 閃光","feverish (adj.) 狂熱的、亢奮的","in a heap 癱倒成一團","whistle past 呼嘯而過","by a hair 差一點點、險些","cheat death 逃過一死","squabble (v.) 為小事爭吵"]},{"title":"Part 2 — A Transmigrator in a Dead Game","paragraphs":["Shi Le knew that these guards had three to five days left to live, at most.","The reason was simple: he was a transmigrator.","And the place he had transmigrated into was a mobile gacha game whose servers had already been shut down.","It had been a fairly niche title, but its distinctive art style had won it a loyal following. Shi Le had been one of them.","Before crossing over, he had never been a mobile gamer. He had even looked down on mobile games in general. But the character art in this one had matched his tastes so perfectly that the lower house of his mind had immediately passed a motion: Start playing.","From then on, he had sunk a fortune into the game and collected every single character. He owned every official setting book, art book, and piece of merchandise without missing a single one. He knew each character’s background and likes and dislikes inside out.","Unfortunately, apart from the art, the game had nothing going for it, and in the end it had shut down in miserable fashion. Shi Le had played right up to the last moment. The instant the servers went dark, before he had even closed his eyes, he had been pulled into this world in the flesh.","He had taken the place of a character who already existed, inheriting that person’s memories and identity, and had become a prison guard. But a guard was neither the protagonist nor a major gacha character. He was just a “mob,” a throwaway enemy used at the start of the game to demonstrate how it played.","The kind of nobody who gets kicked to death by the side of the road."],"vocab":["transmigrator (n.) 穿越者（網文常見譯法）","niche (adj.) 小眾的","loyal following 忠實的支持者群","look down on 瞧不起","sink a fortune into 在…上砸下大筆金錢","inside out 瞭如指掌","shut down (phr. v.) 停止營運、關閉","mob (n.) 遊戲中的雜兵、小怪"]},{"title":"Part 3 — The Game’s Opening","paragraphs":["The place where Shi Le lived was called Black Sea Prison, a prison on a lonely island. It was also where the game’s “protagonist,” the character the player controls, would appear.","According to the game’s lore, the protagonist was the last descendant of a lost civilization, buried beneath the island together with that vanished age. The current warden had learned that a lost civilization lay underground and had ordered the inmates to start digging.","Shi Le recalled the game’s opening scene: the protagonist wakes amid a clamor of voices, then sees the female character who serves as the game’s icon standing before the player, her clothes torn to shreds.","Six years had passed since that opening storyline, but Shi Le still remembered it vividly. He had always loved the hazy beauty of the “heavily damaged” state, with half a garment draped over her, hiding and revealing at the same time. That CG was what had convinced him the game was worth sticking with, and he had kept playing ever since.","After the CG came the usual routine: the protagonist is woken up, helps the heroine, and the mobile game’s “gameplay systems” load in. Then, during the tutorial, the protagonist’s party kicked Shi Le and the other guards to death in one blow.","Except for the boss warden, who escaped and would later become a pullable character, every guard and prisoner was toast.","Judging by the progress of the dig, the protagonist would be unearthed in three to five days at most. That was also how long the guards had left to live.","Knowing all this, Shi Le had wanted to run from the moment he arrived. But the island was a place where people could come in but never go out, so he had never found a chance to leave.","Today, however, was different."],"vocab":["lore (n.) 背景設定、傳說","descendant (n.) 後裔","vanished (adj.) 消失的","clamor (n.) 嘈雜喧鬧","torn to shreds 被撕成碎片","vivid (adj.) 鮮明的","routine (n.) 老套流程、例行公事","unearth (v.) 挖出、發掘","toast (slang) 完蛋了"]},{"title":"Part 4 — The Escape Plan","paragraphs":["Shi Le looked out over the sea and saw an enormous ship making its way toward the prison’s harbor.","It was the prisoner transport. It also brought supplies for the prison, and two of them came each month. This was the first of the month; the second would arrive in three days.","That ship was his target. It was his chance to escape.","“Damn it! Hurry up and bring my scythe over here, you useless pest! The ship’s almost in!”","The square-faced guard, who had just been chewed out and didn’t dare answer back, roared at Shi Le instead.","Shi Le looked away from the ship, pulled the scythe out of the planks, and walked over to him.","The man had once been the original owner’s lackey, fawning over him at every turn because the original’s father was a deputy warden. But when the underground civilization was discovered, the father had demanded that the information be passed up to his superiors, and the warden had quietly killed him. No one knew this. It was written only in the warden’s personal storyline, which was how Shi Le knew.","With his deputy-warden father gone, the original owner’s standing had naturally collapsed, and the guards who used to flatter him had shown their true colors. The square-faced guard, who used to call him “brother” at every turn, was now the most eager of all to bully him. He had also dumped most of the prison’s dirty, grueling chores on Shi Le, like scrubbing toilets and washing dishes.","But Shi Le was glad of it. Thanks to those chores, he had been able to prepare for today.","After unloading prisoners and supplies, the transport ship didn’t leave right away. It stayed to restock for the voyage, and sometimes it carried back inmates who had served their sentences. One of the things it needed was fresh water.","Over the past few days, Shi Le had secretly rigged a hidden compartment inside several water barrels, big enough to hold him. When the time came, he would only have to climb into a barrel, be smuggled aboard without anyone noticing, and leave this godforsaken place behind."],"vocab":["harbor (n.) 港口","chew out 狠狠責罵","lackey (n.) 跟班、走狗","fawn over 巴結、諂媚","show one’s true colors 露出真面目","dump … on 把（苦差事）推給…","grueling (adj.) 累垮人的","restock (v.) 補充存貨","smuggle (v.) 偷運","godforsaken (adj.) 荒涼破敗、鳥不生蛋的"]},{"title":"Part 5 — Two Regrets","paragraphs":["Still, even if he could get away, Shi Le felt there were two things to regret.","The first was that he wouldn’t get to see the girl from the CG make her entrance. He remembered her name: Qiu Qianluo. A red-eyed girl with long silver hair, always dressed in a gold-and-white uniform, a snug white skirt, and white stockings. Her face was naturally alluring, yet forever expressionless, and she gave off an aloof, sacred air, like the silver moon hanging in the sky. Her in-game title was Radiant Silver Moon.","How would she appear? Would she descend in the moonlight before everyone’s eyes? That would certainly suit her, like a moon fairy visiting the mortal world.","But the thought that meeting her would likely cost him his own life made Shi Le give it up.","“Quit dawdling, you useless lump!”","While Shi Le was thinking about Qiu Qianluo, the square-faced guard snatched the scythe out of his hand and planted a boot in his backside.","Caught off guard, Shi Le stumbled and almost went into the sea. He scrambled to steady himself but still lost his balance and fell on the ground, and the guards burst out laughing.","From the ground, Shi Le coldly swept his gaze over all of it.","The second regret was that he couldn’t kill these bastards with his own hands.","Should he at least take out the square-faced one before leaving?","He mulled it over, but as the transport ship docked at the pier, he shelved the idea for now. Getting out came first. He mustn’t tip them off."],"vocab":["regret (n.) 遺憾","alluring (adj.) 迷人的、誘人的","aloof (adj.) 冷淡疏離的","descend (v.) 降臨、下來","dawdle (v.) 磨蹭、拖拖拉拉","catch off guard 使措手不及","stumble (v.) 踉蹌","sweep one’s gaze over 掃視","mull over 反覆思量","tip off 通風報信、打草驚蛇"]},{"title":"Part 6 — The Woman in the Hold","paragraphs":["Shi Le stood up, enveloped in a huge shadow.","He lifted his head. A colossal vessel that took up half the harbor lay alongside the shore, and the sailors thronging its deck made a thunderous, synchronized racket just by walking.","Shi Le let out a breath of relief. The bigger the ship and the more people aboard, the easier it would be to hide.","Another deputy warden at the head of the group greeted the captain and took the prisoner roster and supply list, and then everyone got to work. The sailors mostly hauled food and medicine, while the guards took charge of the prisoners.","Shi Le walked toward a prisoner who was bound tightly in a cell in the hold. Beneath the filthy prison garb, the figure was a woman’s.","That surprised him. This was the first female prisoner he had seen since crossing over. It wasn’t that the prison had none. But the warden, in her hunt for the civilization’s relics, had killed one of the three deputy wardens, and the site she had chosen to dig was the block of cells where the female prisoners lived, women who ate plenty but had little strength for digging.","As for the women in those cells…","By the time Shi Le arrived, their bodies on the seabed had probably already become homes for fish.","He sighed inwardly. Once the transport ship left, this woman would probably be thrown into the sea as well.","Shi Le crouched down and untied the rope that bound her to the bars of the cage. The instant his fingers touched her arm, two lines of text popped up before his eyes.","【Radiant Silver Moon unlocked】","【Sensing a Dark Wish from Radiant Silver Moon】","【Dark Wish loading……】","Shi Le was stunned by the sudden text, but he quickly realized what it was.","He remembered this: the Dark Wish system. In the game, you tapped the heart above a character’s chibi sprite on the base-building screen, and a mischievous wish would appear. If you picked the right option and fulfilled it, the character gave you a reward. The rewards were mostly stamina and gacha resources, plus a few meager pittances. An S-rank Dark Wish paid out a tenth of a pull. A character could generate piles of wishes at different ranks every day, but you could only complete three of them. It was the developers’ classic way of forcing daily logins while squeezing your resources.","Still, calling them “dark” was a stretch. The developers had really just wanted to add some cute contrast to the characters, so the wishes were more like inner thoughts, and most weren’t dark at all.","Shi Le hadn’t expected this thing to cross over with him.","But what shook him far more was the name on the screen.","Qiu Qianluo is here?!","No, that can’t be right! The protagonist hasn’t even been dug up yet. And a woman that striking would be spotted at a glance if she showed up…","Shi Le looked at the woman beside him, his expression grave, as if something had come back to him.","She had long black hair and a plain face covered in mud. Her whole body was trembling, frail and pitiful.","He dimly remembered that it was the first Qixi festival after the game launched, and the developers had made a special Qixi story for the characters. In one character’s story, she goes shopping with the player, in other words, a date. But the story said that her looks were so striking she would cause a commotion the moment she stepped outside, so she disguised herself for the player’s sake.","That outfit had appeared only once, so Shi Le had little memory of it.","But thinking carefully, he realized the disguise was black hair, brown eyes, and an unremarkable face.","Exactly like the woman in front of him.","And the character’s name was… Qiu Qianluo.","“She’s Qiu Qianluo!”"],"vocab":["thronging (adj.) 擠滿人群的","vessel (n.) 船隻","roster (n.) 名冊、名單","relic (n.) 遺跡、遺物","garb (n.) 服裝、裝束","pop up 彈出、突然出現","pittance (n.) 微薄的報酬","disguise (v./n.) 偽裝","commotion (n.) 騷動","unremarkable (adj.) 平凡無奇的"]}]});
+window.NovelReader.registerChapter({
+  "id": 1,
+  "title": "Spread My Invisible Wings and Dive-Bomb the Pavement",
+  "parts": [
+    {
+      "title": "Part 1 — Breaking News at Breakfast",
+      "paragraphs": [
+        "Blue Star Calendar, August 24, 2077. The seventh day of the seventh lunar month.",
+        "“Attention, citizens. A series of unusual natural phenomena has recently been observed around the world. These events defy current scientific explanations.",
+        "“After extensive monitoring, analysis, and verification by international research teams and national agencies, we can now officially confirm that our world is undergoing a large-scale environmental shift. For now, we’re calling it the Awakening of Spiritual Energy…”",
+        "Chen Jiang took a bite of his fried dough stick, puzzled by the report on TV. “Spiritual energy is waking up? Since when did stuff from novels start coming true?”",
+        "“Chen Jiang, now that spiritual energy has awakened, there’s a secret I have to tell you.”",
+        "The pretty young woman beside him, dressed in pajamas with cartoon rabbits on them, finished her fried dough and licked her pale fingers. Then she leaned in conspiratorially and whispered in his ear:",
+        "“The truth is, I used to be a mighty Demon Lord. I could bring down stars with a snap of my fingers and overturn the cosmos with a wave of my sleeve. But a traitor brought me down and stripped me of all the power I’d gained through cultivation. I had to abandon my body and reincarnate in this world. Before I died, though, I made quite a few arrangements for my next life.",
+        "“And you are the person my past self chose ever so carefully to be my…”",
+        "“Guardian?”",
+        "Chen Jiang answered absently and took a sip of soy milk.",
+        "“No.”",
+        "She shook her head with a perfectly straight face. “My husband-to-be. Picked out for me as a child.”",
+        "“Pfft… cough, cough!”",
+        "Chen Jiang nearly spat out his soy milk. “Your what now?”",
+        "“It’s true. Don’t believe me? I’ll prove it.”",
+        "She turned and made a dash for the window. Chen Jiang hurried to stop her. “What are you doing?”",
+        "“Spiritual energy’s back, isn’t it? I’m proving I really am a Demon Lord.”",
+        "She sounded absolutely certain. “Watch me leap from the fourteenth floor, spread my invisible wings, and dive-bomb the pavement!”"
+      ],
+      "vocab": [
+        "defy (v.) 難以用……解釋；違抗",
+        "verification (n.) 查證；確認",
+        "conspiratorially (adv.) 神祕兮兮地，彷彿在分享祕密",
+        "cultivation (n.) 修煉",
+        "reincarnate (v.) 轉世",
+        "with a straight face (phr.) 一本正經地，沒有笑場",
+        "make a dash for (phr.) 朝……猛衝",
+        "dive-bomb (v.) 從高處俯衝攻擊"
+      ]
+    },
+    {
+      "title": "Part 2 — A Month’s Worth of Medicine",
+      "paragraphs": [
+        "“Wait… did that medicine of yours scramble your brain?”",
+        "Chen Jiang looked thoroughly baffled.",
+        "“Oh… maybe I did get a bit carried away.”",
+        "She held her chin and gave it some thought. “The pavement downstairs is public property. If I break it, I’ll have to pay for it…”",
+        "“You think paying for the pavement is the problem here?”",
+        "Chen Jiang gave her an exasperated look.",
+        "After a pause, his voice softened. “Come on, Xiaxia. Is your leg bothering you again? Did you have a nightmare?”",
+        "“…Forget it. I can’t explain it to you.”",
+        "She saw the exhaustion and worry he couldn’t hide, and half her Demon Lord swagger vanished on the spot.",
+        "With a dismissive little wave, she turned and limped toward her room. “As a mighty Demon Lord, I need to go work on my evil plan to destroy the world. Go do your thing, Chen Jiang. You don’t have to worry about me.”",
+        "“…Demon Lord? More like a little imp.”",
+        "But as he watched her drag her nearly immobile left leg, he couldn’t help sighing.",
+        "Her name was Chen Zhixia. They’d grown up together in an orphanage. Now that she lived with him, they went by brother and sister.",
+        "Life had been going along fine until a few days ago, when Zhixia came down with a strange illness that looked as if it might be some kind of viral infection. At first, she just lost feeling in one toe. Then she couldn’t move her foot at all. Now it had spread through her entire left leg.",
+        "He’d taken her to every major hospital he could think of. Nobody could work out what she had, let alone how to treat it. The only thing they could do was slow its spread with a special medication.",
+        "The medicine was absurdly expensive. Just two boxes had used up almost everything he’d saved.",
+        "He’d only been out of college for a few years. He hadn’t had much in the bank to begin with.",
+        "Zhixia had always been considerate. Most likely, that bizarre little performance had been her way of taking his mind off things so he could worry a little less.",
+        "“Money, money, money… Where am I supposed to get it?”",
+        "Once she’d gone into her room and shut the door, Chen Jiang raked his hands through his hair.",
+        "Those two boxes would last a month at most. What about after that? Was he supposed to sit there and watch some damn disease that didn’t even have a name take away what little health she had left?",
+        "He earned five or six thousand a month. Forget a whole box. He couldn’t even afford half of one."
+      ],
+      "vocab": [
+        "get carried away (phr.) 一時太投入而失去分寸",
+        "exasperated (adj.) 又氣又無奈的",
+        "swagger (n.) 神氣十足的派頭",
+        "on the spot (phr.) 當場；立刻",
+        "limp (v.) 一瘸一拐地走",
+        "come down with (phr.) 患上某種病",
+        "let alone (phr.) 更不用說",
+        "take someone’s mind off (phr.) 讓某人暫時不去想"
+      ]
+    },
+    {
+      "title": "Part 3 — The World Is Changing",
+      "paragraphs": [
+        "“…Since experts confirmed the Awakening of Spiritual Energy, more specific cases have begun to emerge around the world.”",
+        "The news report was still going. “Here in our own country, a small but growing number of people have been found to possess abilities beyond those of ordinary humans.",
+        "“For example, villagers in the southwest report seeing a boy make fresh water flow from a dry well using nothing but his bare hands. In an eastern coastal city, witnesses filmed a woman raising her hand in front of an out-of-control car. The vehicle stopped abruptly, as though it had hit an invisible wall…”",
+        "“Authorities have formed a temporary response unit and are urging anyone experiencing unusual changes to register voluntarily. Members of the public should remain calm. If you encounter a person or animal you suspect has ‘awakened,’ do not approach. Call the hotline immediately…”",
+        "“Awakened…”",
+        "Chen Jiang murmured the word to himself.",
+        "Truth be told, he’d been coming across posts about weird events and the supposed awakening for a long time. Strange sights in the sky, mutated beasts, and even footage of a Daoist flying on a sword…",
+        "Back then, though, the authorities usually took the videos and photos down almost as soon as they showed up in his feed.",
+        "Now they were putting out the news themselves. Apparently, they couldn’t keep a lid on it anymore.",
+        "Chen Jiang shook his head, finished breakfast, and threw away the trash. Then he sat back down in the living room and picked up his phone.",
+        "The internet had already exploded. Social media was full of debates about the awakening and videos that might or might not be real. Some people were even saying the world was about to end…",
+        "“What a mess…”",
+        "Chen Jiang kept scrolling. If any of this was true, the world really was about to change beyond recognition.",
+        "He felt strangely calm. The whole thing just seemed absurd. Even the air had decided to make trouble, and his own life was still going nowhere.",
+        "What he cared about was finding a way to pay for his sister’s medicine next month.",
+        "“If only I could become one of those Awakened… At least I’d make money a lot faster.”",
+        "With a sigh, Chen Jiang gave up on the daydream, got his things together, and was about to leave for work."
+      ],
+      "vocab": [
+        "emerge (v.) 出現；逐漸浮現",
+        "with one’s bare hands (phr.) 徒手",
+        "abruptly (adv.) 突然地",
+        "urge (v.) 敦促",
+        "voluntarily (adv.) 自願地；主動地",
+        "show up in someone’s feed (phr.) 出現在某人的動態消息裡",
+        "keep a lid on (phr.) 壓住消息，不讓它傳開",
+        "beyond recognition (phr.) 變得幾乎認不出來"
+      ]
+    },
+    {
+      "title": "Part 4 — The Faceless Mask",
+      "paragraphs": [
+        "Just then, the image of a mask appeared in his mind.",
+        "It was flesh-colored and, oddly enough, completely blank. It had no features at all, like the head of a figure without a face.",
+        "It looked less like a costume mask and more like an unusually thick skincare sheet mask.",
+        "With a single thought, Chen Jiang somehow made it appear in his hand.",
+        "He stared at it in astonishment. At the same time, he felt an overwhelming urge to put it on.",
+        "Chen Jiang was an ordinary person, already worn out with worry over Zhixia’s illness. He didn’t have it in him to resist.",
+        "He fought the urge for a moment, then pressed the mask onto his face.",
+        "It fit without a gap, as though it had been made for him. The cold, slippery sensation vanished in an instant, replaced by a strange warmth that made it feel as though the mask had fused with his skin.",
+        "A jumble of information flooded his mind. At first, it made no sense, but it quickly sorted itself into words he could understand:",
+        "[Faceless Mask bound successfully.]",
+        "[Current host: Chen Jiang]",
+        "[Current level: Beginner]",
+        "[Current function: Enter game scenarios set in different worlds, including worlds based on legends, historical tales, and stories from the host’s own world.",
+        "Each scenario takes place in a fully realized world with its own rules and objectives. Complete the objectives to earn rewards.]",
+        "[Available scenario: A Qixi Love Story]",
+        "[Enter?]"
+      ],
+      "vocab": [
+        "flesh-colored (adj.) 膚色的",
+        "astonishment (n.) 驚訝",
+        "overwhelming urge (n. phr.) 難以抗拒的衝動",
+        "worn out (adj.) 精疲力盡的",
+        "fuse with (phr.) 與……融為一體",
+        "a jumble of (phr.) 一團雜亂的……",
+        "sort itself out (phr.) 自行變得有條理",
+        "objective (n.) 目標；任務要求"
+      ]
+    }
+  ]
+});
