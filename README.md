@@ -1,6 +1,6 @@
 # English Novel Reader
 
-Mobile-friendly English reading practice for *Wait, They’re All Real?* (Chapter 1) and *I Really Didn’t Mean to Control Them!* (Chapters 1–4). Each book has its own reading progress and bookmarks, with bilingual vocabulary and display controls.
+Mobile-friendly English reading practice for *Wait, They’re All Real?* and *I Really Didn’t Mean to Control Them!*. Each book has its own reading progress and bookmarks, with bilingual vocabulary and display controls.
 
 ## Publish with GitHub Pages
 
@@ -16,25 +16,29 @@ The site entrypoint is `index.html`. Static files `styles.css`, `reader.js`, `ch
 
 ## Update the novel
 
-Each chapter is stored independently in `chapters/` as a JavaScript data file. Example:
+Draft the English translation in a temporary Markdown file. Use `#` for the chapter title, `##` for each section, and blank lines between paragraphs. An optional `### Vocabulary` block at the end of each section accepts bullet points in the reader’s existing `word (n.) 繁中意思` format. The shared dictionary and exam index are available automatically in new chapters.
 
-```javascript
-window.NovelReader.registerChapter({
-  id: 5,
-  title: '...',
-  parts: [
-    {title: 'Part 1 — ...', paragraphs: ['Paragraph text'], vocab: ['word (n.) 中文']}
-  ]
-});
+```md
+# Chapter Title
+
+## Part 1 — Section Title
+
+The first paragraph of the translation.
+
+The second paragraph of the translation.
+
+### Vocabulary
+- at a glance (phr.) 一眼就能看出
 ```
 
-For a new chapter, add `chapters/chapter-005.js` and append this entry to `chapters/catalog.js`:
+From the repository root, run the command below with the target chapter number and draft path. Use `fate` for *I Really Didn’t Mean to Control Them!* or `faceless-mask` for *Wait, They’re All Real?*.
 
-```javascript
-{id:5,title:'...',file:'chapters/chapter-005.js'}
+```sh
+npm run chapters -- add fate 6 /tmp/chapter-6.md
+npm run chapters -- check
 ```
 
-Once Pages is configured for `main`, new GitHub commits to that branch will trigger website updates automatically.
+The command writes the chapter data file and updates the catalog, chapter count and cache keys. If an illustration is available, put it in that book’s `images/` directory with the chapter filename, such as `fate/images/chapter-006.webp`. Run `npm run chapters` to refresh the website after editing a chapter file or adding art. Commit the generated changes to publish through GitHub Pages.
 
 ## Note about previous deployment services
 

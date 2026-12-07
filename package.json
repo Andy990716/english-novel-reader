@@ -4,7 +4,8 @@
   "private": true,
   "description": "Password-protected personal English reading practice website",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "chapters": "node scripts/chapters.mjs"
   },
   "engines": {
     "node": ">=20"
