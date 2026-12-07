@@ -13,13 +13,16 @@
   sheet.setAttribute('aria-labelledby', 'wordSheetTitle');
   document.body.append(sheet);
   const shards = new Map();
-  let anchor, active, previousTap, pressed;
+  let examIndex, anchor, active, previousTap, pressed;
   // Inflected forms share one card. Match phrases before individual headwords.
   const phraseRules = [
     ["ought to","ought","to","應該；照理會","ought to + 原形動詞，表示建議或合理預期。ought to have + 過去分詞，表示對過去的預期，也可表示本來該做卻沒做。"],
     ["used to","used","to(?= (?:be|have|do|go|live|work|think|believe|feel|say)\\b)","過去常常、曾經","used to + 原形動詞，表示過去的習慣或狀態。"],
     ["as if","as","if","彷彿、好像","as if + 子句，描述看起來像真的情況。"],
     ["even though","even","though","即使、儘管","even though + 子句，引出讓步的條件。"],
+    ["other than","other","than","除了……之外","anyone other than her 除了她以外的任何人。"],
+    ["as well","as","well(?! as\\b)","也、同樣","通常放句尾。You can come as well. 你也可以來。"],
+    ["after all","after","all(?=\\s*[,.;!?…—”’]|$)","畢竟；結果還是……","當作補充理由時是「畢竟」。在結果出乎預料的句尾可譯為「結果還是」。"],
     ["take advantage of","take|takes|took|taken|taking","advantage of","善用；占……的便宜","take advantage of an opportunity 把握機會"],
     ["Chen Jiang","Chen","Jiang","陳江","Chen 是姓，Jiang 是名。"],
     ["Seti North","Seti","North","瑟緹・諾斯","瑟緹和姊姊奧古莉特同姓 North。"],
@@ -206,11 +209,68 @@
     if (!sheet.open) sheet.showModal();
     close.focus({preventScroll:true});
   }
+  function examLink(title, url) {
+    const link = node('a', 'word-exam-link', title);
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    return link;
+  }
+  async function showExam(container, entry) {
+    if (!examIndex) {
+      examIndex = fetch(new URL('gsat.json?v=1', bankURL)).then(response => {
+        if (!response.ok) throw new Error('exam index unavailable');
+        return response.json();
+      }).catch(error => { examIndex = null; throw error; });
+    }
+    try {
+      const {years, sources, words, phrases, checkedPhrases, correct} = await examIndex;
+      if (!container.isConnected) return;
+      const key = entry.word.toLowerCase().replaceAll('’', "'");
+      const phrase = key.includes(' ');
+      const index = phrase ? phrases : words;
+      const range = years[0] + '–' + years.at(-1) + ' 學年度';
+      const posts = Object.hasOwn(correct, key) ? correct[key] : [];
+      const title = node('h3', 'word-label', '學測出題指標');
+      if (phrase && !Object.hasOwn(index, key) && !checkedPhrases.includes(key)) {
+        container.replaceChildren(title, node('p', 'word-exam-meta', '這個片語尚未納入統計。'));
+        return;
+      }
+      const mask = Object.hasOwn(index, key) ? index[key] : 0;
+      const hits = years.filter((_, i) => mask & (1 << i));
+      const label = hits.length >= 3 ? '常見於題本' : hits.length ? '曾出現' : '這段期間未查到';
+      const summary = node('div', 'word-exam-summary', '');
+      summary.append(node('span', 'word-exam-badge', label),
+        node('span', 'word-exam-meta', '題本出現 ' + hits.length + '/' + years.length + ' 屆'));
+      container.replaceChildren(title, summary);
+      if (posts.length) {
+        const answers = node('div', 'word-exam-answers', '');
+        answers.append(node('span','word-exam-meta','曾是正解'));
+        for (const [year, question] of posts) {
+          const type = question <= 10 ? '詞彙題' : '綜合測驗';
+          answers.append(examLink(year + ' 年第 ' + question + ' 題 ' + type, sources[year].paper));
+        }
+        container.append(answers);
+      }
+      const timeline = node('div', 'word-exam-timeline', '');
+      timeline.append(node('span', 'word-exam-meta', range));
+      for (const year of hits) timeline.append(examLink(String(year), sources[year].paper));
+      container.append(timeline, node('p', 'word-exam-meta', '含文章、題幹及選項。出現 3 屆以上標為常見，統計未區分義項。'));
+    } catch {
+      if (container.isConnected) container.replaceChildren(node('p', 'word-exam-meta', '學測資料暫時無法載入。'));
+    }
+  }
   function showDetail(entry, fromList = false) {
     hidePeek();
     openSheet(entry.word);
     sheet.append(node('div','word-meta',[entry.pos, entry.level ? '大考中心 · 第 '+entry.level+' 級' : ''].filter(Boolean).join('　·　')), node('p','word-meaning',entry.meaning));
     if (entry.form) sheet.append(node('p','word-meta','文中詞形　' + entry.form + ' → ' + entry.word));
+    if (!entry.missing && !/角色名|地名|暱稱|姓氏|專名|人名/.test(entry.pos)) {
+      const exam = node('section', 'word-exam', '');
+      exam.append(node('p', 'word-exam-meta', '載入學測指標…'));
+      sheet.append(exam);
+      showExam(exam, entry);
+    }
     if (entry.usage) {
       sheet.append(node('h3','word-label','用法與搭配'),node('p','word-usage',entry.usage));
     }
