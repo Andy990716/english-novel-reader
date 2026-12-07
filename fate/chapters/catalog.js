@@ -22,5 +22,10 @@ window.NOVEL_CATALOG = [
     "title": "The Primordial God Has No Followers",
     "file": "chapters/chapter-004.js",
     "image": "images/chapter-004.webp"
+  },
+  {
+    "id": 5,
+    "title": "Crime and Punishment",
+    "file": "chapters/chapter-005.js"
   }
 ];
