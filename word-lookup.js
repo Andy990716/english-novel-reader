@@ -1,9 +1,8 @@
 (() => {
   'use strict';
-  const bankURL = new URL('wordbank.json?v=1', document.currentScript.src);
+  const bankURL = new URL('dictionary/', document.currentScript.src);
   const storageKey = 'novel-reader-wordbook-v1';
   const reader = document.getElementById('reader');
-  const hint = document.getElementById('lookupHint');
   const peek = document.createElement('button');
   peek.type = 'button';
   peek.className = 'word-peek';
@@ -13,9 +12,20 @@
   sheet.className = 'word-sheet';
   sheet.setAttribute('aria-labelledby', 'wordSheetTitle');
   document.body.append(sheet);
-  let bankPromise, anchor, active, previousTap, pressed;
+  const shards = new Map();
+  let anchor, active, previousTap, pressed;
   // Inflected forms share one card. Match phrases before individual headwords.
   const phraseRules = [
+    ["ought to","ought","to","應該；照理會","ought to + 原形動詞，表示建議或合理預期。ought to have + 過去分詞，表示對過去的預期，也可表示本來該做卻沒做。"],
+    ["used to","used","to(?= (?:be|have|do|go|live|work|think|believe|feel|say)\\b)","過去常常、曾經","used to + 原形動詞，表示過去的習慣或狀態。"],
+    ["as if","as","if","彷彿、好像","as if + 子句，描述看起來像真的情況。"],
+    ["even though","even","though","即使、儘管","even though + 子句，引出讓步的條件。"],
+    ["take advantage of","take|takes|took|taken|taking","advantage of","善用；占……的便宜","take advantage of an opportunity 把握機會"],
+    ["Chen Jiang","Chen","Jiang","陳江","Chen 是姓，Jiang 是名。"],
+    ["Seti North","Seti","North","瑟緹・諾斯","瑟緹和姊姊奧古莉特同姓 North。"],
+    ["Augulite North","Augulite","North","奧古莉特・諾斯","凜冬領的黃金階騎士，瑟緹的姊姊。"],
+    ["Neil North","Neil","North","尼爾・諾斯","凜冬領領主，也是瑟緹的父親。"],
+    ["Gothes Rolex","Gothes","Rolex","歌特思・羅列克斯","羅列克斯公國的養子，也是命運系統的使用者。"],
     ["stand in someone’s way", "stand|stands|stood|standing", "in (?:my|your|his|her|our|their|its) way", "阻礙某人", "stand in the way of progress 阻礙進展"],
     ["take a toll on", "take|takes|taking|took|taken", "a toll on", "對……造成損耗", "take a heavy toll on someone’s health 嚴重損害某人的健康"],
     ["in the prime of one’s life","in","the prime of (?:my|your|his|her|our|their) (?:life|lives)","正值壯年","in the prime of her life 正值她人生的全盛期"],
@@ -41,7 +51,7 @@
     ["beyond the scope of","beyond","the scope of","超出……的範圍","beyond the scope of this study 超出本研究的範圍"]
   ];
   const rules = phraseRules.map(([word,start,rest,meaning,usage]) => {
-    const entry = {word, meaning, usage, pos:'片語'};
+    const entry = {word, meaning, usage, pos:/^[A-Z]/.test(word) ? '角色名' : '片語'};
     return {pattern:new RegExp('\\b(?:' + start + ') ' + rest + '\\b','gi'), entry};
   });
   const cards = new WeakMap();
@@ -57,12 +67,48 @@
       return Array.isArray(saved) ? saved.filter(x => x && typeof x.word === 'string' && typeof x.meaning === 'string') : [];
     } catch { return []; }
   }
-  function getBank() {
-    if (!bankPromise) bankPromise = fetch(bankURL).then(response => {
-      if (!response.ok) throw new Error('wordbank');
-      return response.json();
-    }).catch(error => { bankPromise = null; throw error; });
-    return bankPromise;
+  // Fetch only the initial letter the reader actually looks up.
+  function shard(initial) {
+    if (!/^[a-z]$/.test(initial)) return Promise.resolve({});
+    if (!shards.has(initial)) {
+      const request = fetch(new URL(initial + '.json?v=1', bankURL)).then(response => {
+        if (!response.ok) throw new Error('dictionary unavailable');
+        return response.json();
+      }).catch(error => { shards.delete(initial); throw error; });
+      shards.set(initial, request);
+    }
+    return shards.get(initial);
+  }
+  async function resolveWord(surface, example) {
+    const original = surface.toLowerCase().replaceAll('’', "'");
+    let key = original;
+    const entries = await shard(key[0]);
+    const find = k => Object.hasOwn(entries, k) ? entries[k] : null;
+    let value = find(key);
+    if (!value && key.endsWith("'s")) {
+      key = key.slice(0,-2); value = find(key);
+    }
+    // The same spelling can represent different headwords in running text.
+    if (key==='broke' && /broke (into|out|through|up|down|off)/i.test(example)) value='break';
+    if (key==='arms' && !/take up arms|arms race|arms trade/i.test(example)) value='arm';
+    if (key==='bound' && /bound (?:successfully|to (?:him|you))|successfully bound/i.test(example)) value='bind';
+    if (key==='offering' && /offering him advice/i.test(example)) value='offer';
+    if (typeof value==='string') {
+      key = value;
+      value = (await shard(key[0]))[key];
+    }
+    if (!value && key.includes('-')) {
+      const parts = key.split('-');
+      const members = await Promise.all(parts.map(part => resolveWord(part,example)));
+      if (members.every(e=>!e.missing)) return {word:surface,pos:'複合詞拆解',meaning:members.map(e=>e.word+'：'+e.meaning.split(/[、；]/)[0]).join('；'),tokens:parts};
+    }
+    if (!Array.isArray(value)) return {word:surface,meaning:'尚未收錄，可查外部字典',pos:'查詞',missing:true};
+    const [level,pos,meaning,usage] = value;
+    if (key==='north' && /(?:seti|augulite|neil) north/i.test(example))
+      return {word:'North',pos:'姓氏',meaning:'諾斯；瑟緹家族的姓氏'};
+    if (key==='rolex' && /gothes|duchy|prince|king/i.test(example))
+      return {word:'Rolex',pos:'小說專名',meaning:'羅列克斯；王室姓氏，也是公國名'};
+    return {word:key,level,pos,meaning,usage,form:original!==key ? surface : ''};
   }
   function chapterRules(chapter) {
     const extra = new Map();
@@ -78,56 +124,38 @@
     }
     return rules.concat(Array.from(extra.values()));
   }
-  function annotate(p, bank, patterns) {
-    const text = p.textContent, hits = [];
-    for (const {pattern, entry} of patterns) {
-      for (const m of text.matchAll(pattern)) hits.push({start:m.index, end:m.index+m[0].length, entry});
-    }
-    for (const m of text.matchAll(/[A-Za-zÀ-ž]+(?:[-’'][A-Za-zÀ-ž]+)*/g)) {
-      let surface = m[0].toLowerCase().replace(/['’]s$/, '');
-      // Hyphenated compounds may themselves be listed, or contain eligible words.
-      const chunks = Object.hasOwn(bank.entries,surface) ? [surface] : surface.split('-');
-      let start = m.index;
-      for (const chunk of chunks) {
-        const word = Object.hasOwn(bank.forms,chunk) ? bank.forms[chunk] : chunk;
-        if (Object.hasOwn(bank.entries,word)) {
-          const [level,pos,meaning,usage] = bank.entries[word];
-          let gloss = meaning;
-          if (word === 'bound' && /system|mask|bound to (you|him)/i.test(text)) gloss = '已綁定、連結在一起';
-          if (word === 'arms' && !/take up arms|arms race|arms trade/i.test(text)) { start += chunk.length+1; continue; }
-          if (word === 'broke' && /broke (into|out|through|up|down|off)/i.test(text)) { start += chunk.length+1; continue; }
-          if (word === 'offering' && /offering him advice/i.test(text)) { start += chunk.length+1; continue; }
-          hits.push({start,end:start+chunk.length,entry:{word,level,pos,meaning:gloss,usage}});
-        }
-        start += chunk.length+1;
+  const tokenPattern = /[A-Za-zÀ-ž]+(?:[-’'][A-Za-zÀ-ž]+)*/g;
+  function annotate(p, patterns) {
+    const text = p.textContent, phrases = new Map();
+    for (const {pattern,entry} of patterns) {
+      for (const match of text.matchAll(pattern)) {
+        const end = match.index + match[0].length;
+        if ((phrases.get(match.index)?.end ?? -1) < end)
+          phrases.set(match.index,{end,entry});
       }
     }
-    hits.sort((a,b) => a.start-b.start || b.end-a.end);
-    let offset = 0;
     const fragment = document.createDocumentFragment();
-    for (const hit of hits) {
-      if (hit.start < offset) continue;
-      fragment.append(text.slice(offset,hit.start));
-      const word = node('span','lookup-word',text.slice(hit.start,hit.end));
-      word.tabIndex = 0;
+    let offset = 0;
+    for (const match of text.matchAll(tokenPattern)) {
+      if (match.index < offset) continue;
+      fragment.append(text.slice(offset,match.index));
+      const phrase = phrases.get(match.index);
+      const end = phrase?.end ?? match.index + match[0].length;
+      const surface = text.slice(match.index,end);
+      const word = node('span','lookup-word',surface);
+      word.tabIndex = offset === 0 ? 0 : -1;
       word.setAttribute('role','button');
       word.setAttribute('aria-haspopup','dialog');
-      if (!hit.entry.level) {
-        const members = hits.filter(h => h.entry.level && h.start >= hit.start && h.end <= hit.end);
-        cards.set(word,{...hit.entry,members:members.map(h => h.entry)});
-      } else cards.set(word,hit.entry);
+      cards.set(word,phrase ? {...phrase.entry, tokens:surface.match(tokenPattern)} : {surface});
       fragment.append(word);
-      offset = hit.end;
+      offset = end;
     }
     if (offset) { fragment.append(text.slice(offset)); p.replaceChildren(fragment); }
   }
-  async function decorate(paragraphs,chapter) {
+  function decorate(paragraphs,chapter) {
     hidePeek();
-    try {
-      const bank = await getBank();
-      const patterns = chapterRules(chapter);
-      for (const p of paragraphs) if (p.isConnected) annotate(p,bank,patterns);
-    } catch { if (paragraphs[0]?.isConnected) hint.textContent = '字庫暫時無法載入，重新整理可再試一次。'; }
+    const patterns = chapterRules(chapter);
+    for (const p of paragraphs) annotate(p,patterns);
   }
   function hidePeek() {
     anchor?.classList.remove('lookup-active');
@@ -135,14 +163,34 @@
     peek.hidden = true;
     previousTap = null;
   }
-  function showPeek(word) {
+  async function showPeek(word) {
     hidePeek();
     anchor = word;
-    const entry = cards.get(word);
-    active = {...entry, example:word.closest('p').textContent};
-    anchor.classList.add('lookup-active');
+    const pending = {expand:false};
+    active = pending;
+    word.classList.add('lookup-active');
+    const card = cards.get(word);
+    const example = word.closest('p').textContent;
+    peek.removeAttribute('aria-label');
+    peek.textContent = '查詞中…';
+    positionPeek(word);
+    let entry;
+    try {
+      entry = card.surface ? await resolveWord(card.surface,example) : card;
+    } catch {
+      entry = {word:card.surface || card.word,pos:'查詞',meaning:'字庫未載入，請再連點兩下重試',missing:true};
+    }
+    if (anchor!==word || active!==pending || !word.isConnected) return;
+    if (entry.word==='ought to' && /ought to have been in the prime/i.test(example)) {
+      entry = {...entry,meaning:'照理本該……',usage:'He ought to have been in the prime of his life. 他當時照理正值壯年。ought to have + 過去分詞在這裡表達預期，後文卻寫他已顯老態。'};
+    }
+    active = {...entry,example};
+    peek.disabled = false;
     peek.textContent = entry.meaning.split('；').slice(0,2).join('；').split('、').slice(0,3).join('、');
     peek.setAttribute('aria-label',peek.textContent + '，展開用法與搭配');
+    if (pending.expand) showDetail(active); else positionPeek(word);
+  }
+  function positionPeek(word) {
     peek.hidden = false;
     const box = word.getBoundingClientRect(), w = peek.offsetWidth, h = peek.offsetHeight;
     peek.style.left = Math.max(8, Math.min(innerWidth-w-8, box.left+(box.width-w)/2)) + 'px';
@@ -161,24 +209,32 @@
   function showDetail(entry, fromList = false) {
     hidePeek();
     openSheet(entry.word);
-    sheet.append(node('div','word-meta',[entry.pos, entry.level ? '大考中心 · 第 '+entry.level+' 級' : '常用搭配'].join('　·　')), node('p','word-meaning',entry.meaning));
+    sheet.append(node('div','word-meta',[entry.pos, entry.level ? '大考中心 · 第 '+entry.level+' 級' : ''].filter(Boolean).join('　·　')), node('p','word-meaning',entry.meaning));
+    if (entry.form) sheet.append(node('p','word-meta','文中詞形　' + entry.form + ' → ' + entry.word));
     if (entry.usage) {
       sheet.append(node('h3','word-label','用法與搭配'),node('p','word-usage',entry.usage));
     }
-    if (entry.members?.length) {
-      sheet.append(node('h3','word-label','片語中的單字'));
-      for (const member of entry.members) {
-        const link = node('button','navbtn',member.word + ' · 第 ' + member.level + ' 級');
-        link.onclick = () => showDetail({...member,example:entry.example});
+    if (entry.tokens?.length || entry.members?.length) {
+      sheet.append(node('h3','word-label','逐字查看'));
+      const members = entry.tokens || entry.members.map(m => m.word);
+      for (const token of new Set(members)) {
+        const link = node('button','word-chip',token);
+        link.onclick = async () => {
+          try {
+            const member = await resolveWord(token,entry.example || '');
+            if (link.isConnected && sheet.open) showDetail({...member,example:entry.example});
+          } catch { window.NovelReader.notice('字庫未載入，請再試一次。'); }
+        };
         sheet.append(link);
       }
     }
     if (entry.example) sheet.append(node('h3','word-label','小說原文'),node('blockquote','word-example',entry.example));
-    if (entry.level) {
-      const dictionary = node('a','word-more','更多釋義與例句 ↗');
+    if (!entry.tokens && !entry.members && !/角色名|地名|暱稱/.test(entry.pos)) {
+      const dictionary = node('a','word-more',entry.missing ? '到劍橋字典查詢 ↗' : '更多釋義與例句 ↗');
       dictionary.href = 'https://dictionary.cambridge.org/dictionary/english-chinese-traditional/'+encodeURIComponent(entry.word);
       dictionary.target = '_blank'; dictionary.rel = 'noopener noreferrer'; sheet.append(dictionary);
     }
+    if (entry.missing) return;
     const bar = node('div','word-actions',''), toggle = node('button','navbtn primary','');
     function refresh(){ const saved = book().some(x=>x.word===entry.word); toggle.textContent = saved ? '✓ 已收藏' : '＋ 收藏單字'; toggle.setAttribute('aria-pressed',String(saved)); }
     refresh();
@@ -196,7 +252,7 @@
     openSheet('我的單字本');
     const saved = book().reverse();
     sheet.append(node('p','word-meta',saved.length+' 筆收藏 · 儲存在此瀏覽器'));
-    if (!saved.length) sheet.append(node('p','word-usage','連點兩下正文中有點線的詞，再點中文釋義，就能把它收藏在這裡。'));
+    if (!saved.length) sheet.append(node('p','word-usage','連點兩下正文中的英文，再點中文釋義，就能把它收藏在這裡。'));
     for (const entry of saved) {
       const row = node('button','word-saved','');
       row.append(node('strong','',entry.word), node('span','',entry.meaning));
@@ -220,11 +276,15 @@
     if (word) { event.preventDefault(); showPeek(word); getSelection()?.removeAllRanges(); }
   });
   reader.addEventListener('keydown', event => {
+    if (cards.has(event.target) && ['ArrowLeft','ArrowRight'].includes(event.key)) {
+      const next = event.key==='ArrowRight' ? event.target.nextElementSibling : event.target.previousElementSibling;
+      if (cards.has(next)) { event.preventDefault(); event.target.tabIndex=-1; next.tabIndex=0; next.focus(); }
+    }
     if (cards.has(event.target) && ['Enter',' '].includes(event.key)) {
       event.preventDefault(); showPeek(event.target); peek.focus({preventScroll:true});
     }
   });
-  peek.onclick = () => showDetail(active);
+  peek.onclick = () => { if (active?.meaning) showDetail(active); else if (active) active.expand=true; };
   sheet.onclick = event => {
     if(event.target!==sheet) return;
     const r=sheet.getBoundingClientRect();

@@ -1,9 +1,5 @@
 .lookup-word {
-  text-decoration-line: underline;
-  text-decoration-style: dotted;
-  text-decoration-color: color-mix(in srgb, var(--accent) 52%, transparent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: .21em;
+  text-decoration: none;
   cursor: help;
   touch-action: manipulation;
 }
@@ -57,3 +53,5 @@
 @media(max-width: 580px) {
   .word-sheet { margin: auto auto max(.6rem, env(safe-area-inset-bottom)); width: calc(100vw - 1rem); }
 }
+
+.word-chip { margin: .15rem .35rem .15rem 0; padding: .4rem .75rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 2rem; cursor: pointer; }
