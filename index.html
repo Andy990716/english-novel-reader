@@ -7,6 +7,7 @@
 <meta name="description" content="Wait, They’re All Real? English Reading Edition B2–C1" />
 <title>Wait, They’re All Real? · English Reader</title>
 <link rel="stylesheet" href="styles.css?v=20261123-scroll" />
+<link rel="stylesheet" href="word-lookup.css?v=1" />
 </head>
 <body>
 <a class="skip-link" href="#reader">跳到閱讀內容</a>
@@ -30,7 +31,7 @@
 <p>As spiritual energy returns to the world, Chen Jiang discovers a mysterious mask that lets him step into other lives. In one world, he’s a cowherd who marries an immortal cultivator. In another, he’s a monk trying to reach a feared witch. He can leave each world when his task is done. The people he leaves behind may have plans of their own.</p>
 </section>
 <div class="section-heading"><div><p class="eyebrow">THE STORY SO FAR</p><h2 id="contents">章節目錄</h2></div><span id="chapterCount" class="pill"></span></div><label class="search-label" for="chapterSearch">搜尋章節</label><input id="chapterSearch" class="chapter-search" type="search" placeholder="輸入章節編號或英文標題…" autocomplete="off"><p id="searchStatus" class="muted" role="status"></p><div id="homeContents" class="home-contents"></div>
-<div class="section-heading"><div><p class="eyebrow">SAVED FOR LATER</p><h2 id="bookmarks">我的書籤</h2></div><span id="bookmarkCount" class="pill"></span></div><p>書籤儲存在此裝置的瀏覽器。</p><div id="bookmarkList"></div>
+<div class="section-heading"><div><p class="eyebrow">SAVED FOR LATER</p><h2 id="bookmarks">我的書籤</h2></div><span id="bookmarkCount" class="pill"></span></div><p>書籤儲存在此裝置的瀏覽器。</p><div id="bookmarkList"></div><button type="button" class="navbtn open-wordbook">我的單字本</button>
 </section><div id="readingView" hidden><div class="hero" id="readingHero">
     <div class="eyebrow">ENGLISH READING PRACTICE <span class="dot"></span> SERIAL NOVEL</div>
     <h1>Wait, They’re All Real?</h1>
@@ -41,7 +42,7 @@
     <div><span class="eyebrow">NOW READING</span><div id="currentTitle" class="current-title">Chapter 1</div></div>
     <div class="toolright"><label class="select-label" for="chapterSelect">章節</label><select id="chapterSelect" aria-label="選擇章節"></select><button id="vocabToggle" class="vocab-toggle" aria-pressed="true">單字表 <span id="vocabSymbol">ON</span></button></div>
   </div>
-  <div class="reader-actions"><button id="addBookmark" class="navbtn">＋ 加入書籤</button><span id="readingTime" class="muted"></span></div><details class="part-navigation"><summary>本章小節</summary><nav id="partList" aria-label="本章小節"></nav></details><p id="bookmarkStatus" role="status"></p><article id="reader" class="reader" tabindex="-1"><p>Loading chapter…</p></article>
+  <div class="reader-actions"><button id="addBookmark" class="navbtn">＋ 加入書籤</button><button type="button" class="navbtn open-wordbook">我的單字本</button><span id="readingTime" class="muted"></span></div><details class="part-navigation"><summary>本章小節</summary><nav id="partList" aria-label="本章小節"></nav></details><p id="bookmarkStatus" role="status"></p><p id="lookupHint">連點兩下有點線的詞看中文，再點釋義看用法。</p><article id="reader" class="reader" tabindex="-1"><p>Loading chapter…</p></article>
   <div class="chapter-bottom"><button id="prevBtn" class="navbtn">← 上一章</button><span id="readingPercent">0% read</span><button id="nextBtn" class="navbtn primary">下一章 →</button></div>
   </div><footer class="footer">Read a little. Discover a little more.<br/>閱讀進度、書籤與設定會保存在此瀏覽器。</footer>
 </section>
@@ -55,10 +56,12 @@
 <label class="setting-row">配色<select id="themeSelect"><option value="light">暖白紙頁</option><option value="sepia">柔和米色</option><option value="dark">深色夜讀</option></select></label>
 <label class="setting-row">章首插圖<input id="artToggle" type="checkbox"></label>
 <p class="muted">長按正文可選字；點段落旁的「＋」收藏，再點「✓」取消。</p>
+<p class="muted">詞級依<a href="https://www.ceec.edu.tw/xmdoc?xsmsid=0K213553204833715309" target="_blank" rel="noopener">大考中心高中英文參考詞彙表</a>。釋義整合編寫內容與 <a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener">ECDICT</a>。</p>
 </dialog>
 <div id="readerNotice" class="reader-notice" role="status" hidden></div>
 <button id="jumpTop" class="jump-top" aria-label="回到上方" title="回到上方">↑</button>
-<script src="reader.js?v=faceless-mask-1"></script>
+<script src="word-lookup.js?v=1"></script>
+<script src="reader.js?v=word-lookup-1"></script>
 <script src="chapters/catalog.js?v=faceless-mask-2"></script>
 <script src="library.js?v=faceless-mask-1"></script><script>window.NovelReader.init(); window.NovelLibrary.init();</script>
 </body>

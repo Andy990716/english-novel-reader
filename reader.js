@@ -129,6 +129,7 @@
       box.append(section);
     });
     paragraphs = Array.from(box.querySelectorAll('.paragraphs p'));
+    window.NovelWords?.decorate(paragraphs, chapter);
     window.NovelLibrary.refreshBookmarkButtons();
     const words = chapter.parts.flatMap(p => p.paragraphs).join(' ').trim().split(/\s+/).length;
     $('readingTime').textContent = words.toLocaleString() + ' words · 約 ' + Math.ceil(words / 180) + ' 分鐘';
