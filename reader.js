@@ -114,55 +114,6 @@
     return panel;
   }
 
-  function showTranslationRequest(chapterId, nextChapters) {
-    const bookTitle = document.querySelector('.book-showcase h1').textContent.trim();
-    const chapterURL = new URL('#chapter-' + chapterId, new URL('.', location.href));
-    const dialog = make('dialog', 'translation-dialog');
-    const heading = make('form', 'settings-heading');
-    heading.method = 'dialog';
-    const title = make('h2', '', '翻譯第 ' + nextChapters + ' 章');
-    title.id = 'translationRequestTitle';
-    dialog.setAttribute('aria-labelledby', title.id);
-    const close = make('button', 'iconbutton', '✕');
-    close.setAttribute('aria-label', '關閉翻譯請求');
-    heading.append(title, close);
-
-    const prompt = make('textarea', 'translation-prompt');
-    prompt.readOnly = true;
-    prompt.rows = 7;
-    prompt.setAttribute('aria-label', '翻譯指令');
-    prompt.value = [
-      '我讀完《' + bookTitle + '》第 ' + chapterId + ' 章了。請翻譯並發布第 ' + nextChapters + ' 章的英文版。先確認網站目錄，只補尚未發布的章節。',
-      '閱讀頁面 ' + chapterURL.href,
-      '請依 Andy990716/english-novel-reader 的 AGENTS.md 核對中文原文。用自然的 B2–C1 英文保留原文的描寫、劇情、張力與梗。參考 dictionary/study.json，依情境融入學測單字、片語、搭配和詞性用法。若缺少該章原文，請先請我提供。'
-    ].join('\n\n');
-    const status = make('p', 'translation-status', '複製後貼到 ChatGPT 的對話，確認內容再送出。');
-    status.setAttribute('role', 'status');
-    const copy = make('button', 'navbtn primary', '複製指令');
-    copy.type = 'button';
-    copy.autofocus = true;
-    copy.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(prompt.value);
-        status.textContent = '已複製。貼到 ChatGPT 後就能送出。';
-      } catch (_) {
-        prompt.focus();
-        prompt.select();
-        status.textContent = '指令已選取，請手動複製。';
-      }
-    };
-    const chat = make('a', 'navbtn', '開啟 ChatGPT');
-    chat.href = 'https://chatgpt.com/';
-    chat.target = '_blank';
-    chat.rel = 'noopener noreferrer';
-    const actions = make('div', 'translation-actions');
-    actions.append(copy, chat);
-    dialog.append(heading, status, prompt, actions);
-    dialog.addEventListener('close', () => dialog.remove(), { once: true });
-    document.body.append(dialog);
-    dialog.showModal();
-  }
-
   function paint(chapter) {
     const box = $('reader');
     box.replaceChildren();
@@ -234,12 +185,6 @@
     $('prevBtn').disabled = index === 0;
     $('nextBtn').disabled = index === list.length - 1;
     $('nextBtn').textContent = index === list.length - 1 ? '已讀到最新章' : '下一章 →';
-    const nextChapters = [chapter.id + 1, chapter.id + 2].filter(id => !list.some(item => item.id === id));
-    const translate = $('translateNext');
-    translate.hidden = !nextChapters.length;
-    const label = nextChapters.join('、');
-    translate.textContent = '讀完了，翻第 ' + label + ' 章';
-    translate.onclick = () => showTranslationRequest(chapter.id, label);
     document.title = 'Chapter ' + chapter.id + ' · ' + chapter.title + ' | English Reader';
     applySettings();
   }
@@ -269,7 +214,6 @@
     current = item.id; loaded = false; paragraphs = [];
     state.chapter = current; save();
     $('libraryHome').hidden = true; $('readingView').hidden = false;
-    $('translateNext').hidden = true;
     if (location.hash !== '#chapter-' + current) history.pushState(null, '', '#chapter-' + current);
     $('reader').textContent = '正在載入章節…';
     $('reader').setAttribute('aria-busy', 'true');
