@@ -170,6 +170,7 @@
     });
     paragraphs = Array.from(box.querySelectorAll('.paragraphs p'));
     window.NovelWords?.decorate(paragraphs, chapter);
+    window.NovelPractice?.mount(chapter);
     window.NovelLibrary.refreshBookmarkButtons();
     const words = chapter.parts.flatMap(p => p.paragraphs).join(' ').trim().split(/\s+/).length;
     $('readingTime').textContent = words.toLocaleString() + ' words · 約 ' + Math.ceil(words / 180) + ' 分鐘';
@@ -208,6 +209,7 @@
     const item = list.find(item => item.id === Number(id));
     if (!item) { notice('找不到這個章節，請從目錄選擇。'); return false; }
     progress(); save();
+    window.NovelPractice?.clear();
     const token = ++navigation, startGesture = gesture;
     const savedTop = state.positions[item.id];
     const anchor = state.anchors[item.id] ? { ...state.anchors[item.id] } : null;
@@ -244,7 +246,13 @@
       return false;
     }
   }
-  function leave() { progress(); save(); navigation++; loaded = false; }
+  function leave() {
+    progress();
+    save();
+    window.NovelPractice?.clear();
+    navigation++;
+    loaded = false;
+  }
   function next(delta) {
     const index = list.findIndex(item => item.id === current);
     if (list[index + delta]) open(list[index + delta].id);

@@ -50,6 +50,32 @@ window.NovelReader.registerChapter({
         "in someone’s place (phr.) 代替某人（let me die in her place）",
         "back down (phr.) 退讓",
         "put one’s differences aside (phr.) 暫時擱置分歧"
+      ],
+      "practice": [
+        {
+          "kind": "文法",
+          "quote": "He looked old, but he’d only just turned forty. He ought to have been in the prime of his life.",
+          "question": "這裡的 ought to have been 表達什麼？",
+          "answer": "他照理本該正值壯年",
+          "distractors": [
+            "他曾答應要保持健康",
+            "他被要求裝成比實際年齡更老",
+            "他推測自己明年會恢復健康"
+          ],
+          "explanation": "ought to have + p.p. 可以表達對較早情況的預期。Neil 才剛四十歲，理應還在壯年，但前文說他看起來已經老了。"
+        },
+        {
+          "kind": "詞性",
+          "quote": "And if we take an innocent life out of prejudice, wouldn’t that disgrace the name of knight too?",
+          "question": "prejudice 在 out of prejudice 中是哪種詞性？",
+          "answer": "名詞，表示偏見",
+          "distractors": [
+            "動詞，表示使人帶有偏見",
+            "形容詞，描述一條無辜的生命",
+            "副詞，修飾 take"
+          ],
+          "explanation": "out of 在這裡是介系詞片語的開頭，後接名詞 prejudice，交代殺人的動機。disgrace 才是後半句的動詞。"
+        }
       ]
     },
     {
@@ -92,6 +118,43 @@ window.NovelReader.registerChapter({
         "bring something to a halt (phr.) 使某事停下（bring the cheering to a halt）",
         "have a chance to + V (phr.) 有機會做某事",
         "stand in someone’s way (phr.) 阻礙某人"
+      ],
+      "practice": [
+        {
+          "kind": "搭配",
+          "quote": "The excitement had clearly taken a toll on the lord’s voice.",
+          "answer": "taken a toll on",
+          "distractors": [
+            "taken part in",
+            "taken advantage of",
+            "taken the place of"
+          ],
+          "explanation": "take a toll on 表示對某事造成耗損。下一句說領主的聲音變弱了，剛好說明這個影響。"
+        },
+        {
+          "kind": "文法",
+          "study": "relative-where-whose",
+          "quote": "All eyes fell on a girl whose horns and tail marked her as dragon-blooded.",
+          "answer": "whose",
+          "distractors": [
+            "whom",
+            "which",
+            "where"
+          ],
+          "explanation": "空格後的 horns and tail 是這個女孩的角和尾巴，要用所有格關代 whose。整個 whose 子句修飾 a girl。"
+        },
+        {
+          "kind": "搭配",
+          "study": "pay-attention-to",
+          "quote": "She paid no attention to the displeasure on the faces around her.",
+          "answer": "paid no attention to",
+          "distractors": [
+            "paid no attention at",
+            "gave no attention of",
+            "made no attention for"
+          ],
+          "explanation": "pay attention to + 名詞是「留意……」。加上 no 就是毫不理會。to 在這裡是介系詞。"
+        }
       ]
     },
     {
@@ -142,6 +205,32 @@ window.NovelReader.registerChapter({
         "do someone harm (phr.) 傷害某人",
         "keep to oneself (phr.) 少與人來往；不太和人交談",
         "disgusting creep (n. phr.) 令人反感的傢伙；原文的「蝦頭」借了「下頭」的諧音。"
+      ],
+      "practice": [
+        {
+          "kind": "篇章",
+          "study": "third-conditional",
+          "quote": "If she’d been in charge, she’d probably have run off like a poor dog with its tail between its legs…",
+          "question": "這句暗示當時實際發生了什麼？",
+          "answer": "當時並非由瑟緹本人主導行動",
+          "distractors": [
+            "瑟緹已經當場逃跑了",
+            "瑟緹曾經負責管理擂台",
+            "歌特思覺得瑟緹一定會主動挑戰眾人"
+          ],
+          "explanation": "If she had been in charge 是對過去的假設。前一個 she’d 是 she had，後一個 she’d 是 she would。"
+        },
+        {
+          "kind": "搭配",
+          "quote": "You blame me for what the dragon did.",
+          "answer": "for",
+          "distractors": [
+            "of",
+            "at",
+            "by"
+          ],
+          "explanation": "blame A for B 是「因 B 責怪 A」。for 後的 what the dragon did 整體作介系詞的受詞。"
+        }
       ]
     },
     {
@@ -188,6 +277,32 @@ window.NovelReader.registerChapter({
         "afterimage (n.) 殘影",
         "busted stat monster (gaming slang) 數值強到失衡的角色；ban 指在遊戲裡禁用角色。",
         "ooooh, yesss (interj.) 拉長音的興奮叫聲；原文以「齁哦哦哦」和把「呀」拆成「口牙」的寫法加重語氣。"
+      ],
+      "practice": [
+        {
+          "kind": "文法",
+          "study": "so-such",
+          "quote": "She moved so fast that she left a trail of afterimages across the ring.",
+          "answer": "so fast that",
+          "distractors": [
+            "such fast that",
+            "so fast to",
+            "as fast that"
+          ],
+          "explanation": "fast 在這裡是副詞，修飾 moved。so + 副詞 + that 子句表示快到造成什麼結果。"
+        },
+        {
+          "kind": "篇章",
+          "quote": "But victory had gone to his head.",
+          "question": "從這句可以推知，之前的勝利對彼亞米斯造成什麼影響？",
+          "answer": "他被勝利沖昏頭，過度相信自己的實力",
+          "distractors": [
+            "他想起父親告誡他不要小看對手",
+            "他因為腦袋受傷而忘記比賽結果",
+            "他見到對手後立即打算認輸"
+          ],
+          "explanation": "go to someone’s head 指成功使某人得意忘形。往下讀，他因為先前打贏所有同齡騎士，認為閃躲等於承認自己比較弱。"
+        }
       ]
     },
     {
@@ -234,6 +349,32 @@ window.NovelReader.registerChapter({
         "to put it bluntly (phr.) 直說吧",
         "steamroll (v.) 以壓倒性的優勢輾過對手；對應玩家說的「平推」。",
         "flags on a Chinese opera general’s back (cultural reference) 傳統戲曲武將背上插靠旗。這裡雙關「插死亡旗」（death flag），指一句台詞彷彿在預告角色快領便當。"
+      ],
+      "practice": [
+        {
+          "kind": "搭配",
+          "quote": "Piamis clutched his face, swollen almost beyond recognition.",
+          "answer": "beyond recognition",
+          "distractors": [
+            "without hesitation",
+            "in advance",
+            "with ease"
+          ],
+          "explanation": "beyond recognition 表示變化大到很難辨認，用來描述他的臉腫到快認不出來。四個選項都是片語，靠畫面判斷意思。"
+        },
+        {
+          "kind": "篇章",
+          "study": "past-perfect",
+          "quote": "“Seti” turned toward the young man in bright yellow armor, who had already pulled himself out of the wall and was standing on the other side of the ring.",
+          "question": "把動作按先後排序，下面哪一項正確？",
+          "answer": "彼亞米斯先從牆裡掙脫，瑟緹之後才轉向他",
+          "distractors": [
+            "瑟緹先轉向他，他才掙脫",
+            "兩人同時從牆裡掙脫",
+            "瑟緹轉向他時，他仍卡在牆裡沒動"
+          ],
+          "explanation": "had already pulled 是過去完成式。轉頭是參照點，從牆裡掙脫發生在轉頭之前。"
+        }
       ]
     }
   ]

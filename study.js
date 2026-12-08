@@ -6,6 +6,7 @@
   const list = document.getElementById('study-results');
   const more = document.getElementById('study-more');
   const pageSize = 24;
+  let requestedNote = new URLSearchParams(location.search).get('note');
   let filter = '全部';
   let limit = pageSize;
   let entries = [];
@@ -40,6 +41,7 @@
   function card(data) {
     const {term, role, meaning, usage, kind, references, examWord, questions} = data;
     const item = el('details', 'bank-card');
+    item.open = data.id === requestedNote;
     const summary = el('summary', '');
     const heading = el('span', 'bank-heading', term);
     summary.append(heading, el('span', 'bank-tag', questions.length ? '真題正解' : kind),
@@ -65,9 +67,10 @@
 
   function render() {
     const tokens = normalize(query.value).trim().split(/\s+/).filter(Boolean);
-    const matches = entries.filter(entry => (filter === '全部' ||
-      (filter === '真題' ? entry.questions.length : filter === entry.kind)) &&
-      tokens.every(token => entry.search.includes(token)));
+    const matches = requestedNote ? entries.filter(entry => entry.id === requestedNote) :
+      entries.filter(entry => (filter === '全部' ||
+        (filter === '真題' ? entry.questions.length : filter === entry.kind)) &&
+        tokens.every(token => entry.search.includes(token)));
     status.textContent = matches.length ? '找到 ' + matches.length + ' 個考點' : '找不到相符的考點。';
     list.replaceChildren(...matches.slice(0, limit).map(card));
     more.hidden = matches.length <= limit;
@@ -77,10 +80,10 @@
     .then(([bank, references, examIndex]) => {
       sources = references;
       exams = examIndex;
-      entries = Object.values(bank).map(([term, role, meaning, usage, meta = {}]) => {
+      entries = Object.entries(bank).map(([id, [term, role, meaning, usage, meta = {}]]) => {
         const kind = meta.kind || (/句型|文法/.test(role) ? '文法' : /／.*名詞|／.*形容詞/.test(role) ? '詞性' : '搭配');
         const questions = meta.exam && Object.hasOwn(exams.correct, meta.exam) ? exams.correct[meta.exam] : [];
-        return {term, role, meaning, usage, kind, references: meta.sources || [], examWord: meta.exam,
+        return {id, term, role, meaning, usage, kind, references: meta.sources || [], examWord: meta.exam,
           questions, search: normalize([term, role, meaning, usage, kind, meta.exam].join(' '))};
       });
       const used = new Set(entries.flatMap(entry => entry.references));
@@ -91,10 +94,19 @@
         row.append(link(...info));
         citations.append(row);
       }
-      query.addEventListener('input', () => { limit = pageSize; render(); });
+      const linked = entries.find(entry => entry.id === requestedNote);
+      if (linked) query.value = linked.term;
+      else requestedNote = null;
+      query.addEventListener('input', () => {
+        requestedNote = null;
+        limit = pageSize;
+        render();
+      });
       filters.addEventListener('click', event => {
         const button = event.target.closest('button[data-filter]');
         if (!button) return;
+        if (requestedNote) query.value = '';
+        requestedNote = null;
         filter = button.dataset.filter;
         limit = pageSize;
         for (const option of filters.children) option.setAttribute('aria-pressed', String(option === button));

@@ -43,6 +43,15 @@ npm run chapters -- check
 
 The command writes the chapter data file and updates the catalog, chapter count and cache keys. If an illustration is available, put it in that book’s `images/` directory with the chapter filename, such as `fate/images/chapter-006.webp`. Run `npm run chapters` to refresh the website after editing a chapter file or adding art. Commit the generated changes to publish through GitHub Pages.
 
+To add an optional chapter exercise, put `### Practice` at the end of the relevant Markdown section and add one JSON object per bullet. Copy `quote` exactly from one paragraph of that section. For a cloze, the reader blanks out the single occurrence of `answer` in the quote. For a comprehension or word-class question, add a `question` string to keep the whole quote visible. An optional `study` ID opens the existing study entry after the answer.
+
+```md
+### Practice
+- {"kind":"文法","quote":"She managed to raise the sword.","answer":"to raise","distractors":["raising","raise","to raised"],"explanation":"manage 接 to + 原形動詞，表示設法做到。","study":"manage-to"}
+```
+
+Choose `詞性`, `搭配`, `文法` or `篇章` for `kind`. The chapter checker catches outdated quotes, duplicate choices and unknown study IDs. Drafts can omit exercises.
+
 ## Note about previous deployment services
 
 The repository still contains older `server.js`, `package.json`, and `render.yaml` files from previous Render/Railway deployment experiments. **GitHub Pages ignores these files** and does not use the password authentication in `server.js`. This Pages website is public and should not be used to store secrets.

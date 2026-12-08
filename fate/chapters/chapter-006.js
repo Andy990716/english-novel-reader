@@ -42,6 +42,45 @@ window.NovelReader.registerChapter({
         "afraid-of",
         "refuse-to",
         "used-to"
+      ],
+      "practice": [
+        {
+          "kind": "詞性",
+          "study": "urge",
+          "quote": "She did her best to restrain the urge to fight, afraid of making things worse if she gave in to it.",
+          "question": "urge 在這句中是哪種詞性？",
+          "answer": "可數名詞，表示衝動",
+          "distractors": [
+            "及物動詞，表示力勸",
+            "形容詞，表示緊急的",
+            "副詞，修飾 restrain"
+          ],
+          "explanation": "the urge 整體是 restrain 的受詞。後面的 to fight 說明是什麼衝動。urge 當動詞時的搭配是 urge someone to do something。"
+        },
+        {
+          "kind": "文法",
+          "study": "used-to",
+          "quote": "She’s nothing like she used to be.",
+          "answer": "used to",
+          "distractors": [
+            "was used to",
+            "got used to",
+            "would have used to"
+          ],
+          "explanation": "used to + 原形 be 表達她以前的樣子。be／get used to 則接名詞或 V-ing，表示習慣。"
+        },
+        {
+          "kind": "搭配",
+          "study": "measure-up-to",
+          "quote": "People assumed she couldn’t measure up to the other knights.",
+          "answer": "measure up to",
+          "distractors": [
+            "measure out",
+            "measure against with",
+            "measure up for"
+          ],
+          "explanation": "measure up to 的比較對象放在 to 後面。這裡的人錯把瑟緹的退讓當成實力不如其他騎士。"
+        }
       ]
     },
     {
@@ -88,6 +127,57 @@ window.NovelReader.registerChapter({
         "participle-passive",
         "relative-extra",
         "used-to"
+      ],
+      "practice": [
+        {
+          "kind": "搭配",
+          "study": "enough-to",
+          "quote": "The blow had enough force to split stone and cut through metal with ease.",
+          "answer": "enough force to",
+          "distractors": [
+            "force enough that",
+            "too force to",
+            "enough to force"
+          ],
+          "explanation": "enough 修飾名詞 force，後面的 to split 交代這股力道能做到什麼。若換成形容詞，則用 strong enough to。"
+        },
+        {
+          "kind": "文法",
+          "study": "participle-passive",
+          "quote": "Drawn in by the spectacle, the crowd couldn’t take their eyes off the fierce fight their quarrel had set in motion.",
+          "answer": "Drawn in",
+          "distractors": [
+            "Drawing in",
+            "Draw in",
+            "Having drawn in"
+          ],
+          "explanation": "the crowd 是被眼前的打鬥吸引的人。句首用過去分詞 Drawn 表達被動，by the spectacle 帶出引起吸引力的事物。"
+        },
+        {
+          "kind": "搭配",
+          "study": "stem-from",
+          "quote": "The hostility most people in the Wintermarch directed at Seti stemmed from their own fear and hatred of the dragon that had cursed them.",
+          "answer": "stemmed from",
+          "distractors": [
+            "stemmed into",
+            "stemmed on",
+            "stemmed toward"
+          ],
+          "explanation": "stem from 引出原因。主詞是 hostility，原因則是人們對魔龍的恐懼和恨意。前面的 directed at Seti 說明敵意指向誰。"
+        },
+        {
+          "kind": "篇章",
+          "study": "might-as-well",
+          "quote": "Then you might as well change your name now.",
+          "question": "瑟緹為什麼說彼亞米斯乾脆現在就改名？",
+          "answer": "她在嗆他做不到自己剛立下的狠話",
+          "distractors": [
+            "她把彼亞米斯認成另一名騎士",
+            "她希望彼亞米斯加入她的家族",
+            "規則要求參賽者在決鬥前改名"
+          ],
+          "explanation": "前一句是彼亞米斯的威脅：若不能把她碎屍萬段，他就不叫彼亞米斯。might as well 字面是「乾脆……」，在這裡是順著他的話反擊。"
+        }
       ]
     },
     {
@@ -138,6 +228,69 @@ window.NovelReader.registerChapter({
         "first-conditional",
         "participle-active",
         "so-such"
+      ],
+      "practice": [
+        {
+          "kind": "搭配",
+          "study": "interpret",
+          "quote": "If I show even the slightest desire to fight, they’ll interpret it as a sign that I pose a threat.",
+          "answer": "interpret it as",
+          "distractors": [
+            "interpret it in",
+            "interpret it of",
+            "interpret it with"
+          ],
+          "explanation": "interpret A as B 是「把 A 解讀成 B」。A 是瑟緹流露出的戰意，B 是旁人認定她有威脅的跡象。"
+        },
+        {
+          "kind": "篇章",
+          "quote": "Then they’ll use that to put pressure on my father.",
+          "question": "接著上一句讀，that 指的是什麼？",
+          "answer": "旁人把瑟緹的戰意當成她有威脅的證據",
+          "distractors": [
+            "瑟緹父親允許彼亞米斯使用銀劍",
+            "瑟緹已經決定不再參賽",
+            "彼亞米斯先前打贏所有同齡騎士"
+          ],
+          "explanation": "that 回指前一句的整件事，並非只代替最近的單一名詞。瑟緹擔心村民用這種解讀來對父親施壓。"
+        },
+        {
+          "kind": "文法",
+          "study": "must-have",
+          "quote": "She must have put the last of her strength into it.",
+          "question": "彼亞米斯說的 must have put 在句中表達什麼？",
+          "answer": "他強烈推測她先前已把力氣全用完",
+          "distractors": [
+            "他現在命令她在下一擊使出全力",
+            "他打算稍後把力量借給她",
+            "他在回憶她以前每天都會做的事"
+          ],
+          "explanation": "must have + p.p. 在這裡用於推測過去。這個推斷反映彼亞米斯當下的想法，接下來的反擊會讓讀者驗證。"
+        },
+        {
+          "kind": "文法",
+          "study": "demand-that",
+          "quote": "Still others hurled spiteful insults, demanding that Seti be put on trial.",
+          "answer": "be put on trial",
+          "distractors": [
+            "puts on trial",
+            "is putting on trial",
+            "will put on trial"
+          ],
+          "explanation": "demand that + 主詞 + 原形動詞。瑟緹是被審判的人，所以用原形 be 加過去分詞 put，組成被動。"
+        },
+        {
+          "kind": "搭配",
+          "study": "come-close-to",
+          "quote": "Then she came close to overwhelming him.",
+          "answer": "overwhelming",
+          "distractors": [
+            "overwhelm",
+            "overwhelms",
+            "overwhelmed"
+          ],
+          "explanation": "come close to 表示差一點做到。這裡的 to 是介系詞，後面接 V-ing。"
+        }
       ]
     },
     {
@@ -178,6 +331,45 @@ window.NovelReader.registerChapter({
         "participle-passive",
         "so-such",
         "participle-perfect"
+      ],
+      "practice": [
+        {
+          "kind": "文法",
+          "study": "manage-to",
+          "quote": "It landed squarely on the blade Piamis had barely managed to raise.",
+          "answer": "to raise",
+          "distractors": [
+            "raising",
+            "raise",
+            "has raised"
+          ],
+          "explanation": "manage to + 原形動詞表示設法成功。barely 補充他只勉強把劍舉起來。"
+        },
+        {
+          "kind": "詞性",
+          "study": "on-impact",
+          "quote": "It shattered on impact.",
+          "question": "impact 在這裡的用法是哪一個？",
+          "answer": "名詞，指撞擊",
+          "distractors": [
+            "動詞，表示影響",
+            "形容詞，表示強烈的",
+            "副詞，描述碎裂的程度"
+          ],
+          "explanation": "on impact 是「撞上的那一刻」。介系詞 on 後面是名詞 impact，句子的動詞是 shattered。"
+        },
+        {
+          "kind": "文法",
+          "study": "perfect-passive",
+          "quote": "But the seed of rebellion has been planted in her heart!",
+          "answer": "has been planted",
+          "distractors": [
+            "have been planted",
+            "has planted",
+            "has being planted"
+          ],
+          "explanation": "主詞的中心字是單數 seed，所以用 has。種子是被種下的，使用現在完成式的被動 has been + p.p.。"
+        }
       ]
     }
   ]
