@@ -27,5 +27,10 @@ window.NOVEL_CATALOG = [
     "id": 5,
     "title": "Crime and Punishment",
     "file": "chapters/chapter-005.js?v=5206f046fcc4"
+  },
+  {
+    "id": 6,
+    "title": "Seti Shines",
+    "file": "chapters/chapter-006.js?v=ba5012901b7d"
   }
 ];
