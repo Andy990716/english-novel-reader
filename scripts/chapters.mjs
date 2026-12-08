@@ -22,7 +22,7 @@ function validateChapter(chapter, id, label) {
     }
     if (part.study !== undefined && (!Array.isArray(part.study) || !part.study.every(ref =>
       nonempty(ref) && Object.hasOwn(study, ref) && Array.isArray(study[ref]) &&
-      study[ref].length === 4 && study[ref].every(nonempty)))) {
+      (study[ref].length === 4 || study[ref].length === 5) && study[ref].slice(0, 4).every(nonempty)))) {
       throw new Error(label + ' has an unknown or invalid study entry in section ' + (index + 1) + '.');
     }
   }

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f4ed">
+<title>學測英文考點庫 · Novel English</title>
+<link rel="stylesheet" href="styles.css?v=20261123-scroll">
+<link rel="stylesheet" href="study.css?v=1">
+<script defer src="study.js?v=1"></script>
+</head>
+<body>
+<a class="skip-link" href="#bank">跳到考點庫</a>
+<header class="topbar">
+  <div class="topwrap study-top">
+    <a class="brand" href="./"><span class="brand-mark">N</span> NOVEL / ENGLISH</a>
+    <nav class="topactions" aria-label="小說書庫">
+      <a class="iconbutton" href="./">回書庫</a>
+      <a class="iconbutton" href="fate/">讀《操控她們》</a>
+    </nav>
+  </div>
+</header>
+<main class="study-page" id="bank">
+  <section class="study-hero" aria-labelledby="title">
+    <h1 id="title">學測英文考點庫</h1>
+    <p>查詞性、固定搭配和句型。點開條目可看原創例句、用法和參考資料。</p>
+  </section>
+  <div class="study-tools">
+    <label for="study-query">搜尋考點</label>
+    <input type="search" id="study-query" placeholder="例如：搭配、及物、despite、V-ing" autocomplete="off">
+    <div id="study-filters" role="group" aria-label="篩選考點">
+      <button type="button" data-filter="全部" aria-pressed="true">全部</button>
+      <button type="button" data-filter="真題" aria-pressed="false">真題正解</button>
+      <button type="button" data-filter="詞性" aria-pressed="false">詞性</button>
+      <button type="button" data-filter="搭配" aria-pressed="false">片語與搭配</button>
+      <button type="button" data-filter="文法" aria-pressed="false">文法</button>
+      <button type="button" data-filter="篇章" aria-pressed="false">篇章與答題</button>
+    </div>
+  </div>
+  <p id="study-status" role="status">正在載入考點庫…</p>
+  <div class="study-results" id="study-results"></div>
+  <button class="navbtn study-more" type="button" id="study-more" hidden>顯示更多考點</button>
+  <details class="study-reference">
+    <summary>參考來源與真題標記</summary>
+    <p>依據考試說明、具名教師與編輯的解析，以及英文用法教材整理。說明與例句為本站改寫或自編。</p>
+    <p>「真題正解」指所列的詞或片語曾是本站已核對的 111–115 學測第 1–20 題正解。點題號會開啟大考中心的正式題本。</p>
+    <ul id="study-sources"></ul>
+  </details>
+  <noscript><p>請開啟 JavaScript 以搜尋考點。</p></noscript>
+</main>
+</body>
+</html>
