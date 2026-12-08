@@ -13,6 +13,8 @@
   sheet.setAttribute('aria-labelledby', 'wordSheetTitle');
   document.body.append(sheet);
   const shards = new Map();
+  const deferredParagraphs = new Set();
+  let observer;
   let examIndex, anchor, active, previousTap, pressed;
   // Inflected forms share one card. Match phrases before individual headwords.
   const phraseRules = [
@@ -155,10 +157,36 @@
     }
     if (offset) { fragment.append(text.slice(offset)); p.replaceChildren(fragment); }
   }
-  function decorate(paragraphs,chapter) {
+  function reset() {
+    observer?.disconnect();
+    observer = null;
+    deferredParagraphs.clear();
+    pressed = null;
+    active = null;
     hidePeek();
+  }
+  function decorate(paragraphs, chapter) {
     const patterns = chapterRules(chapter);
-    for (const p of paragraphs) annotate(p,patterns);
+    if (!('IntersectionObserver' in window)) {
+      for (const paragraph of paragraphs) annotate(paragraph, patterns);
+      return;
+    }
+    const nearReader = new IntersectionObserver(entries => {
+      if (observer !== nearReader) return;
+      const selection = getSelection();
+      for (const {isIntersecting, target} of entries) {
+        if (!isIntersecting) continue;
+        if (selection && !selection.isCollapsed && selection.containsNode(target, true)) {
+          deferredParagraphs.add(target);
+          continue;
+        }
+        nearReader.unobserve(target);
+        deferredParagraphs.delete(target);
+        annotate(target, patterns);
+      }
+    }, {rootMargin: '850px 0px'});
+    observer = nearReader;
+    for (const paragraph of paragraphs) nearReader.observe(paragraph);
   }
   function hidePeek() {
     anchor?.classList.remove('lookup-active');
@@ -352,7 +380,15 @@
   };
   document.addEventListener('pointerdown',event => { if(anchor && event.target!==peek && !anchor.contains(event.target)) hidePeek(); });
   document.addEventListener('keydown',event => { if(event.key==='Escape' && anchor) {const word=anchor;hidePeek();word.focus({preventScroll:true});} });
+  document.addEventListener('selectionchange', () => {
+    if (!observer || !deferredParagraphs.size || !getSelection()?.isCollapsed) return;
+    for (const paragraph of deferredParagraphs) {
+      observer.unobserve(paragraph);
+      observer.observe(paragraph);
+    }
+    deferredParagraphs.clear();
+  });
   for (const event of ['scroll','resize','hashchange']) window.addEventListener(event, hidePeek,{passive:true});
   document.querySelectorAll('.open-wordbook').forEach(button => button.onclick = showBook);
-  window.NovelWords = {decorate};
+  window.NovelWords = {decorate, reset};
 })();

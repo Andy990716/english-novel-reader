@@ -126,6 +126,10 @@
     $('chapterSearch').addEventListener('input', renderContents);
     $('continueReading').onclick = () => window.NovelReader.open(Number(window.NovelReader.getState().chapter) || 1, true);
     $('addBookmark').onclick = () => addBookmark();
+    $('reader').addEventListener('click', event => {
+      const button = event.target.closest('.paragraph-mark');
+      if (button) addBookmark(Number(button.dataset.paragraph), true);
+    });
     window.addEventListener('hashchange', () => route());
     window.addEventListener('storage', event => { if (event.key === key || event.key === null) {
       if ($('libraryHome').hidden) refreshBookmarkButtons();

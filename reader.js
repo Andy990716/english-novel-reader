@@ -8,6 +8,7 @@
   let studyBank;
   let list = [], current = null, loaded = false, navigation = 0, gesture = 0;
   let saveTimer = 0, noticeTimer = 0, paragraphs = [];
+  let lastSaved;
   const state = { theme: 'light', background: 'glow', size: 18, vocab: true, chapter: 1, positions: {}, anchors: {}, percentages: {}, font: 'serif', lineHeight: '1.9', art: true };
   try {
     const saved = JSON.parse(localStorage.getItem(key) || '{}');
@@ -28,7 +29,14 @@
     if (text !== undefined) node.textContent = text;
     return node;
   }
-  function save() { try { localStorage.setItem(key, JSON.stringify(state)); } catch (_) {} }
+  function save() {
+    try {
+      const snapshot = JSON.stringify(state);
+      if (snapshot === lastSaved) return;
+      localStorage.setItem(key, snapshot);
+      lastSaved = snapshot;
+    } catch (_) {}
+  }
   function notice(text) {
     $('readerNotice').textContent = text;
     $('readerNotice').hidden = false;
@@ -121,20 +129,20 @@
 
   function paint(chapter) {
     const box = $('reader');
-    box.replaceChildren();
+    const content = document.createDocumentFragment();
+    const partLinks = document.createDocumentFragment();
     const intro = make('div', 'chapter-intro');
     intro.append(make('div', 'chapter-kicker', 'CHAPTER ' + String(chapter.id).padStart(2, '0')), make('h2', '', chapter.title));
-    box.append(intro);
+    content.append(intro);
     const item = list.find(item => item.id === chapter.id);
     if (item.image) {
       const image = make('img', 'chapter-illustration');
       image.src = item.image;
       image.alt = 'Chapter ' + chapter.id + ' — ' + chapter.title + ' illustration';
       image.width = 1672; image.height = 941; image.decoding = 'async';
-      box.append(image);
+      content.append(image);
     }
-    $('partList').replaceChildren();
-    let paragraphIndex = 0;
+    const nextParagraphs = [];
     chapter.parts.forEach((part, index) => {
       const section = make('section', 'part');
       section.id = 'part-' + index;
@@ -144,18 +152,18 @@
         section.scrollIntoView({ behavior: 'instant', block: 'start' });
         progress();
       };
-      $('partList').append(jump);
+      partLinks.append(jump);
       const body = make('div', 'paragraphs');
       part.paragraphs.forEach(text => {
         const row = make('div', 'paragraph-row');
         const p = make('p', /^[“"‘]/.test(text) ? 'dialogue' : '', text);
-        const id = paragraphIndex++;
+        const id = nextParagraphs.length;
         p.dataset.paragraph = id;
+        nextParagraphs.push(p);
         const mark = make('button', 'paragraph-mark', '＋');
         mark.type = 'button';
         mark.dataset.paragraph = id;
         mark.setAttribute('aria-label', '第 ' + (id + 1) + ' 段書籤');
-        mark.onclick = () => window.NovelLibrary.addBookmark(id, true);
         row.append(p, mark); body.append(row);
       });
       section.append(body);
@@ -171,10 +179,11 @@
         });
         card.append(grid); section.append(card);
       }
-      box.append(section);
+      content.append(section);
     });
-    paragraphs = Array.from(box.querySelectorAll('.paragraphs p'));
-    window.NovelWords?.decorate(paragraphs, chapter);
+    box.replaceChildren(content);
+    $('partList').replaceChildren(partLinks);
+    paragraphs = nextParagraphs;
     window.NovelLibrary.refreshBookmarkButtons();
     const words = chapter.parts.flatMap(p => p.paragraphs).join(' ').trim().split(/\s+/).length;
     $('readingTime').textContent = words.toLocaleString() + ' words · 約 ' + Math.ceil(words / 180) + ' 分鐘';
@@ -217,6 +226,7 @@
     const savedTop = state.positions[item.id];
     const anchor = state.anchors[item.id] ? { ...state.anchors[item.id] } : null;
     current = item.id; loaded = false; paragraphs = [];
+    window.NovelWords?.reset();
     state.chapter = current; save();
     $('libraryHome').hidden = true; $('readingView').hidden = false;
     if (location.hash !== '#chapter-' + current) history.pushState(null, '', '#chapter-' + current);
@@ -237,6 +247,7 @@
         else top = $('readingView').getBoundingClientRect().top + scrollY - (innerWidth > 850 ? 85 : 12);
         window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
       }
+      window.NovelWords?.decorate(paragraphs, chapter);
       loaded = true; progress();
       return true;
     } catch (_) {
@@ -249,7 +260,12 @@
       return false;
     }
   }
-  function leave() { progress(); save(); navigation++; loaded = false; }
+  function leave() {
+    progress(); save();
+    navigation++;
+    loaded = false;
+    window.NovelWords?.reset();
+  }
   function next(delta) {
     const index = list.findIndex(item => item.id === current);
     if (list[index + delta]) open(list[index + delta].id);
