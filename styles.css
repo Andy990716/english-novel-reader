@@ -80,16 +80,3 @@ html[data-font=sans] .paragraphs{font-family:system-ui,-apple-system,sans-serif}
 
 /* Keep a vertical swipe at the document boundary from triggering a bounce. */
 @media (pointer:coarse){html{overscroll-behavior-y:none}}
-
-.continuation{margin:1.2rem 0;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.continuation[hidden],.continuation [hidden]{display:none}
-.continuation p{margin:.6rem 0 0}
-.mail-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
-.mail-actions .navbtn{text-decoration:none}
-.mail-app-link{display:inline-block;margin-top:.4rem;padding:.3rem 0;color:var(--accent);font-size:.85rem}
-.mail-dialog{width:min(420px,calc(100vw - 28px));max-height:85dvh;overflow:auto;border:1px solid var(--line);border-radius:16px;padding:1.4rem;background:var(--surface);color:var(--ink)}
-.mail-dialog::backdrop{background:#12191888}
-.mail-dialog h2{margin:0;font-size:1.3rem}
-.mail-dialog label{display:grid;gap:.3rem;margin:.85rem 0}
-.mail-dialog input{width:100%;padding:.6rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.mail-dialog .mail-actions{justify-content:flex-end}
