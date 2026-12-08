@@ -160,5 +160,6 @@
   "compulsory-adj": ["compulsory", "形容詞 adj.", "義務的；強制的", "required attendance 可寫成 Attendance is compulsory. compulsory 作主詞補語。", {"kind": "詞性", "sources": ["ceec"], "exam": "compulsory"}],
   "severe-severely": ["severe／severely", "形容詞 adj.／副詞 adv.", "嚴重的／嚴重地", "The storm caused severe damage. The roof was severely damaged. 看 severe 修飾名詞，severely 修飾 damaged。", {"kind": "詞性", "sources": ["ceec", "cam-class"], "exam": "severe"}],
   "potentially-potential": ["potentially／potential", "副詞 adv.／形容詞 adj.、名詞 n.", "有可能地／可能的、潛力", "a potentially dangerous shortcut 中，potentially 修飾形容詞 dangerous。", {"kind": "詞性", "sources": ["ceec", "cam-class"], "exam": "potentially"}],
-  "supposedly-supposed": ["supposedly／supposed", "副詞 adv.／形容詞 adj.", "據稱／據稱的", "The soup was supposedly homemade. supposedly 表示這是別人宣稱的資訊。", {"kind": "詞性", "sources": ["ceec", "cam-class"], "exam": "supposedly"}]
+  "supposedly-supposed": ["supposedly／supposed", "副詞 adv.／形容詞 adj.", "據稱／據稱的", "The soup was supposedly homemade. supposedly 表示這是別人宣稱的資訊。", {"kind": "詞性", "sources": ["ceec", "cam-class"], "exam": "supposedly"}],
+  "enough-to": ["enough + N + to V／adj. + enough + to V", "enough 作限定詞或程度副詞", "有足夠的……可以做某事", "The blow had enough force to split stone. enough 放名詞 force 前。若改成 It was strong enough to split stone，enough 放在形容詞 strong 後。"]
 }

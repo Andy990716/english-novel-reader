@@ -31,6 +31,6 @@ window.NOVEL_CATALOG = [
   {
     "id": 6,
     "title": "Seti Shines",
-    "file": "chapters/chapter-006.js?v=ee973e6119e7"
+    "file": "chapters/chapter-006.js?v=6b8eb10188eb"
   }
 ];
