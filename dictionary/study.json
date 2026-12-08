@@ -319,5 +319,9 @@
   "solution-to": ["a solution to", "名詞＋介系詞", "……的解決方法", "They found a solution to the water shortage. to 後接要解決的問題；an answer to a question 也常用 to。", {"kind": "搭配", "sources": ["cam-solution", "cam-noun-prep"]}],
   "take-advantage-of": ["take advantage of", "動詞＋名詞＋介系詞", "善用／占……的便宜", "They took advantage of the brief silence to slip away. 接機會常是善用，接人則可能有占便宜的意思。", {"kind": "搭配", "sources": ["d:take-advantage-of"]}],
   "put-an-end-to": ["put an end to", "動詞搭配 · to 是介系詞", "終止、使不再持續", "The announcement put an end to the argument. to 後接被停止的事。", {"kind": "搭配", "sources": ["d:put-an-end-to"]}],
-  "read-between-the-lines": ["read between the lines", "動詞慣用語", "讀出弦外之音", "Reading between the lines, she realized the invitation was a warning. 可用於信件、對話或文章中沒有明說的意思。", {"kind": "搭配", "sources": ["d:read-between-the-lines"]}]
+  "read-between-the-lines": ["read between the lines", "動詞慣用語", "讀出弦外之音", "Reading between the lines, she realized the invitation was a warning. 可用於信件、對話或文章中沒有明說的意思。", {"kind": "搭配", "sources": ["d:read-between-the-lines"]}],
+  "ought-to": ["ought to + 原形動詞", "半情態動詞", "應該；照理會", "The ink ought to be dry by now. 這裡是依經驗推測「照理已經乾了」。You ought to tell her. 則是在給建議。ought 不隨人稱變化。", {"kind": "文法", "sources": ["cam-ought"]}],
+  "hear-someone-out": ["hear someone out", "可分片語動詞", "聽某人把話說完", "They disagreed with Liv but heard her out. 受詞是代名詞時放在 hear 和 out 中間。hear 的過去式和過去分詞都是 heard。", {"kind": "搭配", "sources": ["d:hear-out"]}],
+  "sink-in": ["sink in", "不及物片語動詞", "消息或事實逐漸被理解；慢慢有了實感", "Only on the train home did the news sink in. 主詞是逐漸被理解的消息。過去式可用 sank in。", {"kind": "搭配", "sources": ["d:sink-in"]}],
+  "rule-out": ["rule something out", "可分片語動詞", "排除某種可能", "The footprints ruled out an accident. 代名詞放在中間，如 rule it out。名詞也能放在中間，如 rule that possibility out。", {"kind": "搭配", "sources": ["d:rule-out"]}]
 }

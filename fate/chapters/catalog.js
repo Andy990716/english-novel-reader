@@ -32,5 +32,15 @@ window.NOVEL_CATALOG = [
     "id": 6,
     "title": "Seti Shines",
     "file": "chapters/chapter-006.js?v=6b8eb10188eb"
+  },
+  {
+    "id": 7,
+    "title": "What If It Wasn’t a Dream?",
+    "file": "chapters/chapter-007.js?v=c71c2cc23750"
+  },
+  {
+    "id": 8,
+    "title": "Really? You’d Better Mean It!",
+    "file": "chapters/chapter-008.js?v=8e07d331add8"
   }
 ];

@@ -424,5 +424,9 @@
   "d:distinguish": ["Cambridge｜distinguish", "https://dictionary.cambridge.org/dictionary/english/distinguish"],
   "d:take-advantage-of": ["Cambridge｜take advantage of", "https://dictionary.cambridge.org/dictionary/english/take-advantage-of?q=take+advantage+of"],
   "d:put-an-end-to": ["Cambridge｜put an end to", "https://dictionary.cambridge.org/dictionary/english/put-an-end-to"],
-  "d:read-between-the-lines": ["Cambridge｜read between the lines", "https://dictionary.cambridge.org/dictionary/english/read-between-the-lines"]
+  "d:read-between-the-lines": ["Cambridge｜read between the lines", "https://dictionary.cambridge.org/dictionary/english/read-between-the-lines"],
+  "cam-ought": ["Cambridge English Grammar Today｜ought to", "https://dictionary.cambridge.org/grammar/british-grammar/ought"],
+  "d:hear-out": ["Cambridge｜hear someone out", "https://dictionary.cambridge.org/dictionary/english/hear-out"],
+  "d:sink-in": ["Cambridge｜sink in", "https://dictionary.cambridge.org/us/dictionary/english/sink-in"],
+  "d:rule-out": ["Cambridge Learner’s Dictionary｜rule sb/sth out", "https://dictionary.cambridge.org/us/dictionary/learner-english/rule-sb-sth-out"]
 }
