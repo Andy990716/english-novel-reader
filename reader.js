@@ -196,6 +196,7 @@
       if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
     });
     const index = list.findIndex(item => item.id === chapter.id);
+    window.NovelContinuation?.show(chapter.id, list);
     $('prevBtn').disabled = index === 0;
     $('nextBtn').disabled = index === list.length - 1;
     $('nextBtn').textContent = index === list.length - 1 ? '已讀到最新章' : '下一章 →';
@@ -226,6 +227,7 @@
     const savedTop = state.positions[item.id];
     const anchor = state.anchors[item.id] ? { ...state.anchors[item.id] } : null;
     current = item.id; loaded = false; paragraphs = [];
+    window.NovelContinuation?.hide();
     window.NovelWords?.reset();
     state.chapter = current; save();
     $('libraryHome').hidden = true; $('readingView').hidden = false;
