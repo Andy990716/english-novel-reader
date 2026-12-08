@@ -1,8 +1,10 @@
 (function () {
   'use strict';
   const book = document.documentElement.dataset.book;
+  const studyURL = new URL('dictionary/study.json', document.currentScript.src);
   const key = book ? 'novel-reader-progress-v2-' + book : 'novel-reader-progress-v2';
   const data = new Map(), loads = new Map();
+  let studyBank;
   let list = [], current = null, loaded = false, navigation = 0, gesture = 0;
   let saveTimer = 0, noticeTimer = 0, paragraphs = [];
   const state = { theme: 'light', size: 18, vocab: true, chapter: 1, positions: {}, anchors: {}, percentages: {}, font: 'serif', lineHeight: '1.9', art: true };
@@ -75,6 +77,43 @@
     $('progress').style.width = pct + '%';
     $('readingPercent').textContent = '本章 ' + pct + '%';
   }
+  function showStudy(refs) {
+    const panel = make('details', 'vocab-card study-panel');
+    const summary = make('summary', 'study-summary', '本節學測重點');
+    const body = make('div', 'study-list');
+    summary.append(make('span', 'study-count', refs.length + ' 個考點'));
+    panel.append(summary, body);
+    let loadedNotes = false;
+    panel.addEventListener('toggle', async () => {
+      if (!panel.open || loadedNotes) return;
+      body.textContent = '正在載入……';
+      try {
+        studyBank ??= fetch(studyURL, {cache: 'no-cache'}).then(response => {
+          if (!response.ok) throw new Error('Study notes unavailable');
+          return response.json();
+        }).catch(error => {
+          studyBank = null;
+          throw error;
+        });
+        const entries = await studyBank;
+        if (!panel.isConnected) return;
+        body.replaceChildren();
+        for (const ref of refs) {
+          const [term, role, meaning, usage] = entries[ref];
+          const row = make('div', 'study-entry');
+          const label = make('h4', 'study-term', term);
+          label.lang = 'en';
+          row.append(label, make('span', 'study-role', role), make('p', 'study-meaning', meaning), make('p', 'study-usage', usage));
+          body.append(row);
+        }
+        loadedNotes = true;
+      } catch {
+        body.textContent = '暫時無法載入學測重點，收合後再打開可重試。';
+      }
+    });
+    return panel;
+  }
+
   function paint(chapter) {
     const box = $('reader');
     box.replaceChildren();
@@ -115,6 +154,7 @@
         row.append(p, mark); body.append(row);
       });
       section.append(body);
+      if (part.study?.length) section.append(showStudy(part.study));
       if (part.vocab.length) {
         const card = make('div', 'vocab-card'), grid = make('div', 'vocab-grid');
         card.append(make('h4', '', 'KEY VOCABULARY · 重點單字'));

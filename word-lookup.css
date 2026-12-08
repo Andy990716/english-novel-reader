@@ -82,3 +82,19 @@
 .word-exam-meta, .word-exam-link { margin: 0; font-size: .78rem; }
 .word-exam-meta { color: var(--sub); }
 .word-exam-link { color: var(--accent); text-underline-offset: .2em; }
+
+.study-panel { padding: 0; border: 1px solid var(--line); }
+.study-summary {
+  padding: .75rem 1rem;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.study-count { margin-left: .65rem; color: var(--sub); font-size: .75rem; font-weight: 400; }
+.study-list { padding: 0 1rem .4rem; }
+.study-entry { padding: .9rem 0; border-top: 1px solid var(--line); font-size: .88rem; }
+.study-entry h4.study-term { margin: 0 0 .25rem; font-size: 1rem; letter-spacing: normal; color: var(--ink); }
+.study-role { display: inline-block; padding: .08rem .45rem; color: var(--accent); background: var(--surface); border-radius: .3rem; font-size: .78rem; font-weight: 650; }
+.study-meaning { margin: .38rem 0 .2rem; font-weight: 600; }
+.study-usage { margin: 0; color: var(--sub); }

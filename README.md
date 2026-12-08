@@ -16,7 +16,7 @@ The site entrypoint is `index.html`. Static files `styles.css`, `reader.js`, `ch
 
 ## Update the novel
 
-Draft the English translation in a temporary Markdown file. Use `#` for the chapter title, `##` for each section, and blank lines between paragraphs. An optional `### Vocabulary` block at the end of each section accepts bullet points in the reader’s existing `word (n.) 繁中意思` format. The shared dictionary and exam index are available automatically in new chapters.
+Draft the English translation in a temporary Markdown file. Use `#` for the chapter title, `##` for each section, and blank lines between paragraphs. An optional `### Vocabulary` block at the end of each section accepts bullet points in the reader’s existing `word (n.) 繁中意思` format. The shared dictionary and exam index are available automatically in new chapters. Use an optional `### Study` block with bullet-point IDs from `dictionary/study.json` for reusable part-of-speech, collocation and grammar notes. Each entry stores the term, its grammatical role, meaning and usage. The reader loads these notes when the section’s study panel opens.
 
 ```md
 # Chapter Title
@@ -29,6 +29,9 @@ The second paragraph of the translation.
 
 ### Vocabulary
 - at a glance (phr.) 一眼就能看出
+
+### Study
+- rely-on
 ```
 
 From the repository root, run the command below with the target chapter number and draft path. Use `fate` for *I Really Didn’t Mean to Control Them!* or `faceless-mask` for *Wait, They’re All Real?*.

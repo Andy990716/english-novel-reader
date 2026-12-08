@@ -5,3 +5,5 @@ Whenever the narrative or dialogue mentions Qiu Qianluo’s age, render her age 
 Use natural B2–C1 English and favor vocabulary and collocations useful for Taiwan’s GSAT when they fit the scene. Preserve the original imagery, voice and cultural wordplay. Reuse spellings and recurring terms from the preceding chapter.
 
 Draft the translation as plain Markdown in scratch. Run `npm run chapters -- add <fate|faceless-mask> <chapter-number> <draft.md>` from the repository root to create the chapter and update the website. The README has the draft format. The shared lookup already provides definitions and exam data, so use optional section glossaries for idioms, cultural references and context-specific meanings. Run `npm run chapters -- check` before publishing.
+
+For GSAT-focused reading, use the optional `### Study` blocks to reference study entries already in `dictionary/study.json`. Highlight how the word or pattern is actually used in the passage, especially its part of speech and what can follow it. Add a shared entry only when the passage contains a useful point the bank does not yet cover.

@@ -9,6 +9,7 @@ const chapterScript = 'window.NovelReader.registerChapter';
 const checksum = text => createHash('sha256').update(text).digest('hex').slice(0, 12);
 const chapterName = id => 'chapter-' + String(id).padStart(3, '0');
 const nonempty = text => typeof text === 'string' && text.trim().length > 0;
+const study = JSON.parse(readFileSync(resolve(root, 'dictionary/study.json'), 'utf8'));
 
 function validateChapter(chapter, id, label) {
   if (chapter?.id !== id || !nonempty(chapter.title) || !Array.isArray(chapter.parts) || !chapter.parts.length) {
@@ -18,6 +19,11 @@ function validateChapter(chapter, id, label) {
     if (!nonempty(part?.title) || !Array.isArray(part.paragraphs) || !part.paragraphs.length ||
         !part.paragraphs.every(nonempty) || !Array.isArray(part.vocab) || !part.vocab.every(nonempty)) {
       throw new Error(label + ' has an incomplete section at position ' + (index + 1) + '.');
+    }
+    if (part.study !== undefined && (!Array.isArray(part.study) || !part.study.every(ref =>
+      nonempty(ref) && Object.hasOwn(study, ref) && Array.isArray(study[ref]) &&
+      study[ref].length === 4 && study[ref].every(nonempty)))) {
+      throw new Error(label + ' has an unknown or invalid study entry in section ' + (index + 1) + '.');
     }
   }
 }
@@ -39,7 +45,7 @@ function readDraft(text, id, file) {
   const [heading, ...lines] = text.trim().split(/\r?\n/);
   if (!heading.startsWith('# ')) throw new Error(file + ' must begin with a chapter title using #.');
   const chapter = { id, title: heading.slice(2).trim(), parts: [] };
-  let section, paragraph = [], vocabulary = false;
+  let section, paragraph = [], list;
 
   function flushParagraph() {
     if (paragraph.length) section.paragraphs.push(paragraph.join(' '));
@@ -52,18 +58,18 @@ function readDraft(text, id, file) {
       flushParagraph();
       section = { title: line.slice(3).trim(), paragraphs: [], vocab: [] };
       chapter.parts.push(section);
-      vocabulary = false;
+      list = undefined;
     } else if (!line) {
       flushParagraph();
     } else if (!section) {
       throw new Error(file + ' needs a ## section heading before the prose.');
-    } else if (line === '### Vocabulary') {
+    } else if (line === '### Vocabulary' || line === '### Study') {
       flushParagraph();
-      vocabulary = true;
-    } else if (vocabulary && line.startsWith('- ')) {
-      section.vocab.push(line.slice(2).trim());
-    } else if (vocabulary || /^#+ /.test(line)) {
-      throw new Error(file + ' has an unexpected heading or vocabulary line: ' + line);
+      list = line === '### Vocabulary' ? section.vocab : (section.study ??= []);
+    } else if (list && line.startsWith('- ')) {
+      list.push(line.slice(2).trim());
+    } else if (list || /^#+ /.test(line)) {
+      throw new Error(file + ' has an unexpected heading or list item: ' + line);
     } else {
       paragraph.push(line);
     }
