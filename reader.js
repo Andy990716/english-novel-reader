@@ -1,13 +1,14 @@
 (function () {
   'use strict';
   const book = document.documentElement.dataset.book;
+  const appearance = window.NovelAppearance;
   const studyURL = new URL('dictionary/study.json', document.currentScript.src);
   const key = book ? 'novel-reader-progress-v2-' + book : 'novel-reader-progress-v2';
   const data = new Map(), loads = new Map();
   let studyBank;
   let list = [], current = null, loaded = false, navigation = 0, gesture = 0;
   let saveTimer = 0, noticeTimer = 0, paragraphs = [];
-  const state = { theme: 'light', size: 18, vocab: true, chapter: 1, positions: {}, anchors: {}, percentages: {}, font: 'serif', lineHeight: '1.9', art: true };
+  const state = { theme: 'light', background: 'glow', size: 18, vocab: true, chapter: 1, positions: {}, anchors: {}, percentages: {}, font: 'serif', lineHeight: '1.9', art: true };
   try {
     const saved = JSON.parse(localStorage.getItem(key) || '{}');
     if (saved && typeof saved === 'object') Object.assign(state, saved);
@@ -16,10 +17,11 @@
     if (!state[field] || typeof state[field] !== 'object' || Array.isArray(state[field])) state[field] = {};
   }
   state.size = Math.max(15, Math.min(28, Number(state.size) || 18));
-  if (!['light', 'dark', 'sepia'].includes(state.theme)) state.theme = 'light';
+  Object.assign(state, appearance.read() || appearance.normalize(state));
   if (!['1.7', '1.9', '2.2'].includes(String(state.lineHeight))) state.lineHeight = '1.9';
   if (!['serif', 'sans'].includes(state.font)) state.font = 'serif';
   const $ = id => document.getElementById(id);
+  const themeOptions = document.querySelectorAll('[data-theme-choice]');
   function make(tag, cls, text) {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -34,7 +36,7 @@
     noticeTimer = setTimeout(() => { $('readerNotice').hidden = true; }, 2800);
   }
   function applySettings() {
-    document.documentElement.dataset.theme = state.theme;
+    appearance.apply(state);
     document.documentElement.dataset.font = state.font;
     document.documentElement.style.setProperty('--size', state.size + 'px');
     document.documentElement.style.setProperty('--leading', state.lineHeight);
@@ -47,11 +49,14 @@
     $('fontPlus').disabled = state.size >= 28;
     $('fontFamily').value = state.font;
     $('lineHeight').value = state.lineHeight;
-    $('themeSelect').value = state.theme;
+    $('backgroundSelect').value = state.background;
+    for (const option of themeOptions) {
+      option.setAttribute('aria-pressed', String(option.dataset.themeChoice === state.theme));
+    }
     $('artToggle').checked = state.art;
-    $('themeBtn').setAttribute('aria-label', state.theme === 'dark' ? '切換暖白模式' : '切換深色模式');
-    const meta = document.querySelector('meta[name="theme-color"]');
-    meta.content = state.theme === 'dark' ? '#161a1b' : state.theme === 'sepia' ? '#eee3cf' : '#f7f4ed';
+    const themeAction = state.theme === 'dark' || state.theme === 'dusk' ? '切換暖白模式' : '切換深色模式';
+    $('themeBtn').setAttribute('aria-label', themeAction);
+    $('themeBtn').title = themeAction;
   }
   function position() {
     if (!paragraphs.length) return null;
@@ -263,14 +268,22 @@
     });
     $('chapterSelect').onchange = event => open(Number(event.target.value));
     $('prevBtn').onclick = () => next(-1); $('nextBtn').onclick = () => next(1);
-    const update = (field, value) => { state[field] = value; applySettings(); save(); };
-    $('themeBtn').onclick = () => update('theme', state.theme === 'dark' ? 'light' : 'dark');
+    const update = (field, value) => {
+      state[field] = value;
+      if (field === 'theme' || field === 'background') appearance.save(state);
+      applySettings();
+      save();
+    };
+    $('themeBtn').onclick = () => update('theme', state.theme === 'dark' || state.theme === 'dusk' ? 'light' : 'dark');
     $('fontPlus').onclick = () => update('size', Math.min(28, state.size + 1));
     $('fontMinus').onclick = () => update('size', Math.max(15, state.size - 1));
     $('vocabToggle').onclick = () => update('vocab', !state.vocab);
     $('fontFamily').onchange = event => update('font', event.target.value);
     $('lineHeight').onchange = event => update('lineHeight', event.target.value);
-    $('themeSelect').onchange = event => update('theme', event.target.value);
+    for (const option of themeOptions) {
+      option.onclick = () => update('theme', option.dataset.themeChoice);
+    }
+    $('backgroundSelect').onchange = event => update('background', event.target.value);
     $('artToggle').onchange = event => update('art', event.target.checked);
     $('settingsBtn').onclick = () => $('settingsDialog').showModal();
     document.querySelector('.skip-link').onclick = event => {

@@ -8,6 +8,8 @@
 <title>Wait, They’re All Real? · English Reader</title>
 <link rel="stylesheet" href="styles.css?v=20261123-scroll" />
 <link rel="stylesheet" href="word-lookup.css?v=study-1" />
+<link rel="stylesheet" href="appearance.css?v=1" />
+<script src="appearance.js?v=1"></script>
 </head>
 <body>
 <a class="skip-link" href="#reader">跳到閱讀內容</a>
@@ -53,7 +55,17 @@
 <div class="setting-row"><span>字體大小</span><div><button id="fontMinus" class="iconbutton" aria-label="縮小字體">A−</button> <output id="fontSizeLabel"></output> <button id="fontPlus" class="iconbutton" aria-label="放大字體">A+</button></div></div>
 <label class="setting-row">閱讀字型<select id="fontFamily"><option value="serif">襯線 · 小說風格</option><option value="sans">無襯線 · 清晰簡潔</option></select></label>
 <label class="setting-row">行距<select id="lineHeight"><option value="1.7">緊湊</option><option value="1.9">標準</option><option value="2.2">寬鬆</option></select></label>
-<label class="setting-row">配色<select id="themeSelect"><option value="light">暖白紙頁</option><option value="sepia">柔和米色</option><option value="dark">深色夜讀</option></select></label>
+<fieldset class="theme-settings">
+  <legend>閱讀配色</legend>
+  <div class="theme-options">
+    <button type="button" class="theme-option" data-theme-choice="light" aria-pressed="true">暖白</button>
+    <button type="button" class="theme-option" data-theme-choice="sepia" aria-pressed="false">米色</button>
+    <button type="button" class="theme-option" data-theme-choice="moss" aria-pressed="false">苔綠</button>
+    <button type="button" class="theme-option" data-theme-choice="dusk" aria-pressed="false">暮紫</button>
+    <button type="button" class="theme-option" data-theme-choice="dark" aria-pressed="false">夜讀</button>
+  </div>
+</fieldset>
+<label class="setting-row">頁面背景<select id="backgroundSelect"><option value="glow">柔光</option><option value="paper">紙紋</option><option value="plain">純色</option></select></label>
 <label class="setting-row">章首插圖<input id="artToggle" type="checkbox"></label>
 <p class="muted">長按正文可選字；點段落旁的「＋」收藏，再點「✓」取消。</p>
 <p class="muted">詞級依<a href="https://www.ceec.edu.tw/xmdoc?xsmsid=0K213553204833715309" target="_blank" rel="noopener">大考中心高中英文參考詞彙表</a>。釋義整合編寫內容與 <a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener">ECDICT</a>。</p>
@@ -61,7 +73,7 @@
 <div id="readerNotice" class="reader-notice" role="status" hidden></div>
 <button id="jumpTop" class="jump-top" aria-label="回到上方" title="回到上方">↑</button>
 <script src="word-lookup.js?v=4"></script>
-<script src="reader.js?v=study-1"></script>
+<script src="reader.js?v=appearance-1"></script>
 <script src="chapters/catalog.js?v=84640b058c75"></script>
 <script src="library.js?v=faceless-mask-1"></script><script>window.NovelReader.init(); window.NovelLibrary.init();</script>
 </body>
