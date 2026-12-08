@@ -4461,11 +4461,24 @@
     "zoos": 8
   },
   "phrases": {
+    "accompanied by": 2,
     "after all": 8,
+    "as such": 16,
     "as well": 26,
     "bring up": 16,
+    "compete for": 2,
+    "equipped with": 12,
     "even though": 2,
+    "exposure to": 10,
+    "free of": 2,
+    "gave rise to": 10,
+    "had yet to develop": 16,
+    "it turns out": 16,
+    "meant to be": 16,
     "other than": 1,
+    "pose as": 4,
+    "preventive measures": 8,
+    "responsive to": 16,
     "used to": 3
   },
   "checkedPhrases": [
@@ -4473,8 +4486,10 @@
     "a series of",
     "a shred of decency",
     "a stand of reeds",
+    "accompanied by",
     "after all",
     "as if",
+    "as such",
     "as well",
     "at the expense of",
     "back down",
@@ -4490,27 +4505,35 @@
     "child groom",
     "come down with",
     "come to one's senses",
+    "compete for",
     "compulsory schooling",
     "cultivation sect",
     "descend from heaven",
     "disgusting creep",
     "draw the line",
     "earthy tang",
+    "equipped with",
     "even though",
+    "exposure to",
+    "free of",
     "fuse with",
     "game instance",
+    "gave rise to",
     "get away with",
     "get carried away",
     "go numb",
     "go to someone's head",
+    "had yet to develop",
     "in an instant",
     "in the prime of one's life",
+    "it turns out",
     "keep to oneself",
     "let alone",
     "let it out",
     "lose one's temper",
     "make out",
     "make sense of",
+    "meant to be",
     "natural anomaly",
     "on top of that",
     "other than",
@@ -4518,7 +4541,10 @@
     "out of prejudice",
     "overwhelming urge",
     "pearly sheen",
+    "pose as",
     "pound like a drum",
+    "preventive measures",
+    "responsive to",
     "rite of passage",
     "rooted to the spot",
     "so be it",
@@ -4987,6 +5013,184 @@
         115,
         16
       ]
+    ],
+    "compete for": [
+      [
+        112,
+        13
+      ]
+    ],
+    "exposure to": [
+      [
+        112,
+        14
+      ]
+    ],
+    "free of": [
+      [
+        112,
+        16
+      ]
+    ],
+    "accompanied by": [
+      [
+        112,
+        20
+      ]
+    ],
+    "pose as": [
+      [
+        113,
+        11
+      ]
+    ],
+    "equipped with": [
+      [
+        113,
+        17
+      ]
+    ],
+    "gave rise to": [
+      [
+        114,
+        14
+      ]
+    ],
+    "preventive measures": [
+      [
+        114,
+        19
+      ]
+    ],
+    "it turns out": [
+      [
+        115,
+        11
+      ]
+    ],
+    "responsive to": [
+      [
+        115,
+        15
+      ]
+    ],
+    "had yet to develop": [
+      [
+        115,
+        17
+      ]
+    ],
+    "meant to be": [
+      [
+        115,
+        18
+      ]
+    ],
+    "as such": [
+      [
+        115,
+        19
+      ]
     ]
+  },
+  "answerForms": {
+    "111": {
+      "1": "delivered",
+      "2": "assistant",
+      "3": "puppet",
+      "4": "potentially",
+      "5": "Tagging",
+      "6": "agreeable",
+      "7": "visible",
+      "8": "eventual",
+      "9": "quest",
+      "10": "blushes",
+      "11": "initiated",
+      "13": "end",
+      "14": "releases",
+      "16": "other than",
+      "17": "used to be",
+      "18": "intensified",
+      "20": "tolerate"
+    },
+    "112": {
+      "1": "sticky",
+      "2": "pose",
+      "3": "ancestors",
+      "4": "bare",
+      "5": "sincerity",
+      "6": "recall",
+      "7": "counter",
+      "8": "crippled",
+      "9": "choked",
+      "10": "supposedly",
+      "12": "multiple",
+      "13": "compete for",
+      "14": "exposure to",
+      "15": "Despite",
+      "16": "free of",
+      "17": "physical",
+      "18": "redistribute",
+      "19": "severe",
+      "20": "accompanied by"
+    },
+    "113": {
+      "1": "slender",
+      "2": "emerging",
+      "3": "due",
+      "4": "humidity",
+      "5": "stand",
+      "6": "compulsory",
+      "7": "credit",
+      "8": "promises",
+      "9": "appeal",
+      "10": "randomly",
+      "11": "pose as",
+      "14": "difficult",
+      "15": "improvement",
+      "17": "Equipped with",
+      "19": "declined",
+      "20": "match"
+    },
+    "114": {
+      "1": "container",
+      "2": "produce",
+      "3": "blurring",
+      "4": "offensive",
+      "5": "draft",
+      "6": "vacant",
+      "7": "enormous",
+      "8": "halted",
+      "9": "graced",
+      "10": "verbally",
+      "12": "disrupted",
+      "13": "circulate",
+      "14": "gave rise to",
+      "15": "thus",
+      "16": "strike",
+      "18": "don’t",
+      "19": "preventive measures",
+      "20": "as well"
+    },
+    "115": {
+      "1": "tight",
+      "2": "amateur",
+      "3": "vacancy",
+      "4": "initially",
+      "5": "consumption",
+      "6": "dreads",
+      "7": "passion",
+      "8": "assaulted",
+      "9": "elbow",
+      "10": "grave",
+      "11": "it turns out",
+      "12": "communicate",
+      "13": "clues",
+      "15": "responsive to",
+      "16": "accommodate",
+      "17": "had yet to develop",
+      "18": "meant to be",
+      "19": "as such"
+    }
   }
 }

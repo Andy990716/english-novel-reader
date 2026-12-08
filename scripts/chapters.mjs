@@ -10,35 +10,11 @@ const checksum = text => createHash('sha256').update(text).digest('hex').slice(0
 const chapterName = id => 'chapter-' + String(id).padStart(3, '0');
 const nonempty = text => typeof text === 'string' && text.trim().length > 0;
 const study = JSON.parse(readFileSync(resolve(root, 'dictionary/study.json'), 'utf8'));
-const practiceKinds = new Set(['詞性', '搭配', '文法', '篇章']);
-
-function validatePractice(part, label, prompts) {
-  if (part.practice === undefined) return;
-  if (!Array.isArray(part.practice)) throw new Error(label + ' needs a practice list.');
-  for (const item of part.practice) {
-    if (!item || !practiceKinds.has(item.kind) || !nonempty(item.quote) ||
-        !nonempty(item.answer) || !nonempty(item.explanation) ||
-        !Array.isArray(item.distractors) || item.distractors.length !== 3 || !item.distractors.every(nonempty) ||
-        (item.question !== undefined && !nonempty(item.question)) ||
-        (item.study !== undefined && !Object.hasOwn(study, item.study))) {
-      throw new Error(label + ' has an incomplete practice question.');
-    }
-    const matches = part.paragraphs.filter(text => text.includes(item.quote));
-    const choices = [item.answer, ...item.distractors].map(word => word.trim().toLowerCase());
-    const id = JSON.stringify([item.quote, item.question, item.answer]);
-    if (matches.length !== 1 || (!item.question && item.quote.split(item.answer).length !== 2) ||
-        new Set(choices).size !== choices.length || prompts.has(id)) {
-      throw new Error(label + ' has an ambiguous or duplicate practice question: ' + item.quote);
-    }
-    prompts.add(id);
-  }
-}
 
 function validateChapter(chapter, id, label) {
   if (chapter?.id !== id || !nonempty(chapter.title) || !Array.isArray(chapter.parts) || !chapter.parts.length) {
     throw new Error(label + ' must contain chapter ' + id + ', a title and at least one section.');
   }
-  const prompts = new Set();
   for (const [index, part] of chapter.parts.entries()) {
     if (!nonempty(part?.title) || !Array.isArray(part.paragraphs) || !part.paragraphs.length ||
         !part.paragraphs.every(nonempty) || !Array.isArray(part.vocab) || !part.vocab.every(nonempty)) {
@@ -49,7 +25,6 @@ function validateChapter(chapter, id, label) {
       (study[ref].length === 4 || study[ref].length === 5) && study[ref].slice(0, 4).every(nonempty)))) {
       throw new Error(label + ' has an unknown or invalid study entry in section ' + (index + 1) + '.');
     }
-    validatePractice(part, label + ' section ' + (index + 1), prompts);
   }
 }
 
@@ -88,17 +63,11 @@ function readDraft(text, id, file) {
       flushParagraph();
     } else if (!section) {
       throw new Error(file + ' needs a ## section heading before the prose.');
-    } else if (['### Vocabulary', '### Study', '### Practice'].includes(line)) {
+    } else if (line === '### Vocabulary' || line === '### Study') {
       flushParagraph();
-      list = line.slice(4).toLowerCase();
+      list = line === '### Vocabulary' ? section.vocab : (section.study ??= []);
     } else if (list && line.startsWith('- ')) {
-      const value = line.slice(2).trim();
-      if (list === 'practice') {
-        try { (section.practice ??= []).push(JSON.parse(value)); }
-        catch { throw new Error(file + ' has an invalid practice row: ' + value); }
-      } else {
-        (section[list === 'vocabulary' ? 'vocab' : list] ??= []).push(value);
-      }
+      list.push(line.slice(2).trim());
     } else if (list || /^#+ /.test(line)) {
       throw new Error(file + ' has an unexpected heading or list item: ' + line);
     } else {

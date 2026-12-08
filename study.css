@@ -23,7 +23,7 @@
 .bank-details p { margin: 0 0 .6rem; }
 .bank-details a, .study-reference a { color: var(--accent); text-underline-offset: .16em; }
 .bank-links { display: flex; flex-wrap: wrap; gap: .25rem .75rem; font-size: .77rem; }
-.study-more { display: block; margin: 1rem auto 0; }
+.study-more:not([hidden]) { display: block; margin: 1rem auto 0; }
 .study-reference { margin-top: 1.7rem; padding: .75rem 1rem; font-size: .87rem; }
 .study-reference summary { cursor: pointer; font-weight: 650; }
 .study-reference ul { columns: 2; padding-left: 1.4rem; }

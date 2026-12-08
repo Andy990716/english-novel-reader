@@ -218,7 +218,7 @@
   }
   async function showExam(container, entry) {
     if (!examIndex) {
-      examIndex = fetch(new URL('gsat.json?v=1', bankURL)).then(response => {
+      examIndex = fetch(new URL('gsat.json?v=2', bankURL)).then(response => {
         if (!response.ok) throw new Error('exam index unavailable');
         return response.json();
       }).catch(error => { examIndex = null; throw error; });

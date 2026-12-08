@@ -11,5 +11,3 @@ For GSAT-focused reading, use the optional `### Study` blocks to reference study
 Use `study.html` to review the shared bank. For sourced additions, add an optional fifth field with `kind` (`詞性`, `搭配`, `文法` or `篇章`) and `sources` (keys from `dictionary/study-sources.json`). Paraphrase explanations and write original examples. Set `exam` only to a verified answer key present in `dictionary/gsat.json`.
 
 Build GSAT practice into the English prose itself. Consult the existing study bank for vocabulary, collocations, parts of speech, and grammar that fit a line’s meaning and voice. First compare the translation with the original paragraph by paragraph, including actions, imagery, jokes, narrative details, and pacing. Keep B2–C1 prose idiomatic and preserve the source’s level of detail. Section notes can explain patterns that already appear in the chapter.
-
-When adding optional exercises, choose quotes from the finished chapter and test the language or inference in that scene. Use the README’s `### Practice` format and link existing study IDs when relevant. Check that only one choice fits before publishing.
