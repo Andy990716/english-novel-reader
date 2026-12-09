@@ -42,5 +42,10 @@ window.NOVEL_CATALOG = [
     "id": 8,
     "title": "Really? You’d Better Mean It!",
     "file": "chapters/chapter-008.js?v=8e07d331add8"
+  },
+  {
+    "id": 9,
+    "title": "So This Is What It’s Like to Be the Main Character. Nice.",
+    "file": "chapters/chapter-009.js?v=4a964341aaa3"
   }
 ];
