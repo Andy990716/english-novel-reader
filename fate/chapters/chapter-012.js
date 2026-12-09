@@ -70,7 +70,7 @@ window.NovelReader.registerChapter({
         "in plain sight (phr.) 就在眼前；清楚可見",
         "pass something up (phr. v.) 放過、錯過機會",
         "make a name for oneself (phr.) 闖出名聲",
-        "building block (n.) 基礎要素；此處沿用鋪路的比喻"
+        "building block (n.) 基礎要素；此處指踏上霸業之路不可或缺的一部分"
       ],
       "study": [
         "potentially-potential"
@@ -100,7 +100,7 @@ window.NovelReader.registerChapter({
         "Gothes was puzzled. Then he saw the pitch-black shadow lying over the alley, and a thought crept into his mind.",
         "Could it be…?",
         "He stuck close to the wall and slipped into the dark after his tiny guide.",
-        "The deeper he went, the more something in the air felt off. Every supernatural sense he had went on full alert.",
+        "The deeper he went, the more something in the air felt off. His supernatural awareness shot to its peak.",
         "Before long, he reached a corner."
       ],
       "vocab": [
@@ -118,7 +118,7 @@ window.NovelReader.registerChapter({
         "“Heh, heh, heh… What took you so long? Don’t tell me you’ve gone native. A little time in office, and you already think this place is home?”",
         "Gothes quietly drew back the foot he’d put forward.",
         "He leaned out just far enough to see two figures in thorn-patterned robes standing between the graffiti-covered walls.",
-        "Same clothes as the cultists who kidnapped me. Guess the saying’s right. Spot one roach in the house and sooner or later you’ll find the nest.",
+        "Same robes as the cultists who kidnapped me. Guess the saying’s right. Spot one roach in the house and sooner or later you’ll find the nest.",
         "And the first one had said “in office.” That gave away one thing for sure. The cult had a spy at court!",
         "Where there’s a spy, there’s a plot. As the saying went.",
         "And there he was, in prime eavesdropping position… Wow. Was “catching the villains having a secret conversation” some sort of mandatory protagonist scene?",
@@ -127,7 +127,7 @@ window.NovelReader.registerChapter({
         "The cultist on the right almost took a swing at the other. Then the thought of the patrolling guards rushing over at the noise made her restrain the urge.",
         "“Hmph! Like you’re any better.”",
         "“I hear you’ve been assigned to wait on that monkey in heat. How’s that going? Doing that sort of thing… how can you face our lord?”",
-        "She meant it as a jab. It did no damage at all. The cultist in question just turned pink.",
+        "The cultist on the right meant it as a jab. It did no damage at all. The one on the left just turned pink.",
         "Even under the hood of her thorn-patterned robe, you could see the blush spreading across her pretty face.",
         "“…Wait, sis, what?! You actually fell for him?”",
         "The speaker recoiled half a step, then put on a serious face.",

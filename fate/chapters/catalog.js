@@ -66,7 +66,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 12,
     "title": "So This Is a Protagonist’s Fate",
-    "file": "chapters/chapter-012.js?v=436c0d8f5ac4",
+    "file": "chapters/chapter-012.js?v=e5bbafb0a1d4",
     "image": "images/chapter-012.webp"
+  },
+  {
+    "id": 13,
+    "title": "Holy Crap, Ice!",
+    "file": "chapters/chapter-013.js?v=97b4ac292bd0",
+    "image": "images/chapter-013.webp"
   }
 ];
