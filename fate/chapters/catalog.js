@@ -54,7 +54,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 10,
     "title": "It Was All Part of Big Sis’s Plan",
-    "file": "chapters/chapter-010.js?v=3cc90b5aa4d5",
+    "file": "chapters/chapter-010.js?v=2c0423ec756f",
     "image": "images/chapter-010.webp"
+  },
+  {
+    "id": 11,
+    "title": "The Dragon and the Knight",
+    "file": "chapters/chapter-011.js?v=e35debe94333",
+    "image": "images/chapter-011.webp"
   }
 ];
