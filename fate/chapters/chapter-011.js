@@ -16,8 +16,8 @@ window.NovelReader.registerChapter({
         "The king thought for a moment, then spoke slowly. “Have you ever heard the legend of the dragon and the knight?”",
         "Gothes shook his head at once. He really hadn’t.",
         "He’d set his sights on ruling by sheer force from the time he was a boy. There were plenty of nursery rhymes, operas, myths and poems he’d never so much as heard of.",
-        "The stories he did know mostly had to do with gods, especially the Primordial God. Everyone seemed to sing his praises. Gothes had heard those tales so often his ears might as well have grown calluses.",
-        "Strange, come to think of it. For a god who might as well have been fictional, the man had as many biographies as there were stars in the sky…",
+        "The stories he did know mostly had to do with gods, especially the Primordial God. Nearly everyone in the world passed down those tales in song and story. Gothes had heard those tales so often his ears might as well have grown calluses.",
+        "Strange, come to think of it. For a god who might as well have been fictional, there were as many accounts of his life as there were stars in the sky…",
         "The king gave a small smile. When Gothes took an interest in something, he was always glad to share what he’d seen and heard.",
         "“They say it happened a long time ago. So long ago that the Primordial God hadn’t even appeared yet.”",
         "“Chaos and black mist covered the land in those days. The sky wasn’t clear as a mirror the way it is now. It was a stifling gray.”",
@@ -29,7 +29,6 @@ window.NovelReader.registerChapter({
       ],
       "vocab": [
         "set one’s sights on (phr.) 把……定為目標",
-        "sing someone’s praises (phr.) 不斷稱頌某人",
         "thrall (n.) 奴僕；此處指遭龍血支配的生靈",
         "blot out (phr. v.) 遮蔽；此處搭配 the sky",
         "hang by a thread (phr.) 命懸一線；也可指局勢岌岌可危"
@@ -42,7 +41,7 @@ window.NovelReader.registerChapter({
       "title": "Part 2 — The Founding Knight",
       "paragraphs": [
         "As the king recounted the legend he’d read in an ancient book, a fierce excitement stirred behind his clouded eyes.",
-        "“He created the first knightly path, and knights were willing to risk their lives to follow in his footsteps. He became a Lord of Cinder, passing on the flame and making the knightly path open source, freely available to all those the dragon had persecuted. In time, the knights chose him as their leader. He led them in a valiant charge against the beast!”",
+        "“He created the first knightly path, and knights were willing to risk their lives to follow in his footsteps. He became a Lord of Cinder, passing on the flame and making the knightly path open source, freely available to all those the dragon had persecuted. In time, the knights acclaimed him as their leader in the fight to slay the dragon. He led them in a valiant charge against the beast!”",
         "“In the end, he cut off both its wings and pierced one of its eyes. The dragon fled in terror before the unstoppable knights!”",
         "His voice still rang with excitement as he finished. Then he lay back again. The soft chair took him in on every side, as though he were sinking into a gentle swamp.",
         "His weathered old father glanced at Gothes and lowered his voice.",
@@ -57,7 +56,7 @@ window.NovelReader.registerChapter({
         "It was widely accepted in the supernatural world that the higher your rank, the more reliable the stories you had access to. The sources available to lower-ranked practitioners, let alone ordinary people, were far less certain.",
         "If some low-ranked fellow claimed he had a whole theory of the supernatural figured out, he either had a screw loose or had a powerful faction with generations of knowledge backing him.",
         "Gothes knew all that. He clenched and unclenched his fists to steady himself, but his thoughts were already a thousand miles away.",
-        "When he came to his senses, he found he’d somehow walked all the way to his study, where he did his work."
+        "When his attention returned to his surroundings, he found he’d somehow walked all the way to his study, where he did his work."
       ],
       "vocab": [
         "Lord of Cinder (n.) 薪王；與 pass on the flame（傳火）一起呼應遊戲用語",
@@ -69,8 +68,7 @@ window.NovelReader.registerChapter({
         "risk-ing",
         "play-role",
         "bring-about",
-        "have-access-to",
-        "come-to-senses"
+        "have-access-to"
       ]
     },
     {

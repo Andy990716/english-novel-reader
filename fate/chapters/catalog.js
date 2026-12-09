@@ -60,7 +60,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 11,
     "title": "The Dragon and the Knight",
-    "file": "chapters/chapter-011.js?v=e35debe94333",
+    "file": "chapters/chapter-011.js?v=b9fa2b0c57af",
     "image": "images/chapter-011.webp"
+  },
+  {
+    "id": 12,
+    "title": "So This Is a Protagonist’s Fate",
+    "file": "chapters/chapter-012.js?v=436c0d8f5ac4",
+    "image": "images/chapter-012.webp"
   }
 ];
