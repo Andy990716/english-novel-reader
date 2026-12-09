@@ -11,3 +11,9 @@ For GSAT-focused reading, use the optional `### Study` blocks to reference study
 Use `study.html` to review the shared bank. For sourced additions, add an optional fifth field with `kind` (`詞性`, `搭配`, `文法` or `篇章`) and `sources` (keys from `dictionary/study-sources.json`). Paraphrase explanations and write original examples. Set `exam` only to a verified answer key present in `dictionary/gsat.json`.
 
 Build GSAT practice into the English prose itself. Consult the existing study bank for vocabulary, collocations, parts of speech, and grammar that fit a line’s meaning and voice. First compare the translation with the original paragraph by paragraph, including actions, imagery, jokes, narrative details, and pacing. Keep B2–C1 prose idiomatic and preserve the source’s level of detail. Section notes can explain patterns that already appear in the chapter.
+
+## Chapter illustrations for Fate
+
+When translating a new Fate chapter, generate one wide chapter illustration from an event in that chapter and publish it with the translation. Read the original scene and check earlier Fate images for character continuity and the established Japanese light-novel illustration style in a Western fantasy setting. Use confirmed descriptions where available. Gothes's face stays out of frame. Show him from behind, through his point of view or with only his hands in frame. Seti has waist-length platinum hair, golden eyes, paired obsidian horns and a dark dragon tail. Anda has snow-white hair and clear blue eyes. Render their clothing and environment for the specific scene. Keep character designs from the other books separate.
+
+Save the selected illustration as `fate/images/chapter-NNN.webp` with the chapter number padded to at least three digits. Check the image against the source, run `npm run chapters` to register it, and verify that it loads on the chapter page after deployment.

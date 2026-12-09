@@ -36,21 +36,25 @@ window.NOVEL_CATALOG = [
   {
     "id": 7,
     "title": "What If It Wasn’t a Dream?",
-    "file": "chapters/chapter-007.js?v=c71c2cc23750"
+    "file": "chapters/chapter-007.js?v=c71c2cc23750",
+    "image": "images/chapter-007.webp"
   },
   {
     "id": 8,
     "title": "Really? You’d Better Mean It!",
-    "file": "chapters/chapter-008.js?v=8e07d331add8"
+    "file": "chapters/chapter-008.js?v=8e07d331add8",
+    "image": "images/chapter-008.webp"
   },
   {
     "id": 9,
     "title": "So This Is What It’s Like to Be the Main Character. Nice.",
-    "file": "chapters/chapter-009.js?v=511b2a36b3a1"
+    "file": "chapters/chapter-009.js?v=511b2a36b3a1",
+    "image": "images/chapter-009.webp"
   },
   {
     "id": 10,
     "title": "It Was All Part of Big Sis’s Plan",
-    "file": "chapters/chapter-010.js?v=3cc90b5aa4d5"
+    "file": "chapters/chapter-010.js?v=3cc90b5aa4d5",
+    "image": "images/chapter-010.webp"
   }
 ];
