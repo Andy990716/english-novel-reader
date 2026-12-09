@@ -46,6 +46,11 @@ window.NOVEL_CATALOG = [
   {
     "id": 9,
     "title": "So This Is What It’s Like to Be the Main Character. Nice.",
-    "file": "chapters/chapter-009.js?v=4a964341aaa3"
+    "file": "chapters/chapter-009.js?v=511b2a36b3a1"
+  },
+  {
+    "id": 10,
+    "title": "It Was All Part of Big Sis’s Plan",
+    "file": "chapters/chapter-010.js?v=3cc90b5aa4d5"
   }
 ];
