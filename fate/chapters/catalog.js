@@ -72,7 +72,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 13,
     "title": "Holy Crap, Ice!",
-    "file": "chapters/chapter-013.js?v=97b4ac292bd0",
+    "file": "chapters/chapter-013.js?v=1454f15aa6a6",
     "image": "images/chapter-013.webp"
+  },
+  {
+    "id": 14,
+    "title": "The Line Gothes Wouldn’t Cross",
+    "file": "chapters/chapter-014.js?v=ac84e5fd9dba",
+    "image": "images/chapter-014.webp"
   }
 ];

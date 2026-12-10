@@ -11,7 +11,7 @@ window.NovelReader.registerChapter({
         "“What’s the hurry, you little tramp? He’s already had his way with you, and now I can’t even talk about it? Don’t tell me that monkey in heat has won you over.”",
         "“What kind of talk is that?!” the spy snapped, quick to set her companion straight. “Prince Gothes is a man among men, the very model of manhood. It’s an honor to show him all of me!”",
         "“???”",
-        "Forget it. There was no talking to a woman this far gone.",
+        "Forget it. There was no talking to a creep like her.",
         "“I’m starting to wonder whether making you a spy was a good idea. Tell me, how are things in Rolex these days?”",
         "The spy took a few deep breaths to get her rather intimate thoughts under control, then spread her hands.",
         "“What do you think? Prince Gothes may be a shameless flirt who indulges himself, but when it comes to governing, he’s one of the best in any of the breakaway states. He’s reformed policy after policy, securing rights for the people and improving their lives. Health benefits for ordinary citizens, education for everyone, rail lines and shipping routes, landmark tourist attractions…”",
@@ -27,7 +27,7 @@ window.NovelReader.registerChapter({
         "She looked quite pleased with herself. The average score among officials in Rolex was only in the seventies. Few ever met the ninety-point threshold for Excellent.",
         "She was one of them.",
         "An Excellent performance rating. For the spy. Off in the shadows, Gothes felt black lines spring up all over his face.",
-        "Damn it. Even the cult’s spy took her work more seriously than his own people. What the hell were those government payroll cases doing?",
+        "Damn it. Even the cult’s spy took her work more seriously than his own people. What the hell were those people on the government payroll doing?",
         "A disgrace. An outright disgrace!",
         "Gothes ground his teeth. No wonder that even after all his hard work, Rolex had barely managed to outperform its neighbors by a little over two to one. Somebody had been dragging down the score. Gaaah!",
         "“When I get back, I’m cracking down on corruption. Those people will go from eating on the government’s dime to eating on the government’s dime. In prison!”",
@@ -94,9 +94,9 @@ window.NovelReader.registerChapter({
         "If somebody had to run into somebody, he’d make sure they ran into him.",
         "Seize the initiative. The advantage was his!",
         "Gothes held the sword at an angle, its point toward the ground. His voice hardened.",
-        "“You’re planning a cult sacrifice in Rolex, in my own backyard? You really don’t take me seriously. Well, choose. Cooperate and I’ll go easy on you. Resist and I won’t. Tell me everything and you might live.”",
+        "“You’re planning a cult sacrifice in Rolex, in my own backyard? You really don’t take me seriously. Right, you know the line. Come clean and I’ll go easy on you. Resist and I’ll come down hard. Tell me everything and you might live.”",
         "The sword he’d thrown might have looked like a shot in the dark. He’d actually been testing how strong the two of them were.",
-        "Two Black Iron ranks. He could kill them.",
+        "Two Black Iron cultists. He could kill them.",
         "Gothes glanced at the spy, who’d had hearts in her eyes from the moment he showed up. He gave a low chuckle.",
         "“Say you surrender now. I might consider having a little fun with you. What do you say?”"
       ],
@@ -121,8 +121,8 @@ window.NovelReader.registerChapter({
         "She stared down in disbelief. Cold steel had burst through her chest as if breaking out of a cocoon. A blade through the back, from someone she’d never have dreamed would turn on her!",
         "Before she could turn to demand an answer, the spy, utterly won over by Gothes’s charm, dropped to all fours and crawled to his feet. She rubbed her lovely face against his trouser leg.",
         "She kept rubbing and repeating his name like a prayer.",
-        "“Your Highness… Your Highness… Gothes, my prince… I’d give you everything!”",
-        "She was so far gone she might as well have been a puppet. She looked as high as anyone could get.",
+        "“Prince Gothes… Prince Gothes… Prince Gothes… My prince, my Gothes, I’d give you everything!”",
+        "She was so besotted she was practically his lapdog. She looked as high as anyone could get.",
         "The other cultist gaped. She’d never imagined one of her own could be tainted so thoroughly!",
         "No. She had to run. She couldn’t let that tramp sell her out!",
         "In a flash, she understood how completely the tables had turned.",
@@ -136,7 +136,8 @@ window.NovelReader.registerChapter({
         "pittance (n.) 微不足道的好處；通常指少得可憐的金錢",
         "turn on someone (phr. v.) 突然與某人反目",
         "sell someone out (phr. v.) 出賣某人；代名詞放在 sell 和 out 中間",
-        "the tables have turned (idiom) 局勢逆轉"
+        "the tables have turned (idiom) 局勢逆轉",
+        "lapdog (n.) 供人抱的小狗；此處比喻卑躬屈膝、百般討好的人"
       ]
     }
   ]
