@@ -9,7 +9,7 @@ window.NovelReader.registerChapter({
         "Seti’s heart stirred. It didn’t sound like a real name, but she turned it over and over in her mind like a treasure she’d just been given.",
         "[I think I’ve heard the name Rolex before. I’m afraid I don’t remember much about it, though.]",
         "That was only natural. Seti was a knight of the Wintermarch, and one who’d been kept under something like house arrest. Gothes would have been more surprised if she’d known what the name Rolex stood for.",
-        "For all its reputation, the Duchy of Rolex was a power of only middling strength.",
+        "Strictly speaking, the Duchy of Rolex ranked among the powers of the day, but only just.",
         "Yes, it had been among the victors in the war that split the Firmament Alliance. It was one of the “great powers” that had won the right to keep existing.",
         "But what did winning that war really prove?",
         "If Gothes’s father, a Gold-rank fighter, weren’t still alive, the duchy wouldn’t have the confidence to step onto the international stage, much less pick a fight with an ancient knightly territory like the Wintermarch.",
@@ -41,7 +41,7 @@ window.NovelReader.registerChapter({
         "That title came from the three hundred thousand people of Rolex, of course.",
         "After all, their prince actually got things done. He worked for the good of the duchy, and had results to show for it!",
         "[A saint? Does that mean you’re one of the God-Favored?]",
-        "If anyone in Tainos could ignore the gap in stats between different paths and go toe to toe with high-stat supernatural classes, it was probably the God-Favored.",
+        "If anyone in Tainos could overcome the gap in stats between paths and force a contest with a much stronger supernatural class onto equal terms, it was probably the God-Favored.",
         "The name alone said a great deal.",
         "The gods were spirits of destiny favored by the world itself. The God-Favored, in turn, were living beings favored by those gods.",
         "In other words, every one of them had a considerable share of fate. The hand of fate might even push them along until they fulfilled their purpose.",
@@ -55,12 +55,12 @@ window.NovelReader.registerChapter({
         "She’d watched Blazing Star poke at a demon with a sword like someone who’d never been out in the world before.",
         "That suggested this person’s bloodline might be less noble than she’d imagined.",
         "In a world where the supernatural answered to the mind, bloodline was still a wall you couldn’t climb over. Without extraordinary blood in your veins, you didn’t stand a chance of joining the God-Favored.",
-        "Take those ridiculous stories where an orphan hears, “Receive Heaven’s mandate, and live and prosper forever,” and suddenly becomes God-Favored. Either the great wheel of destiny had been at work, or the orphan’s late parent had been some mysterious powerhouse and they’d inherited supernatural blood all along.",
+        "Take those ridiculous stories where an orphan becomes God-Favored simply by being “mandated by Heaven, blessed with long life and lasting prosperity.” Either the great wheel of destiny had been at work, or the orphan’s late parent had been some mysterious powerhouse and they’d inherited supernatural blood all along.",
         "An orphan with no such blood hoping to become God-Favored? Pure wishful thinking. Utter nonsense."
       ],
       "vocab": [
         "incline someone to do something (phr.) 使某人傾向做某事；正文用 are more inclined to call",
-        "go toe to toe with (idiom) 與……正面較量；此處指與數值高的超凡職業抗衡",
+        "on equal terms (phr.) 在平等條件下；正文的 onto equal terms 指把原本實力懸殊的較量拉到對等條件",
         "wishful thinking (uncountable n.) 一廂情願的想法"
       ],
       "study": [
@@ -71,7 +71,7 @@ window.NovelReader.registerChapter({
       "title": "Part 3 — Whose Hand Was It?",
       "paragraphs": [
         "“Well, well… Dragonkind, right out here on the edge of the forest! Heaven’s smiling on me. Kill you, and I’ll be the Wintermarch’s great hero!”",
-        "The shrill voice caught both “Seti” and Seti’s attention.",
+        "That shrill voice caught the attention of both “Seti” and the real Seti.",
         "With a fighter’s instincts, “Seti” didn’t even look. Her sword rose like a gust of wind, and two tight spirals of energy spun away from the blade. They broke the sound barrier, sending ripples from one sonic boom after another through the air.",
         "“W-wait!”",
         "The voice had turned panicked, terrified. Gothes still didn’t look right away.",

@@ -102,7 +102,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 18,
     "title": "Where Space and Time Intersect",
-    "file": "chapters/chapter-018.js?v=eeb1c2900cab",
+    "file": "chapters/chapter-018.js?v=0000cae4e0fb",
     "image": "images/chapter-018.webp"
+  },
+  {
+    "id": 19,
+    "title": "A Roundabout Way to Save the Duchy",
+    "file": "chapters/chapter-019.js?v=48bec3b5a222",
+    "image": "images/chapter-019.webp"
   }
 ];
