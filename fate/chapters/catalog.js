@@ -96,7 +96,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 17,
     "title": "At Least Tell Me What to Call You",
-    "file": "chapters/chapter-017.js?v=54d70b2daf3d",
+    "file": "chapters/chapter-017.js?v=f585362d42a8",
     "image": "images/chapter-017.webp"
+  },
+  {
+    "id": 18,
+    "title": "Where Space and Time Intersect",
+    "file": "chapters/chapter-018.js?v=eeb1c2900cab",
+    "image": "images/chapter-018.webp"
   }
 ];

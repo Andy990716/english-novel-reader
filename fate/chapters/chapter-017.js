@@ -15,10 +15,10 @@ window.NovelReader.registerChapter({
         "Under the sheer force of the blow, the creature’s dark gray hide, harder than steel, parted in an instant. Flesh tore, and bone snapped like a cracker.",
         "The demon gave a wretched howl and toppled, unable to catch itself.",
         "The young woman watched the last of its life drain away. Wintermarch runes were engraved on her heavy armor. With a sharp flick, she shook the beast’s blood off her knight’s sword.",
-        "She kept the silver blade in her hand. With danger lurking everywhere in the Demon Forest, she had to be ready to fight at a moment’s notice.",
+        "She didn’t sheathe the silver blade right away. She kept it in her hand. With danger lurking everywhere in the Demon Forest, she had to be ready to fight at a moment’s notice.",
         "“A Black Iron demon this close to the edge?”",
         "Muttering to herself, Seti began cutting out whatever she could salvage from the demon.",
-        "The Wintermarch called this stretch of the Demon Forest Witherwind. Normally, there should have been only ordinary wild animals on its outskirts, with perhaps the odd bird of prey or fierce beast that had tapped into supernatural power but had yet to advance to a formal rank.",
+        "The Wintermarch called this Demon Forest Witherwind. Normally, there should have been only ordinary wild animals on its outskirts, with perhaps the odd bird of prey or fierce beast that had tapped into supernatural power but had yet to advance to a formal rank.",
         "“It should be fine. The Wintermarch sends knights to patrol and monitor Witherwind every year. There’s no way a Gold-rank demon could emerge here.”",
         "As for Seti herself, nearly everyone in the Wintermarch resented her existence to some degree. Only those closest to her, her father and sister, saw her without prejudice. But everyone took the fight against demons seriously."
       ],
@@ -45,7 +45,7 @@ window.NovelReader.registerChapter({
         "She’d already ruled out that last possibility. Anything born of the Dragon’s Curse would have a bent for violence and destruction. A personality without that urge simply wouldn’t fit the dragon’s source code.",
         "So, a god?",
         "Seti thought about it for an instant and shook her head.",
-        "To mortals, gods dwelt high in the heavens and could do anything. The strongest chains, shackles, and limits the nations could impose, even the wear and tear of time, would amount to a scratch to a god.",
+        "To mortals, gods dwelt high in the heavens and could do anything. The strongest chains, shackles, and limits the nations could impose, even wear and decay, would amount to a scratch to a god.",
         "No, they wouldn’t even leave a scratch!",
         "“Why would a being like that stoop to helping me change my fate…?”",
         "Seti’s expression grew grave, and her voice went solemn with it.",
@@ -79,11 +79,11 @@ window.NovelReader.registerChapter({
       "title": "Part 3 — A Better Challenge",
       "paragraphs": [
         "“Huh. So this is Witherwind Forest?”",
-        "Seti couldn’t move her body, but she could still see, think, and make sense of what was happening.",
+        "Seti had lost control of her body, but she could still see and think, and she was fully aware of what was happening.",
         "She watched “Seti” weigh the silver sword in her hand, then poke the demon and the wild beast over and over with its point. Like someone who’d never seen a demon warming up on a practice target.",
         "“Demons don’t seem that scary. Fairy tales really are full of lies.”",
         "“Seti” muttered it under her breath, then looked up into empty air. “Seti, you know this forest pretty well, right?”",
-        "[Ah… yes. The Wintermarch knights have trained here for generations. In terms of how well we know Witherwind, even Shafer City in the Sacred Vault Federation can’t measure up to us.]",
+        "[Ah… yes. The Wintermarch knights have trained here for generations. When it comes to knowing Witherwind, even Shafer City in the Sacred Vault Federation can’t measure up to us.]",
         "[Do you know Shafer City?]",
         "[It’s the Federation’s allied city right next to Witherwind, across the forest from the Wintermarch.]",
         "“As long as you know the place. Let’s not waste any time, then. We’ll go hunt a Bronze-rank demon right now.”",
@@ -99,7 +99,6 @@ window.NovelReader.registerChapter({
         "get someone nowhere (phr.) 對某人毫無幫助；nowhere 是副詞"
       ],
       "study": [
-        "in-terms-of",
         "measure-up-to"
       ]
     },
