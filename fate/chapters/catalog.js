@@ -84,7 +84,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 15,
     "title": "I Had to Become the Main Character to Find Out I Had a Childhood Sweetheart",
-    "file": "chapters/chapter-015.js?v=dbc7a53496ec",
+    "file": "chapters/chapter-015.js?v=e21ac31e3b80",
     "image": "images/chapter-015.webp"
+  },
+  {
+    "id": 16,
+    "title": "Seti, You Really Have Changed",
+    "file": "chapters/chapter-016.js?v=8dff6ec2c9bd",
+    "image": "images/chapter-016.webp"
   }
 ];
