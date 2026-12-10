@@ -90,7 +90,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 16,
     "title": "Seti, You Really Have Changed",
-    "file": "chapters/chapter-016.js?v=8dff6ec2c9bd",
+    "file": "chapters/chapter-016.js?v=18c685fdf5b8",
     "image": "images/chapter-016.webp"
+  },
+  {
+    "id": 17,
+    "title": "At Least Tell Me What to Call You",
+    "file": "chapters/chapter-017.js?v=54d70b2daf3d",
+    "image": "images/chapter-017.webp"
   }
 ];
