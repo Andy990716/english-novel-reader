@@ -78,7 +78,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 14,
     "title": "The Line Gothes Wouldn’t Cross",
-    "file": "chapters/chapter-014.js?v=ac84e5fd9dba",
+    "file": "chapters/chapter-014.js?v=06b0af620370",
     "image": "images/chapter-014.webp"
+  },
+  {
+    "id": 15,
+    "title": "I Had to Become the Main Character to Find Out I Had a Childhood Sweetheart",
+    "file": "chapters/chapter-015.js?v=dbc7a53496ec",
+    "image": "images/chapter-015.webp"
   }
 ];

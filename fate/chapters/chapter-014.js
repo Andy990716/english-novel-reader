@@ -6,7 +6,7 @@ window.NovelReader.registerChapter({
       "title": "Part 1 — A Change of Allegiance",
       "paragraphs": [
         "“Oh, the poor thing. Being betrayed like that. What do you think, kitty?”",
-        "Gothes crouched. Ignoring the cultist who was practically wagging her tail and begging for his attention, he reached over to pet the little orange cat he’d fed earlier.",
+        "Gothes crouched. Ignoring the cultist at his feet, her face pleading as she begged for attention like a lapdog, he reached over to pet the little orange cat he’d fed earlier.",
         "His eyes were unnervingly calm. He felt no sympathy for the woman clutching her arm and screaming.",
         "Anyone who meant to bring down Rolex deserved to die.",
         "“You… you…”",
@@ -16,16 +16,16 @@ window.NovelReader.registerChapter({
         "A monster, more like!",
         "“‘You’ what? That’s enough out of you.”",
         "Steel flashed. Up went the sword, down came her head, and her body dropped where it stood in a puff of gray dust.",
-        "Gothes flicked his iron sword, scattering the blood in the shape of a flower’s center.",
-        "He knew she’d never surrender. That was what happened once you let an evil god get inside your head. Killing her made more sense than trying to talk her into giving up.",
-        "The cultist at his feet, meanwhile, was so far gone with desire that she acted as though none of it had happened. She’d apparently decided to make a holy break with her old side if that was what it took to win the prince’s favor.",
+        "Gothes flicked his iron sword, sending the blood into a spray like the stamens of a flower.",
+        "He knew she’d never surrender. That was what happened once you let an evil god get inside your head. Killing her was a better return on his effort than trying to talk her into surrendering.",
+        "The cultist at his feet, meanwhile, was so far gone with desire that she acted as though none of it had happened. She’d apparently decided to make a holy break with her old side if that was what it took to win the prince’s favor. Or so the story went.",
         "“Now it’s your turn, my loyal admirer.”",
         "“Mhm! Ask me anything. I’ll tell you everything I know, every last detail. I decided that very night to give you everything, even my life!”",
         "The woman’s lovesick display made her seem cheap to Gothes.",
         "But with the survival of the Duchy of Rolex at stake, His Highness had no choice but to play along.",
         "“What’s your plan, from start to finish?”",
         "“We’re setting up a large altar. Before autumn comes around again, we’ll sacrifice the Duchy of Rolex, turning its prosperity to decay so that our lord… so that the evil god can descend into this world.”",
-        "Gothes’s face darkened. He clenched his fists so hard that his knuckles cracked."
+        "Gothes’s face darkened. Rage made him clench his fists so hard that his knuckles cracked."
       ],
       "vocab": [
         "in a puff of gray dust (phr.) 伴著一團揚起的灰塵；puff 是可數名詞",
@@ -43,7 +43,7 @@ window.NovelReader.registerChapter({
       "paragraphs": [
         "Even so, he took a deep breath and spoke calmly.",
         "“Are there any other cult spies in the royal court? How do you usually contact one another?”",
-        "“There are. We don’t have a fixed way of getting in touch. Most of the time, orders just come down from above. And the cultists at court have several ways to get word to the ones outside the duchy. The channels overlap, so the message is sure to reach the other side.”",
+        "“There are. We don’t have a fixed way of getting in touch. Most of the time, it’s one-way. Orders come down from above. And the cultists at court have several ways to get word to the ones outside the duchy. The channels overlap, so the message is sure to reach the other side.”",
         "“In other words, cutting off this line won’t help. Someone else will still get the message to whoever’s in charge of the cultists abroad.”",
         "The woman rubbed her legs together, her face flushed. The longer she gazed at his handsome, noble face, the faster her heart beat.",
         "But the man she adored had a rather painful thing to say.",
@@ -55,7 +55,7 @@ window.NovelReader.registerChapter({
         "Gothes nodded. That made sense.",
         "“Oh. So you’re cannon fodder who also relays messages.”",
         "The woman said nothing.",
-        "His Highness rubbed his chin. At some point his iron sword had found its way back into its sheath. He bent until his lips were close to her ear and murmured to her.",
+        "His Highness rubbed his chin. At some point his iron sword had found its way back into its sheath. He bent until his lips were right by his lapdog’s ear and spoke in a murmur.",
         "“From the sound of it, you’re… not much use to me, are you?”",
         "“N-no, that’s not true!”",
         "She panicked. She grabbed his trouser leg and looked up, tears welling in her eyes as she sobbed.",
