@@ -126,7 +126,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 22,
     "title": "The Beauty of Those Stats",
-    "file": "chapters/chapter-022.js?v=bcf988641a63",
+    "file": "chapters/chapter-022.js?v=f1113695a6bb",
     "image": "images/chapter-022.webp"
+  },
+  {
+    "id": 23,
+    "title": "Let Me Take Over",
+    "file": "chapters/chapter-023.js?v=8e4988baf497",
+    "image": "images/chapter-023.webp"
   }
 ];

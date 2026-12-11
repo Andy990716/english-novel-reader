@@ -14,9 +14,9 @@ window.NovelReader.registerChapter({
         "[Then why did you…]",
         "“I made a bet.”",
         "The prince either had very little regard for his own life or had no idea just how arrogant he was.",
-        "“Ever since I met you, I’ve had a feeling Augulite cares a great deal about you. Out here, where your life is in danger every second, she’d come herself to make sure you had someone to fall back on, no matter how much faith she put in those dragon stats.”",
+        "“I could tell from our first meeting that Augulite cares a great deal about you. Out here, where your life is in danger every second, she’d come herself to make sure you had someone to fall back on, no matter how much faith she put in those dragon stats.”",
         "[So you were that reckless because you thought she’d come?]",
-        "Seti was sure he’d lost his mind. He was treating his life as if it meant nothing, all on a guess. He’d already told her that, for reasons he hadn’t explained, he would die if she did.",
+        "Seti was sure he’d lost his mind. He was treating his life as if it meant nothing, all on a guess. He’d already told her that, for reasons of his own, he would die if she did.",
         "It was like dancing on the edge of a blade with his life at stake.",
         "It was madness.",
         "“Seti” shook her head. Her voice grew solemn. “Then you underestimate me. Even if Augulite hadn’t been there to back me up, I’d still have taken that beast on and killed it my own way. Having your sister here just saved me a lot of trouble.”",
@@ -50,7 +50,7 @@ window.NovelReader.registerChapter({
         "“Ha! You’re adorable, just like my little sister. What a shame, though.”",
         "Augulite took the hilt of her knight’s sword in a reverse grip. Her smile faded, revealing a wild look that took even Gothes aback.",
         "“You scared my sister. Now you’re going to atone for it!”",
-        "Her hand moved slowly, the blade slicing through empty air. Flames blazed. Thunder roared with a piercing shriek. Light began to condense to a brilliant point, lighting up the entire clearing in an instant.",
+        "Her hand moved slowly, the blade slicing through empty air. Flames blazed. Thunder roared with a piercing shriek. Light seemed to condense into a single brilliant point and lit up the entire clearing in an instant.",
         "Augulite, who carried herself as though the world itself could never tell her what to do, wasted no motion.",
         "She held the knight’s sword upright and then brought it down with all her strength.",
         "The blade of thunder and fire could have swallowed the whole forest. In the beast’s eyes it grew, and grew, until it swallowed the beast itself.",
@@ -66,7 +66,7 @@ window.NovelReader.registerChapter({
         "wary (adj.) 戒備的；正文修飾雷獸的 eyes（第 5 級）",
         "formidable (adj.) 強大得令人敬畏的；正文修飾 enemy（第 6 級）",
         "provoke (v.t.) 激怒；正文的受詞 her 指奧古莉特（第 5 級）",
-        "condense (v.i.) 凝聚；正文用 condense to a brilliant point 寫光芒匯成一點（第 6 級）"
+        "condense (v.i.) 凝聚；正文用 condense into a single brilliant point 寫光芒匯成一點（第 6 級）"
       ],
       "study": [
         "might-as-well"
@@ -78,7 +78,7 @@ window.NovelReader.registerChapter({
         "“Seti” hid her astonishment. Almost the instant Augulite sheathed her sword, she spoke.",
         "“Augulite!”",
         "She took two steps forward and spoke in earnest.",
-        "“By the supreme Founding Knight as my witness, I, Seti North, hereby challenge Augulite North as a Winter Knight, in fairness, justice, and honor!”",
+        "“By the supreme Founding Knight as my witness, I, Seti North, in my capacity as a Winter Knight, hereby challenge Augulite North to a fair, just, and honorable duel!”",
         "[Hey! What on earth are you doing?!]",
         "Watching Gothes use her body to see how close he could get to getting them both killed, Seti was on the verge of breaking down.",
         "[Challenge my sister? Are you out of your mind?!]",
@@ -94,7 +94,7 @@ window.NovelReader.registerChapter({
         "With that, Augulite turned and walked away. It looked as though she’d dismissed the challenge.",
         "She hadn’t.",
         "She walked a good hundred meters before stopping. Then the Wintermarch’s undisputed brightest talent turned slowly back toward Seti.",
-        "“But you guessed right. You might be as weak as thin air, but if you still dare challenge me, that alone proves I’m still not strong enough.”",
+        "“But you guessed right. You’re so weak you might as well be air. If even you dare challenge me, that alone proves I’m still not strong enough.”",
         "To Augulite, true strength meant being so powerful that no one in the world dared stand against you.",
         "“Of course, I won’t bully you. I’ll hold my power down to Bronze rank while we fight. If you learn something from it, all the better.”",
         "Big Sis Augulite’s confidence came from being able to sweep aside anyone at her own rank. A Gold-rank knight like her had no need to push around a mere Bronze.",
