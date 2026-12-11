@@ -132,7 +132,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 23,
     "title": "Let Me Take Over",
-    "file": "chapters/chapter-023.js?v=8e4988baf497",
+    "file": "chapters/chapter-023.js?v=09489bc84eca",
     "image": "images/chapter-023.webp"
+  },
+  {
+    "id": 24,
+    "title": "The Great Thunderbolt and the Eternal Flame",
+    "file": "chapters/chapter-024.js?v=5e58758d8180",
+    "image": "images/chapter-024.webp"
   }
 ];
