@@ -22,12 +22,12 @@ window.NovelReader.registerChapter({
         "He shouted and brought the sword down. The blade flashed in a cold silver crescent, its edge impossibly sharp.",
         "The stag roared again.",
         "On the verge of death, it began to shake violently. A narrow slit opened in its protruding forehead, wreathed in emerald mist.",
-        "A shriek burst from the slit. It struck like a hammer against their unprotected souls. All three young knights’ vision went black, and wave after wave of dizziness swept over them.",
+        "A shriek burst from the slit. It struck their vulnerable souls like a heavy hammer. All three young knights’ vision went black, and wave after wave of dizziness swept over them.",
         "By the time they came to their senses, the stag was gone.",
         "The young man looked up and ahead. His pupils narrowed.",
         "No. It was still there.",
         "While they’d been reeling, it had used its kind’s innate talent to recover, then darted behind two much larger stag demons that had come to its aid. If he had it right, they were its parents.",
-        "Of course. Hit the kid, and the parents show up. The young man’s face went ashen.",
+        "Of course. Hit the kid, and the parents show up. The young man’s face darkened.",
         "He was skilled in Gale Swordsmanship and followed the path of the Winter Knight, but any one of these demons could overpower an ordinary fighter of the same rank. If he and his two companions hadn’t been able to rely on the Winter Knight’s exceptional base stats, they’d have been done for long ago.",
         "Now they’d lost the upper hand. They couldn’t gang up on a lone opponent when both sides had three.",
         "The young man squeezed his silver sword. His palm was sweating. The odds looked grim."
@@ -55,7 +55,7 @@ window.NovelReader.registerChapter({
         "The knights and the three stags all looked up at once. A young woman stood high in an ancient tree, leaning against its bark.",
         "She tipped up the heavy knight’s sword in her hand. The cape hanging from her shoulder flew out like a gust of blood-red wind.",
         "Her two horns gleamed deep as obsidian, as if black lightning had condensed on the spot into solid crystal. And just look at that beautiful tail, thick and powerful enough to raise a hurricane with one light flick!",
-        "The beauty of a dragon-blooded woman, sure. But the beauty of those stats!",
+        "The beauty of a dragon-blooded woman! And the beauty of those stats!",
         "“Seti?!”",
         "The three knights stared in shock.",
         "A contemptuous smile tugged at the dragon-blooded young woman’s lips. “Hm… I had no idea any random knight would recognize me. Guess I really am famous!”",
@@ -107,7 +107,7 @@ window.NovelReader.registerChapter({
         "Feel sorry for the enemy? Did anyone really think Gothes was a saint?",
         "They stood on opposing sides. That was all.",
         "“A slaying maiden… A demon-slaying maiden!”",
-        "The young man pointed a trembling finger at “Seti.” He’d watched her dispatch the demons without a moment’s hesitation, as easily as breathing. For the first time, a trace of something called fear showed in those eyes that had held only the urge to kill."
+        "The young man pointed a trembling finger at “Seti.” He’d watched her dispatch the demons with unnerving ease and without a moment’s hesitation. For the first time, a trace of something called fear showed in those eyes that had held only the urge to kill."
       ],
       "vocab": [
         "stop short (phr. v.) 突然停下；正文主詞是「瑟緹」",

@@ -114,7 +114,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 20,
     "title": "The Terrifying Demon-Slaying Maiden",
-    "file": "chapters/chapter-020.js?v=d61c607868f0",
+    "file": "chapters/chapter-020.js?v=30aac6c3c968",
     "image": "images/chapter-020.webp"
+  },
+  {
+    "id": 21,
+    "title": "I’m Super Mega Ultra Mad Right Now",
+    "file": "chapters/chapter-021.js?v=7c717c737e94",
+    "image": "images/chapter-021.webp"
   }
 ];
