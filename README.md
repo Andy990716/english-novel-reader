@@ -43,6 +43,10 @@ npm run chapters -- check
 
 The command writes the chapter data file and updates the catalog, chapter count and cache keys. If an illustration is available, put it in that book’s `images/` directory with the chapter filename, such as `fate/images/chapter-006.webp`. Run `npm run chapters` to refresh the website after editing a chapter file or adding art. Commit the generated changes to publish through GitHub Pages.
 
+## Update character profiles
+
+Edit `dictionary/characters.js` for names, alternate spellings and profile details. Keep each book’s entries together. Give each detail the first chapter that reveals it, and list the details in chapter order. Increment the `characters.js` version in both reader entry pages when updating this file.
+
 ## Note about previous deployment services
 
 The repository still contains older `server.js`, `package.json`, and `render.yaml` files from previous Render/Railway deployment experiments. **GitHub Pages ignores these files** and does not use the password authentication in `server.js`. This Pages website is public and should not be used to store secrets.

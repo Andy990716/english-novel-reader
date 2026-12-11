@@ -26,11 +26,6 @@
     ["as well","as","well(?! as\\b)","也、同樣","通常放句尾。You can come as well. 你也可以來。"],
     ["after all","after","all(?=\\s*[,.;!?…—”’]|$)","畢竟；結果還是……","當作補充理由時是「畢竟」。在結果出乎預料的句尾可譯為「結果還是」。"],
     ["take advantage of","take|takes|took|taken|taking","advantage of","善用；占……的便宜","take advantage of an opportunity 把握機會"],
-    ["Chen Jiang","Chen","Jiang","陳江","Chen 是姓，Jiang 是名。"],
-    ["Seti North","Seti","North","瑟緹・諾斯","瑟緹和姊姊奧古莉特同姓 North。"],
-    ["Augulite North","Augulite","North","奧古莉特・諾斯","凜冬領的黃金階騎士，瑟緹的姊姊。"],
-    ["Neil North","Neil","North","尼爾・諾斯","凜冬領領主，也是瑟緹的父親。"],
-    ["Gothes Rolex","Gothes","Rolex","歌特思・羅列克斯","羅列克斯公國的養子，也是命運系統的使用者。"],
     ["stand in someone’s way", "stand|stands|stood|standing", "in (?:my|your|his|her|our|their|its) way", "阻礙某人", "stand in the way of progress 阻礙進展"],
     ["take a toll on", "take|takes|taking|took|taken", "a toll on", "對……造成損耗", "take a heavy toll on someone’s health 嚴重損害某人的健康"],
     ["in the prime of one’s life","in","the prime of (?:my|your|his|her|our|their) (?:life|lives)","正值壯年","in the prime of her life 正值她人生的全盛期"],
@@ -115,7 +110,19 @@
       return {word:'Rolex',pos:'小說專名',meaning:'羅列克斯；王室姓氏，也是公國名'};
     return {word:key,level,pos,meaning,usage,form:original!==key ? surface : ''};
   }
+  function availableCharacters(chapterId) {
+    const cast = window.NovelCharacters?.[document.documentElement.dataset.book] ?? [];
+    return cast.filter(([, , , notes]) => notes[0][0] <= chapterId).map(([word, meaning, aliases, notes]) => ({
+      word, meaning, aliases, pos: '小說角色',
+      firstChapter: notes[0][0],
+      profile: notes.filter(([chapter]) => chapter <= chapterId).map(([, detail]) => detail)
+    }));
+  }
   function chapterRules(chapter) {
+    const names = availableCharacters(chapter.id).flatMap(entry => [entry.word, ...entry.aliases].map(name => ({
+      pattern: new RegExp('\\b' + name.replace(/[.*+?^\${}()|[\]\\]/g, '\\$&') + "(?:[’']s)?\\b", 'g'),
+      entry
+    })));
     const extra = new Map();
     for (const part of chapter.parts) for (const line of part.vocab) {
       const match = line.match(/^([a-z]+(?: [a-z]+){1,5}) \((?:n\. )?phr\.\) (.+)$/i);
@@ -127,7 +134,7 @@
         entry:{word,meaning:match[2].split(/[（；。]/)[0],pos:'片語'}
       });
     }
-    return rules.concat(Array.from(extra.values()));
+    return names.concat(rules, Array.from(extra.values()));
   }
   const tokenPattern = /[A-Za-zÀ-ž]+(?:[-’'][A-Za-zÀ-ž]+)*/g;
   function annotate(p, patterns) {
@@ -218,7 +225,7 @@
     active = {...entry,example};
     peek.disabled = false;
     peek.textContent = entry.meaning.split('；').slice(0,2).join('；').split('、').slice(0,3).join('、');
-    peek.setAttribute('aria-label',peek.textContent + '，展開用法與搭配');
+    peek.setAttribute('aria-label',peek.textContent + (entry.profile ? '，展開角色資料' : '，展開用法與搭配'));
     if (pending.expand) showDetail(active); else positionPeek(word);
   }
   function positionPeek(word) {
@@ -292,6 +299,16 @@
     hidePeek();
     openSheet(entry.word);
     sheet.append(node('div','word-meta',[entry.pos, entry.level ? '大考中心 · 第 '+entry.level+' 級' : ''].filter(Boolean).join('　·　')), node('p','word-meaning',entry.meaning));
+    if (entry.profile) {
+      sheet.append(node('h3', 'word-label', '身份與人設'));
+      for (const detail of entry.profile) sheet.append(node('p', 'word-usage', detail));
+      if (entry.example) sheet.append(node('h3', 'word-label', '小說原文'), node('blockquote', 'word-example', entry.example));
+      const cast = node('button', 'navbtn', '本書人物字典');
+      cast.type = 'button';
+      cast.onclick = showCharacters;
+      sheet.append(cast);
+      return;
+    }
     if (entry.form) sheet.append(node('p','word-meta','文中詞形　' + entry.form + ' → ' + entry.word));
     if (!entry.missing && !/角色名|地名|暱稱|姓氏|專名|人名/.test(entry.pos)) {
       const exam = node('section', 'word-exam', '');
@@ -334,6 +351,19 @@
     const saved = node('button','navbtn',fromList ? '返回單字本' : '我的單字本');
     saved.onclick = showBook;
     bar.append(toggle,saved); sheet.append(bar);
+  }
+  function showCharacters() {
+    hidePeek();
+    openSheet('本書人物字典');
+    const chapter = window.NovelReader.getChapter();
+    sheet.append(node('p', 'word-meta', '顯示至第 ' + chapter + ' 章已揭露的人物資料'));
+    for (const entry of availableCharacters(chapter)) {
+      const row = node('button', 'word-saved', '');
+      row.type = 'button';
+      row.append(node('strong', '', entry.word), node('span', '', entry.meaning + ' · 第 ' + entry.firstChapter + ' 章起'));
+      row.onclick = () => showDetail(entry);
+      sheet.append(row);
+    }
   }
   function showBook() {
     hidePeek();
@@ -390,5 +420,6 @@
   });
   for (const event of ['scroll','resize','hashchange']) window.addEventListener(event, hidePeek,{passive:true});
   document.querySelectorAll('.open-wordbook').forEach(button => button.onclick = showBook);
+  document.querySelectorAll('.open-characters').forEach(button => button.onclick = showCharacters);
   window.NovelWords = {decorate, reset};
 })();
