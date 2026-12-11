@@ -150,7 +150,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 26,
     "title": "If I Fail, I’ll Die by My Own Blade",
-    "file": "chapters/chapter-026.js?v=98ce0a34e4b4",
+    "file": "chapters/chapter-026.js?v=784fd3101257",
     "image": "images/chapter-026.webp"
+  },
+  {
+    "id": 27,
+    "title": "Dawnlight — Guardian of the Sacred Spring",
+    "file": "chapters/chapter-027.js?v=42a128ae5ad0",
+    "image": "images/chapter-027.webp"
   }
 ];

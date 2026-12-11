@@ -41,10 +41,10 @@ window.NovelReader.registerChapter({
     {
       "title": "Part 2 — The Face in the Watch",
       "paragraphs": [
-        "“By the way, the Great Thunderbolt and the Eternal Flame were forged from the Demon Dragon’s wings. If they’re a nuisance to carry, you can take them back into your body.”",
+        "“By the way, the Great Thunderbolt and the Eternal Flame were forged from the Demon Dragon’s wings. If they’re a nuisance to carry, you can store them inside your body.”",
         "“I know.”",
         "Seti had sensed as much the moment she took the twin blades. The swords were an extension of her body and power. Whatever she could do with her body and power would work with the swords as well.",
-        "At a thought, the Great Thunderbolt became a bolt of lightning and the Eternal Flame a ball of fire, just as she’d expected. She was quick to absorb them both.",
+        "At a thought, the Great Thunderbolt became a bolt of lightning and the Eternal Flame a ball of fire, just as she’d expected. She was all too eager to absorb them both, and drank them straight into her body.",
         "Then she turned and headed deeper into the forest. There were more demons to kill, and the Hunt wasn’t over yet…",
         "Augulite thought that was exactly the right call.",
         "Fighting her had cost Seti a lot of supernatural power, but the harder you pushed your limits, the more likely you were to make a breakthrough you hadn’t expected.",
@@ -62,8 +62,8 @@ window.NovelReader.registerChapter({
         "Whenever she looked at that picture in her watch, Augulite’s eyes softened without her noticing.",
         "“Mother, Seti’s a lot like you. Kind, just, selfless. That knight was a complete stranger. He might even have hated her, and she still cared enough to yell at me over him. Tell me, isn’t that terribly foolish?”",
         "Augulite let out a little laugh, but she looked wistful, as though something long buried had come back to her. A faint, helpless smile touched her lips.",
-        "“I never imagined that taking the pain of the curse on yourself for her would somehow fit the fate foretold in that legend. And now you’re gone.”",
-        "“You always taught me to take responsibility for what I do. When you left us, so selfishly and so carelessly, did you ever think about how I’d feel?”",
+        "“I never imagined that taking the pain of the curse on yourself for her would somehow fit the fate spoken of in legend. And now you’re gone.”",
+        "“You always taught me to take responsibility for what I do. When you left us, so selfishly and so irresponsibly, did you ever think about how I’d feel?”",
         "She looked up at the clear blue sky. It was as though, if she could only see far enough, she might catch up to her mother.",
         "She drew a deep breath and looked back down at the woman’s gentle face in the photograph.",
         "“Please wait a little longer. I’ll grow stronger. I’ll follow the Primordial God’s guidance and find the holy place where the dead can be brought back. One day you’ll open your eyes and see this world again!”",
@@ -76,7 +76,7 @@ window.NovelReader.registerChapter({
         "accumulate (v.t.) 累積；正文用 accumulate more merit，merit 是受詞（第 6 級）",
         "merit (n.) 功績；正文指騎士升階需要累積的功勞（第 4 級）",
         "solemn (adj.) 莊嚴的；正文和 imposing 並列，形容照片中父親的神態（第 6 級）",
-        "legend (n.) 傳說；正文用 the fate foretold in that legend（第 4 級）"
+        "legend (n.) 傳說；正文用 the fate spoken of in legend（第 4 級）"
       ],
       "study": [
         "stand-a-chance"
@@ -131,7 +131,7 @@ window.NovelReader.registerChapter({
         "[Evaluation: You helped Seti see what truly mattered to her and stand firm in her purpose. Your words will light the road ahead, break down the wall around her heart, and guide her toward a truer path to slaying the dragon!]",
         "[System rewards calculated.]",
         "[Fate Score: 85%. Current minimum: 40%. Maximum unknown. At the end of each act, your performance determines the score anew. It cannot be locked in.]",
-        "[Rewards obtained. Path: Sacred Mark of Origin (1/5 fragments, can be used to advance the Winter Knight path). Talent: Thunderfire Forge (1/2 fragments, only for tempering the body or forging weapons, effectively increases resistance to lightning and fire). Skills: White Dove Step, Mighty Stomp, and more…]",
+        "[Rewards obtained. Path: Sacred Mark of Origin (1/5 fragments, can be used to advance the Winter Knight path). Talent: Thunderfire Forge (1/2 fragments, only for tempering the body or forging weapons, improves resistance to lightning and fire). Skills: White Dove Step, Mighty Stomp, and more…]",
         "[Point in space-time anchored: Act Two — The Roar of the Hunt. Calibrating space-time for Act Three — Spring of the Sacred Mark…]",
         "[Cooldown before your next performance: 720 hours.]"
       ],
