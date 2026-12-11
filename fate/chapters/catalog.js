@@ -108,7 +108,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 19,
     "title": "A Roundabout Way to Save the Duchy",
-    "file": "chapters/chapter-019.js?v=48bec3b5a222",
+    "file": "chapters/chapter-019.js?v=a90462a4fd1a",
     "image": "images/chapter-019.webp"
+  },
+  {
+    "id": 20,
+    "title": "The Terrifying Demon-Slaying Maiden",
+    "file": "chapters/chapter-020.js?v=d61c607868f0",
+    "image": "images/chapter-020.webp"
   }
 ];
