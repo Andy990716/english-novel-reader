@@ -30,7 +30,10 @@ window.NovelReader.registerChapter({
         "preside over (phr. v.) 主持",
         "reverence (n.) 敬畏；虔敬",
         "break free of (phr.) 掙脫",
-        "forge a link (collocation) 建立連結"
+        "forge a link (collocation) 建立連結",
+        "summon (v.t.) 召喚；此處是 summon an evil god（第 6 級）",
+        "offering (n.) 祭品；正文用複數 offerings（第 5 級）",
+        "ritual (n.) 儀式；此處指祭壇上的獻祭儀式（第 5 級）"
       ],
       "study": [
         "insist-on",
@@ -71,7 +74,10 @@ window.NovelReader.registerChapter({
         "muster (v.) 聚集；勉強鼓起",
         "regain control of (collocation) 重新掌控",
         "go back on one’s word (phr.) 食言",
-        "only when + 子句：置於句首時，主句倒裝；Only when they were gone did Gothes turn back to Melus."
+        "only when + 子句：置於句首時，主句倒裝；Only when they were gone did Gothes turn back to Melus.",
+        "abrupt (adj.) 突然的；描寫儀式驟然中斷（第 5 級）",
+        "barrier (n.) 屏障；此處指防禦術式形成的障壁（第 4 級）",
+        "intervene (v.i.) 介入；此處指插手正在發生的事（第 6 級）"
       ],
       "study": [
         "expose-exposure"
@@ -115,7 +121,10 @@ window.NovelReader.registerChapter({
         "bridge the gap (collocation) 彌合差距",
         "tip the scales (idiom) 使局勢倒向一方",
         "composure (n.) 鎮定",
-        "no matter how + 副詞：不管多麼……；No matter how hard he strained, he couldn’t pull free."
+        "no matter how + 副詞：不管多麼……；No matter how hard he strained, he couldn’t pull free.",
+        "radiate (v.t.) 散發；此處描寫戰鬥中向外散出的氣息（第 6 級）",
+        "instinct (n.) 本能；此處指戰鬥本能（第 4 級）",
+        "lethal (adj.) 致命的；可搭配 attack 或 blow（第 6 級）"
       ]
     },
     {
@@ -145,7 +154,10 @@ window.NovelReader.registerChapter({
         "bearing (n.) 儀態；舉止",
         "stand in someone’s way (phr.) 阻撓某人",
         "lay a hand on (phr.) 對……動手",
-        "engrave A on B (collocation) 把 A 刻在 B 上；文中用過去分詞 Engraved on… 開頭。"
+        "engrave A on B (collocation) 把 A 刻在 B 上；文中用過去分詞 Engraved on… 開頭。",
+        "tremendous (adj.) 巨大的；此處指驚人的力道（第 4 級）",
+        "rage (n.) 盛怒；此處指人物爆發的怒火（第 4 級）",
+        "graceful (adj.) 優雅的；此處寫人物登場時的姿態（第 4 級）"
       ]
     }
   ]

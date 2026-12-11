@@ -30,7 +30,10 @@ window.NovelReader.registerChapter({
         "knock some sense into someone (idiom) 好好教訓某人，讓對方醒悟；此處是姊姊的揶揄",
         "round out (phr. v.) 為……畫下完整句點；此處接 the festivities",
         "eat dust (idiom) 被遠遠甩在後面；此處和 winners took all 對照",
-        "stand head and shoulders above (idiom) 明顯勝過；above 後面接比較對象"
+        "stand head and shoulders above (idiom) 明顯勝過；above 後面接比較對象",
+        "medieval (adj.) 中世紀的；正文修飾 Europe（第 6 級）",
+        "excel (v.i.) 表現優異；正文搭配 excel in the tournament（第 6 級）",
+        "undertake (v.t.) 承擔、著手進行；正文的受詞由 a challenge 帶出（第 5 級）"
       ],
       "study": [
         "past-perfect",
@@ -68,7 +71,10 @@ window.NovelReader.registerChapter({
       "vocab": [
         "fall short (phr. v.) 沒達到標準；正文用 where I fall short 表示「我在哪些方面還不足」",
         "worthy of (adj. + prep.) 值得、配得上；正文的 of 後接 being called a knight",
-        "too proud to bow (pattern) 太驕傲而不肯低頭；proud 是形容詞，to bow 是不定詞"
+        "too proud to bow (pattern) 太驕傲而不肯低頭；proud 是形容詞，to bow 是不定詞",
+        "hesitation (n.) 猶豫；without hesitation 表示毫不猶豫（第 4 級）",
+        "worthy (adj.) 配得上的；正文的 worthy of 後接 being called a knight（第 5 級）",
+        "consequence (n.) 後果；正文用 could not bear 描寫難以承受的後果（第 4 級）"
       ],
       "study": [
         "hesitate-hesitation",
@@ -105,7 +111,10 @@ window.NovelReader.registerChapter({
         "debuff (gaming slang n.) 負面狀態或減益效果；此處比喻龍裔天性讓克制怒火變得更難",
         "keep … under control (phr.) 使……維持在可控制的狀態；正文插入 her emotions",
         "pinnacle (n.) 巔峰；正文用 the pinnacle of knighthood，of 後接領域",
-        "obelisk (n.) 方尖碑；正文指奧古莉特手中浮有符文的小型物件"
+        "obelisk (n.) 方尖碑；正文指奧古莉特手中浮有符文的小型物件",
+        "restrain (v.t.) 克制；正文受詞是 her anger（第 6 級）",
+        "potential (n.) 潛力；奧古莉特用來稱讚妹妹（第 4 級）",
+        "stall (v.i.) 停滯；此處指符文的流光一度停住（第 5 級）"
       ],
       "study": [
         "manage-to",
@@ -152,7 +161,10 @@ window.NovelReader.registerChapter({
         "reach a stalemate (phr.) 陷入僵局；stalemate 是可數名詞，正文用 reached a stalemate",
         "come to blows (idiom) 動手打起來；條件句中用 came to blows",
         "bear down on (phr. v.) 對……施加沉重壓力；此處是超凡威壓壓向格雷森",
-        "brook no dispute (phr.) 容不得質疑；brook 在這裡是及物動詞，意為「容忍」"
+        "brook no dispute (phr.) 容不得質疑；brook 在這裡是及物動詞，意為「容忍」",
+        "veteran (n.) 老手；此處指身經百戰的資深騎士（第 5 級）",
+        "exceptional (adj.) 卓越的；正文修飾 strength（第 5 級）",
+        "dispute (n.) 異議；brook no dispute 意為不容質疑（第 4 級）"
       ],
       "study": [
         "the-instant",

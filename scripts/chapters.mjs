@@ -79,6 +79,31 @@ function readDraft(text, id, file) {
   return chapterScript + '(' + JSON.stringify(chapter, null, 2) + ');\n';
 }
 
+let dictionary;
+
+function validateFateVocabulary(chapter, file) {
+  if (chapter.id < 9) return;
+  dictionary ??= Object.assign(Object.create(null), ...Array.from('abcdefghijklmnopqrstuvwxyz', letter =>
+    JSON.parse(readFileSync(resolve(root, 'dictionary', letter + '.json'), 'utf8'))));
+  const selected = new Set();
+  for (const part of chapter.parts) {
+    const words = new Set((part.paragraphs.join(' ').toLowerCase().replaceAll('’', "'").match(/[a-z]+(?:[-'][a-z]+)*/g) ?? [])
+      .map(word => typeof dictionary[word] === 'string' ? dictionary[word] : word));
+    for (const note of part.vocab) {
+      const badge = note.match(/（第 ([456]) 級）$/);
+      if (!badge) continue;
+      const headword = note.match(/^([a-z]+(?:-[a-z]+)*) \(/)?.[1];
+      if (!headword || dictionary[headword]?.[0] !== Number(badge[1]) || !words.has(headword)) {
+        throw new Error(file + ' has a GSAT note that does not match the dictionary and section prose: ' + note);
+      }
+      selected.add(headword);
+    }
+  }
+  if (selected.size < 10) {
+    throw new Error(file + ' needs 10 distinct level 4–6 GSAT headwords from its prose in the section vocabulary notes. Found ' + selected.size + '.');
+  }
+}
+
 function planBook(directory, addition) {
   const chapters = resolve(directory, 'chapters');
   const names = readdirSync(chapters).filter(name => /^chapter-\d+\.js$/.test(name));
@@ -93,7 +118,9 @@ function planBook(directory, addition) {
     ids.add(id);
     const file = resolve(chapters, name);
     const text = addition?.name === name ? addition.text : readFileSync(file, 'utf8');
-    const chapter = readChapter(text, id, relative(root, file));
+    const label = relative(root, file);
+    const chapter = readChapter(text, id, label);
+    if (directory === books.fate) validateFateVocabulary(chapter, label);
     const entry = { id, title: chapter.title, file: 'chapters/' + name + '?v=' + checksum(text) };
     const image = ['webp', 'png', 'jpg', 'jpeg', 'avif'].map(ext => chapterName(id) + '.' + ext).find(name => images.has(name));
     if (image) entry.image = 'images/' + image;

@@ -31,7 +31,10 @@ window.NovelReader.registerChapter({
         "set one’s sights on (phr.) 把……定為目標",
         "thrall (n.) 奴僕；此處指遭龍血支配的生靈",
         "blot out (phr. v.) 遮蔽；此處搭配 the sky",
-        "hang by a thread (phr.) 命懸一線；也可指局勢岌岌可危"
+        "hang by a thread (phr.) 命懸一線；也可指局勢岌岌可危",
+        "solemn (adj.) 莊嚴的、肅穆的；此處用於帶有敬畏感的敘述（第 6 級）",
+        "chaos (n.) 混亂；此處指世界早期的混沌（第 5 級）",
+        "civilization (n.) 文明；此處指在混沌中建立的人類文明（第 4 級）"
       ],
       "study": [
         "guard-off"
@@ -62,7 +65,10 @@ window.NovelReader.registerChapter({
         "Lord of Cinder (n.) 薪王；與 pass on the flame（傳火）一起呼應遊戲用語",
         "follow in someone’s footsteps (phr.) 追隨某人的腳步",
         "pass down (phr. v.) 流傳；傳承",
-        "have a screw loose (idiom) 腦袋有問題；此處是歌特思的吐槽"
+        "have a screw loose (idiom) 腦袋有問題；此處是歌特思的吐槽",
+        "flee (v.i.) 逃離；正文使用過去式 fled（第 4 級）",
+        "vicious (adj.) 惡毒的；此處形容龍留下的詛咒（第 5 級）",
+        "decline (n.) 衰退；此處指領地長期衰落（第 5 級）"
       ],
       "study": [
         "risk-ing",
@@ -95,7 +101,10 @@ window.NovelReader.registerChapter({
         "keep something in check (phr.) 抑制某事；使其不失控",
         "look into (phr. v.) 調查；深入了解",
         "corrupt (v.) 損毀；此處主詞是資訊，使用被動式",
-        "out of date (adj. phr.) 過時的；此處指資料已落後十多年"
+        "out of date (adj. phr.) 過時的；此處指資料已落後十多年",
+        "scarcely (adv.) 幾乎不；scarcely afford to 表示幾乎承受不起不做某事的後果（第 4 級）",
+        "neglect (v.t.) 忽視；正文接 the subject 作受詞（第 4 級）",
+        "embassy (n.) 大使館；正文複數為 embassies（第 4 級）"
       ],
       "study": [
         "afford-to",
@@ -117,7 +126,10 @@ window.NovelReader.registerChapter({
       "vocab": [
         "put out an announcement (phr.) 對外發布公告",
         "caliber (n.) 水準；of exceptional caliber 指水準極高",
-        "when it comes to (phr.) 說到……；to 是介系詞，後接名詞或 V-ing"
+        "when it comes to (phr.) 說到……；to 是介系詞，後接名詞或 V-ing",
+        "applicant (n.) 申請者；正文為複數 applicants（第 4 級）",
+        "nationality (n.) 國籍；此處是區分應徵者的條件（第 4 級）",
+        "underestimate (v.t.) 低估；此處指低估一個人的實力或潛力（第 6 級）"
       ],
       "study": [
         "underestimate"

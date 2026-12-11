@@ -25,7 +25,10 @@ window.NovelReader.registerChapter({
         "under house arrest (phr.) 遭軟禁；此處用 something like 保留原文「像被關禁閉」的語氣",
         "step onto the international stage (phr.) 登上國際舞台；stage 在這裡作名詞",
         "settle the score with someone (idiom) 找某人算帳；此處指瑟緹日後可能追究",
-        "a gulf between (phr.) ……之間的巨大差距；gulf 在這裡作可數名詞"
+        "a gulf between (phr.) ……之間的巨大差距；gulf 在這裡作可數名詞",
+        "victor (n.) 勝利者；正文以複數 victors 指戰勝的一方（第 6 級）",
+        "alliance (n.) 聯盟；此處用於 Firmament Alliance 的名稱（第 5 級）",
+        "gulf (n.) 巨大差距；正文搭配 a gulf between（第 4 級）"
       ],
       "study": [
         "second-conditional",
@@ -61,7 +64,10 @@ window.NovelReader.registerChapter({
       "vocab": [
         "incline someone to do something (phr.) 使某人傾向做某事；正文用 are more inclined to call",
         "on equal terms (phr.) 在平等條件下；正文的 onto equal terms 指把原本實力懸殊的較量拉到對等條件",
-        "wishful thinking (uncountable n.) 一廂情願的想法"
+        "wishful thinking (uncountable n.) 一廂情願的想法",
+        "overcome (v.t.) 克服；正文指跨過不同道途的數值落差（第 4 級）",
+        "formidable (adj.) 強大得令人敬畏的；此處形容神眷者（第 6 級）",
+        "inherit (v.t.) 繼承；正文受詞是 supernatural blood（第 5 級）"
       ],
       "study": [
         "stand-a-chance"
@@ -96,7 +102,10 @@ window.NovelReader.registerChapter({
         "break the sound barrier (phr.) 突破音障；正文主詞是兩團螺旋能量",
         "be strewn (v. passive) 散落各處；正文用 was strewn 描寫斷木的分布",
         "shrug off (phr. v.) 不當一回事；正文接 matters of life and death",
-        "steer (v.i.) 掌舵、掌握方向；正文用 where to steer 表示該往哪裡走"
+        "steer (v.i.) 掌舵、掌握方向；正文用 where to steer 表示該往哪裡走",
+        "spiral (n.) 螺旋；正文用複數描寫兩道螺旋能量（第 6 級）",
+        "ripple (n.) 漣漪、向外擴散的波；此處指音爆造成的波紋（第 6 級）",
+        "guilty (adj.) 內疚的；正文搭配 feel guilty（第 4 級）"
       ],
       "study": [
         "blame-for"
@@ -125,7 +134,10 @@ window.NovelReader.registerChapter({
         "turn up (phr. v.) 找到、查到；正文主詞是 the search",
         "fuse with (phr. v.) 與……融合；正文主詞是 its will to live",
         "in the heat of battle (phr.) 在激戰中；此處指邪魔死亡時的狀態",
-        "make heads or tails of (idiom) 弄懂；正文用 couldn’t make heads or tails of it"
+        "make heads or tails of (idiom) 弄懂；正文用 couldn’t make heads or tails of it",
+        "essence (n.) 精華；此處的 spirit essence 指邪魔體內的靈質（第 5 級）",
+        "condense (v.i.) 凝結；正文用 condense into 指凝成結晶（第 6 級）",
+        "attribute (n.) 屬性；base attributes 指基礎屬性（第 5 級）"
       ],
       "study": [
         "manage-to"

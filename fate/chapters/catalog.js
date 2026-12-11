@@ -48,79 +48,79 @@ window.NOVEL_CATALOG = [
   {
     "id": 9,
     "title": "So This Is What It’s Like to Be the Main Character. Nice.",
-    "file": "chapters/chapter-009.js?v=511b2a36b3a1",
+    "file": "chapters/chapter-009.js?v=36dacd8b54d5",
     "image": "images/chapter-009.webp"
   },
   {
     "id": 10,
     "title": "It Was All Part of Big Sis’s Plan",
-    "file": "chapters/chapter-010.js?v=2c0423ec756f",
+    "file": "chapters/chapter-010.js?v=0a1695c13618",
     "image": "images/chapter-010.webp"
   },
   {
     "id": 11,
     "title": "The Dragon and the Knight",
-    "file": "chapters/chapter-011.js?v=b9fa2b0c57af",
+    "file": "chapters/chapter-011.js?v=a274af45cfe7",
     "image": "images/chapter-011.webp"
   },
   {
     "id": 12,
     "title": "So This Is a Protagonist’s Fate",
-    "file": "chapters/chapter-012.js?v=e5bbafb0a1d4",
+    "file": "chapters/chapter-012.js?v=57c9648a56fc",
     "image": "images/chapter-012.webp"
   },
   {
     "id": 13,
     "title": "Holy Crap, Ice!",
-    "file": "chapters/chapter-013.js?v=1454f15aa6a6",
+    "file": "chapters/chapter-013.js?v=695a9440247d",
     "image": "images/chapter-013.webp"
   },
   {
     "id": 14,
     "title": "The Line Gothes Wouldn’t Cross",
-    "file": "chapters/chapter-014.js?v=06b0af620370",
+    "file": "chapters/chapter-014.js?v=68caec8920a7",
     "image": "images/chapter-014.webp"
   },
   {
     "id": 15,
     "title": "I Had to Become the Main Character to Find Out I Had a Childhood Sweetheart",
-    "file": "chapters/chapter-015.js?v=e21ac31e3b80",
+    "file": "chapters/chapter-015.js?v=2731c2dfed7b",
     "image": "images/chapter-015.webp"
   },
   {
     "id": 16,
     "title": "Seti, You Really Have Changed",
-    "file": "chapters/chapter-016.js?v=18c685fdf5b8",
+    "file": "chapters/chapter-016.js?v=d3a182d1b76c",
     "image": "images/chapter-016.webp"
   },
   {
     "id": 17,
     "title": "At Least Tell Me What to Call You",
-    "file": "chapters/chapter-017.js?v=f585362d42a8",
+    "file": "chapters/chapter-017.js?v=cabebae389c9",
     "image": "images/chapter-017.webp"
   },
   {
     "id": 18,
     "title": "Where Space and Time Intersect",
-    "file": "chapters/chapter-018.js?v=0000cae4e0fb",
+    "file": "chapters/chapter-018.js?v=5636b6b95a36",
     "image": "images/chapter-018.webp"
   },
   {
     "id": 19,
     "title": "A Roundabout Way to Save the Duchy",
-    "file": "chapters/chapter-019.js?v=a90462a4fd1a",
+    "file": "chapters/chapter-019.js?v=8d24fe90629c",
     "image": "images/chapter-019.webp"
   },
   {
     "id": 20,
     "title": "The Terrifying Demon-Slaying Maiden",
-    "file": "chapters/chapter-020.js?v=30aac6c3c968",
+    "file": "chapters/chapter-020.js?v=12dfb0d4718c",
     "image": "images/chapter-020.webp"
   },
   {
     "id": 21,
     "title": "I’m Super Mega Ultra Mad Right Now",
-    "file": "chapters/chapter-021.js?v=7c717c737e94",
+    "file": "chapters/chapter-021.js?v=e55630fc79d2",
     "image": "images/chapter-021.webp"
   }
 ];

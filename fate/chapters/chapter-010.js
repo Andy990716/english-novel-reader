@@ -34,7 +34,10 @@ window.NovelReader.registerChapter({
         "lose contact with (phr.) 與……失去聯絡",
         "pick up someone’s trail (phr.) 找到某人的蹤跡",
         "go weak at the knees (phr.) 因驚嚇等原因腿軟",
-        "give something away (phr. v.) 無意中透露；此處指暴露真正的想法"
+        "give something away (phr. v.) 無意中透露；此處指暴露真正的想法",
+        "straightforward (adj.) 直率的；此處形容安妲平常說話的方式（第 5 級）",
+        "wary (adj.) 戒備的；正文的 a wary look 指警戒的眼神（第 5 級）",
+        "predict (v.t.) 預測；此處指透過占星預知麻煩（第 4 級）"
       ],
       "study": [
         "injure-injury",
@@ -63,7 +66,10 @@ window.NovelReader.registerChapter({
         "run into (phr. v.) 偶遇；碰見",
         "on a lark (phr.) 一時興起；只是為了好玩",
         "a substantial sum (n. phr.) 一筆可觀的金額",
-        "have a shot at (phr.) 有機會做到；at 是介系詞，後接 V-ing"
+        "have a shot at (phr.) 有機會做到；at 是介系詞，後接 V-ing",
+        "contempt (n.) 鄙視；a look of contempt 是輕蔑的目光（第 5 級）",
+        "merchant (n.) 商人；此處複數所有格用於商會名稱（第 4 級）",
+        "substantial (adj.) 相當可觀的；正文是 a substantial sum（第 5 級）"
       ],
       "study": [
         "manage-to",
@@ -89,7 +95,10 @@ window.NovelReader.registerChapter({
         "under the escort of (phr.) 在……的護送下",
         "stop in one’s tracks (phr.) 突然停下腳步",
         "let one’s guard down (phr.) 放下戒心",
-        "draw in the reins (phr.) 收緊韁繩"
+        "draw in the reins (phr.) 收緊韁繩",
+        "escort (n.) 護送；under the escort of 指在某方的護送下（第 6 級）",
+        "dusk (n.) 黃昏；正文用於描寫天色（第 6 級）",
+        "carefree (adj.) 無憂無慮的；正文修飾眼前的景象（第 6 級）"
       ],
       "study": [
         "must-have",
@@ -127,7 +136,10 @@ window.NovelReader.registerChapter({
         "bring force to bear (phr.) 施加力量",
         "buckle (v.) 彎曲；此處指膝蓋撐不住",
         "have a backbone (idiom) 有骨氣",
-        "let someone off (phr. v.) 饒過某人；免予追究"
+        "let someone off (phr. v.) 饒過某人；免予追究",
+        "stride (v.i.) 大步走；正文過去式是 strode（第 6 級）",
+        "spare (v.t.) 免去；Spare me… 用來要求對方省掉某些話（第 4 級）",
+        "grave (adj.) 嚴肅的；此處形容突然變得凝重的語氣（第 4 級）"
       ],
       "study": [
         "visible-visibility",

@@ -43,6 +43,8 @@ npm run chapters -- check
 
 The command writes the chapter data file and updates the catalog, chapter count and cache keys. If an illustration is available, put it in that book’s `images/` directory with the chapter filename, such as `fate/images/chapter-006.webp`. Run `npm run chapters` to refresh the website after editing a chapter file or adding art. Commit the generated changes to publish through GitHub Pages.
 
+For Fate chapters 9 and later, include at least 10 different level 4–6 headwords in the prose, then mark them in their respective section’s vocabulary notes. Use the dictionary headword and level, the part of speech in the passage, and the Traditional Chinese meaning. For example, `overcome (v.t.) 克服；此處指克服實力落差（第 4 級）`. The chapter tool verifies the marked headwords, levels and section matches.
+
 ## Update character profiles
 
 Edit `dictionary/characters.js` for names, alternate spellings and profile details. Keep each book’s entries together. Give each detail the first chapter that reveals it, and list the details in chapter order. Increment the `characters.js` version in both reader entry pages when updating this file.

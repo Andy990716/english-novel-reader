@@ -26,8 +26,12 @@ window.NovelReader.registerChapter({
         "miasma (n.) 瘴氣；正文指帶有腐蝕性的紫黑霧氣",
         "corrode (v.t.) 腐蝕；正文直接接 steel 作受詞",
         "at a moment’s notice (phr.) 隨時、接到通知立刻；此處指隨時能投入戰鬥",
-        "salvage (v.t.) 取回仍可利用的東西；正文指從邪魔身上取材",
-        "tap into (phr. v.) 開始利用、取得；正文接 supernatural power"
+        "salvage (v.t.) 取回仍可利用的東西；正文指從邪魔身上取材（第 6 級）",
+        "tap into (phr. v.) 開始利用、取得；正文接 supernatural power",
+        "outskirts (plural n.) 外圍；此處指枯風森林邊緣（第 6 級）",
+        "monitor (v.t.) 監察；正文指騎士長期觀察森林（第 4 級）",
+        "emerge (v.i.) 出現；主詞是 Gold-rank demon（第 4 級）",
+        "resent (v.t.) 怨恨；過去式 resented，受詞是 her existence（第 6 級）"
       ],
       "study": [
         "have-yet-to"
@@ -67,7 +71,10 @@ window.NovelReader.registerChapter({
         "stoop to (phr. v.) 屈尊去做；此處的 to 是介系詞，後接 helping",
         "plaything (n.) 玩物；正文比喻命運任人玩弄",
         "toy with (phr. v.) 戲弄、玩弄；正文接 a half-dragon like her",
-        "one’s head swims (idiom) 頭暈目眩；正文用 her head began to swim"
+        "one’s head swims (idiom) 頭暈目眩；正文用 her head began to swim",
+        "destruction (n.) 毀滅；此處與 violence 並列（第 4 級）",
+        "impose (v.t.) 施加；此處的受詞是各國可能施加的限制（第 4 級）",
+        "solemn (adj.) 凝重的；此處形容瑟緹聲音變得嚴肅（第 6 級）"
       ],
       "study": [
         "give-rise-to",
@@ -96,7 +103,10 @@ window.NovelReader.registerChapter({
         "weigh something in one’s hand (phr.) 拿在手上掂量；weigh 是及物動詞",
         "under one’s breath (phr.) 壓低聲音；此處修飾 muttered",
         "for generations (phr.) 世世代代；搭配現在完成式 have trained",
-        "get someone nowhere (phr.) 對某人毫無幫助；nowhere 是副詞"
+        "get someone nowhere (phr.) 對某人毫無幫助；nowhere 是副詞",
+        "generation (n.) 世代；for generations 表示世世代代（第 4 級）",
+        "opponent (n.) 對手；正文是 challenge a stronger opponent（第 5 級）",
+        "poke (v.t.) 戳；此處用劍尖戳試（第 5 級）"
       ],
       "study": [
         "measure-up-to"
@@ -130,7 +140,8 @@ window.NovelReader.registerChapter({
         "by rights (idiom) 照理來說；正文用法為「原本應該要……」",
         "in possession of (phr.) 控制、掌握；此處指未知存在掌控她的身體",
         "all the same (phr.) 儘管如此；此處指即使沒得到答覆仍想道謝",
-        "let down (adj. phr.) 感到失望；正文用 feel a little let down"
+        "let down (adj. phr.) 感到失望；正文用 feel a little let down",
+        "possession (n.) 掌控；in possession of her body 指掌控她的身體（第 4 級）"
       ],
       "study": [
         "third-conditional"

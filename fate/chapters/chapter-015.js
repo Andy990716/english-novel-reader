@@ -34,7 +34,10 @@ window.NovelReader.registerChapter({
         "leave no trace (phr.) 不留下痕跡；trace 在這裡是名詞",
         "come out in force (phr.) 大舉出動；此處指十名白銀階全數出動",
         "take precautions (phr.) 採取預防措施；precaution 是可數名詞，這裡用複數",
-        "backfire (v.i.) 產生反效果；主詞可用計畫或行動"
+        "backfire (v.i.) 產生反效果；主詞可用計畫或行動",
+        "drift (v.i.) 飄散；正文的主詞是燒焦的氣味（第 4 級）",
+        "resolve (n.) 決心；正文用 give way to resolve 寫懷疑消退（第 4 級）",
+        "stem (v.i.) 源自；stem from 後面接起因（第 4 級）"
       ],
       "study": [
         "approval",
@@ -69,7 +72,10 @@ window.NovelReader.registerChapter({
         "childhood sweetheart (n. phr.) 青梅竹馬；此處指兒時親近的異性玩伴，也呼應小說常見的戀愛角色設定",
         "turn disdainful (phr.) 變得不屑；turn 是連綴動詞，disdainful 是形容詞",
         "the meta (gaming slang n.) 當前流行或有效的玩法；此處把「傲嬌退環境」套用到角色類型上",
-        "make way for (phr.) 讓位給；此處比喻新舊交替"
+        "make way for (phr.) 讓位給；此處比喻新舊交替",
+        "fraction (n.) 一小部分；a fraction 指安妲只稍微抬起臉（第 5 級）",
+        "remark (n.) 話語、評論；正文用 snide remarks 寫尖酸的話（第 4 級）",
+        "nourish (v.t.) 滋養；此處受詞是 new shoots（第 6 級）"
       ],
       "study": [
         "used-to",
@@ -108,7 +114,10 @@ window.NovelReader.registerChapter({
         "have one’s sights on (phr.) 把……當成目標；此處指把掌權視為目標",
         "pass up (phr. v.) 放過或錯過；此處指放掉值得維繫的關係",
         "skim (v.t.) 略讀；此處指快速掃過信件內容",
-        "cut something short (phr.) 提早結束；此處指中斷修行之旅"
+        "cut something short (phr.) 提早結束；此處指中斷修行之旅",
+        "affection (n.) 情感；正文用複數 affections 描寫歌特思多情（第 5 級）",
+        "qualify (v.i.) 符合資格；正文搭配 qualify for（第 5 級）",
+        "reckless (adj.) 魯莽的；此處描寫歌特思對再讀一眼的誇張反應（第 6 級）"
       ],
       "study": [
         "pay-attention-to",
@@ -137,7 +146,10 @@ window.NovelReader.registerChapter({
         "dawn on someone (phr. v.) 讓某人突然明白；主詞是浮現的想法或事實",
         "reset (v. / n.) 重設；正文用 a reset 作名詞，也用 will reset 作動詞",
         "be based on (phr.) 以……為依據；正文以 based on 接表現作為重算依據",
-        "cooldown (n.) 冷卻時間；此處指下一次劇本演繹前須等待的時間"
+        "cooldown (n.) 冷卻時間；此處指下一次劇本演繹前須等待的時間",
+        "trigger (v.t.) 觸發；正文指觸發系統所說的事件（第 5 級）",
+        "defiance (n.) 反抗；in defiance of 指對某事表示抗拒（第 6 級）",
+        "grumble (v.i.) 抱怨、咕噥；正文寫歌特思對系統的吐槽（第 6 級）"
       ],
       "study": [
         "second-conditional"

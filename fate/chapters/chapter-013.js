@@ -42,7 +42,10 @@ window.NovelReader.registerChapter({
         "buy someone time (phr.) 為某人爭取時間",
         "crack down on (phr. v.) 加強取締；此處搭配 corruption",
         "ice (slang n.) 冰毒的俗稱；此處延續「吸多了？」的誇張吐槽",
-        "on the government’s dime (phr.) 由政府出錢；此處用「吃國家飯」一語雙關，從領公家薪水變成吃牢飯"
+        "on the government’s dime (phr.) 由政府出錢；此處用「吃國家飯」一語雙關，從領公家薪水變成吃牢飯",
+        "threshold (n.) 門檻；此處指評等達到優秀的分數門檻（第 5 級）",
+        "corruption (n.) 貪腐；正文搭配 crack down on（第 5 級）",
+        "disgrace (n.) 恥辱；人物用它強調憤怒（第 6 級）"
       ],
       "study": [
         "manage-to",
@@ -67,7 +70,10 @@ window.NovelReader.registerChapter({
         "blow one’s cover (phr.) 暴露掩護身分",
         "break the seal (phr.) 拆開封口",
         "get carried away (phr.) 一時忘形；此處指說得太得意，可能露餡",
-        "stifle a laugh (phr.) 忍住笑聲"
+        "stifle a laugh (phr.) 忍住笑聲",
+        "companion (n.) 同伴；此處指與間諜交談的邪教徒（第 4 級）",
+        "suspicious (adj.) 起疑的；正文用 get suspicious（第 4 級）",
+        "mortal (n.) 凡人；此處與神明對照（第 6 級）"
       ],
       "study": [
         "hesitate-hesitation",
@@ -105,7 +111,10 @@ window.NovelReader.registerChapter({
         "alarm bells go off (phr.) 警鈴大作；此處是察覺危險的比喻",
         "lodge in (phr. v.) 嵌入；卡在……裡",
         "scripted encounter (n. phr.) 預先設計的遭遇戰；此處是遊戲用語",
-        "seize the initiative (phr.) 搶占先機"
+        "seize the initiative (phr.) 搶占先機",
+        "initiative (n.) 主動權；正文搭配 seize（第 5 級）",
+        "surrender (v.i.) 投降；此處是勸降時的用字（第 4 級）",
+        "lodge (v.i.) 卡入；正文的 lodged in the wall 指劍嵌在牆裡（第 6 級）"
       ],
       "study": [
         "initiate-initiative",
@@ -137,7 +146,10 @@ window.NovelReader.registerChapter({
         "turn on someone (phr. v.) 突然與某人反目",
         "sell someone out (phr. v.) 出賣某人；代名詞放在 sell 和 out 中間",
         "the tables have turned (idiom) 局勢逆轉",
-        "lapdog (n.) 供人抱的小狗；此處比喻卑躬屈膝、百般討好的人"
+        "lapdog (n.) 供人抱的小狗；此處比喻卑躬屈膝、百般討好的人",
+        "disbelief (n.) 難以置信；正文搭配 in disbelief（第 6 級）",
+        "traitor (n.) 叛徒；此處指背叛同夥的人（第 5 級）",
+        "agony (n.) 劇痛；正文搭配 in agony（第 5 級）"
       ]
     }
   ]

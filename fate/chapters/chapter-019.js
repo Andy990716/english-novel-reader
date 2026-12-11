@@ -23,7 +23,11 @@ window.NovelReader.registerChapter({
         "at first glance (phr.) 乍看之下；此處的 glance 是名詞",
         "tip someone off (phr. v.) 提供線索，讓某人察覺；代名詞放在 tip 與 off 之間",
         "broaden one’s experience (phr.) 擴充閱歷；broaden 是及物動詞",
-        "get straight to the point (idiom) 開門見山；straight 作副詞"
+        "get straight to the point (idiom) 開門見山；straight 作副詞",
+        "scenario (n.) 情境、劇本；正文是 Fate Scenario 的組成詞（第 5 級）",
+        "broaden (v.t.) 擴展；正文用 broaden his experience（第 6 級）",
+        "genius (n.) 才智；此處是歌特思自誇的口吻（第 4 級）",
+        "circumstance (n.) 情況；given the circumstances 是考量當時情勢（第 4 級）"
       ],
       "study": [
         "take-advantage-of"
@@ -66,7 +70,11 @@ window.NovelReader.registerChapter({
         "kick someone while they’re down (idiom) 落井下石；此處指趁公國受創再施壓",
         "infiltrate (v.t.) 滲透；正文現在完成式 have infiltrated 接 my country",
         "border on (phr. v.) 近乎；此處接名詞 sacrilege",
-        "of one’s own free will (phr.) 出於自願；正文用 their 指那些貴族女性"
+        "of one’s own free will (phr.) 出於自願；正文用 their 指那些貴族女性",
+        "neutral (adj.) 中立的；正文搭配 stay neutral（第 5 級）",
+        "peculiar (adj.) 為某類人獨有的；正文用 peculiar to knights（第 4 級）",
+        "expedition (n.) 遠征；正文用複數說明騎士重視的功績來源（第 5 級）",
+        "clarity (n.) 清晰；此處形容隔著鎧甲仍清楚感受到的觸感（第 5 級）"
       ],
       "study": [
         "neither-nor",
@@ -101,7 +109,11 @@ window.NovelReader.registerChapter({
         "cap at (phr. v.) 把上限設為；正文用被動式 is capped at Silver",
         "monopolize / monopoly (v.t. / n.) 壟斷；monopolize 直接接受詞，monopoly 是名詞",
         "draw on (phr. v.) 借助、動用；正文指運用瑟緹的戰鬥直覺",
-        "the farther …, the denser … (pattern) 越……就越……；farther 是副詞比較級，denser 是形容詞比較級"
+        "the farther …, the denser … (pattern) 越……就越……；farther 是副詞比較級，denser 是形容詞比較級",
+        "velvet (n.) 天鵝絨；正文拿它比喻夜色（第 6 級）",
+        "sniff (v.t.) 嗅、用鼻子聞；正文受詞是 the air（第 5 級）",
+        "stain (n.) 污跡；此處指劍身上不同顏色的血跡（第 5 級）",
+        "monopoly (n.) 壟斷；正文用 run a monopoly 帶出歌特思的吐槽（第 5 級）"
       ],
       "study": [
         "either-or",

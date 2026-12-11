@@ -36,7 +36,11 @@ window.NovelReader.registerChapter({
         "buckle (v.i.) 彎折、支撐不住；正文指鹿腿一軟",
         "close in (phr. v.) 逼近、縮小包圍圈；正文的主詞是 the three knights",
         "innate (adj.) 天生的；正文修飾 talent",
-        "gang up on (phr. v.) 聯手對付；正文指仗著人數優勢圍攻"
+        "gang up on (phr. v.) 聯手對付；正文指仗著人數優勢圍攻",
+        "venture (v.i.) 冒險前往；正文用 ventured deeper into（第 5 級）",
+        "thrill (n.) 刺激或興奮感；正文用 the thrill of the hunt（第 5 級）",
+        "vulnerable (adj.) 脆弱、容易受傷的；此處修飾 souls（第 5 級）",
+        "grim (adj.) 不樂觀的；正文的 The odds looked grim 指勝算很低（第 5 級）"
       ],
       "study": [
         "shatter",
@@ -76,7 +80,11 @@ window.NovelReader.registerChapter({
         "what a haul (phr.) 收穫真大；haul 在這裡是可數名詞",
         "get the better of someone (idiom) 勝過某人；正文用 gotten the better of",
         "set one’s differences aside (phr.) 擱下彼此的歧見或恩怨；aside 是副詞",
-        "have it in for someone (idiom) 對某人懷有敵意，想找對方麻煩"
+        "have it in for someone (idiom) 對某人懷有敵意，想找對方麻煩",
+        "gleam (v.i.) 閃亮；此處主詞是瑟緹的兩隻角（第 6 級）",
+        "hurricane (n.) 颶風；此處誇張描寫龍尾的力量（第 4 級）",
+        "corrupt (v.t.) 腐化、污染；正文以 had been corrupted 描寫混沌的影響（第 5 級）",
+        "concentration (n.) 聚集；此處指大量混沌能量的聚集體（第 4 級）"
       ],
       "study": [
         "regardless-of"
@@ -113,7 +121,11 @@ window.NovelReader.registerChapter({
         "stop short (phr. v.) 突然停下；正文主詞是「瑟緹」",
         "buy someone time (phr.) 為某人爭取時間；正文是 buy it time to run",
         "lose one’s footing (idiom) 失去平衡、站不穩；正文用 all three stags lost their footing",
-        "dispatch (v.t.) 迅速解決；此處直接接 the demons，帶有殺死之意"
+        "dispatch (v.t.) 迅速解決；此處直接接 the demons，帶有殺死之意",
+        "apparent (adj.) 看起來是的；修飾 parents，保留騎士的推測（第 4 級）",
+        "glare (v.i.) 怒目而視；正文搭配 glare at（第 5 級）",
+        "pathetic (adj.) 可悲的；是歌特思嘲諷三名騎士的說法（第 5 級）",
+        "hesitation (n.) 猶豫；正文用 without a moment’s hesitation 寫出手的果斷（第 4 級）"
       ],
       "study": [
         "the-instant",

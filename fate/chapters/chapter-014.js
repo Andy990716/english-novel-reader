@@ -32,7 +32,10 @@ window.NovelReader.registerChapter({
         "win someone’s favor (phr.) 博得某人的好感或恩寵",
         "be at stake (phr.) 岌岌可危；此處是整個公國的存亡",
         "play along (phr. v.) 假裝配合；此處對應「虛與委蛇」",
-        "prosperity / prosper (n. / v.) 繁榮／興盛；正文的 prosperity 是不可數名詞"
+        "prosperity / prosper (n. / v.) 繁榮／興盛；正文的 prosperity 是不可數名詞",
+        "sympathy (n.) 同情；正文用 feel no sympathy for（第 4 級）",
+        "prosperity (n.) 繁榮；此處指公國繁盛的景況（第 4 級）",
+        "descend (v.i.) 降臨；此處指邪神降臨到世間（第 5 級）"
       ],
       "study": [
         "survive-survival"
@@ -71,7 +74,11 @@ window.NovelReader.registerChapter({
         "a bolt from the blue (idiom) 晴天霹靂；比喻突如其來的打擊",
         "relay a message (phr.) 轉達消息；relay 是及物動詞",
         "keep something running (phr.) 讓某物持續運作；keep + 受詞 + 現在分詞",
-        "cannon fodder (uncountable n.) 炮灰；此處指必要時得犧牲自己的教徒"
+        "cannon fodder (uncountable n.) 炮灰；此處指必要時得犧牲自己的教徒",
+        "overlap (v.i.) 彼此重疊；主詞是多條傳訊管道（第 6 級）",
+        "relay (v.t.) 轉達；正文的受詞是 messages（第 6 級）",
+        "circuit (n.) 回路；此處是能量循環的儀式回路（第 5 級）",
+        "oversee (v.t.) 監督；overseeing the ritual 修飾 bishop（第 5 級）"
       ],
       "study": [
         "responsible-for",
@@ -101,7 +108,10 @@ window.NovelReader.registerChapter({
       "vocab": [
         "turn the tables on someone (idiom) 扭轉局勢；此處指邪教可能反過來利用歌特思的命令對付他",
         "fall back on (phr. v.) 遇到困難時轉而依靠",
-        "hold back (phr. v.) 保留力道；此處指揮劍時沒有收力"
+        "hold back (phr. v.) 保留力道；此處指揮劍時沒有收力",
+        "loyalty (n.) 忠誠；正文搭配 swear loyalty to（第 4 級）",
+        "disgust (n.) 厭惡；此處是歌特思看到地上屍體的反應（第 4 級）",
+        "extraordinary (adj.) 非凡的；此處修飾凜冬騎士的自癒能力（第 5 級）"
       ],
       "study": [
         "take-out-on"
@@ -127,7 +137,9 @@ window.NovelReader.registerChapter({
       "vocab": [
         "drop everything (phr.) 放下手邊所有事；此處指安妲立刻擱下政務",
         "sign off on (phr. v.) 核准；此處指批閱政務文件",
-        "make someone’s skin crawl (idiom) 使某人毛骨悚然"
+        "make someone’s skin crawl (idiom) 使某人毛骨悚然",
+        "blur (n.) 模糊一片；正文用 through the blur 描寫視野（第 5 級）",
+        "grace (n.) 優雅；正文用 regal grace 形容王姊的氣質（第 4 級）"
       ],
       "study": [
         "catch-sight-of",

@@ -32,7 +32,10 @@ window.NovelReader.registerChapter({
         "wear someone out (phr. v.) 使某人筋疲力盡",
         "proportioned (adj.) 具有某種比例的；perfectly proportioned 指比例勻稱",
         "in resignation (phr.) 無奈地；resignation 在此是名詞，表接受無法改變的情況",
-        "go into heat (phr.) 進入發情期；此處是旁白的誇張比喻"
+        "go into heat (phr.) 進入發情期；此處是旁白的誇張比喻",
+        "conquest (n.) 征服；此處關乎歌特思的征服野心（第 6 級）",
+        "spontaneous (adj.) 臨時起意的；此處形容未事先計畫的行動（第 6 級）",
+        "potent (adj.) 效果強的；此處表示作用特別明顯（第 6 級）"
       ],
       "study": [
         "second-conditional",
@@ -70,7 +73,10 @@ window.NovelReader.registerChapter({
         "in plain sight (phr.) 就在眼前；清楚可見",
         "pass something up (phr. v.) 放過、錯過機會",
         "make a name for oneself (phr.) 闖出名聲",
-        "building block (n.) 基礎要素；此處指踏上霸業之路不可或缺的一部分"
+        "building block (n.) 基礎要素；此處指踏上霸業之路不可或缺的一部分",
+        "imitation (n.) 仿製、仿效；正文用於凜冬騎士的狀態標籤（第 4 級）",
+        "certify (v.t.) 認證；此處受詞是 a Winter Knight（第 6 級）",
+        "penalty (n.) 懲罰、扣減；此處是未受認證而承受的限制（第 4 級）"
       ],
       "study": [
         "potentially-potential"
@@ -107,7 +113,10 @@ window.NovelReader.registerChapter({
         "yowl (n.) 尖銳的叫聲；此處是貓突然提高音量的叫聲",
         "lap something up (phr. v.) 用舌頭舔著喝；此處為字面意思",
         "trouser cuff (n. phr.) 褲腳",
-        "venerable little potato (playful phr.) 原文用「耄耋」戲稱橘貓，借莊重的高齡稱呼營造反差"
+        "venerable little potato (playful phr.) 原文用「耄耋」戲稱橘貓，借莊重的高齡稱呼營造反差",
+        "prey (n.) 獵物；bird of prey 是猛禽（第 5 級）",
+        "illustration (n.) 插圖；此處指用來認識邪魔的圖像（第 4 級）",
+        "nutrient (n.) 營養成分；正文用複數 nutrients（第 5 級）"
       ],
       "study": []
     },
@@ -139,7 +148,10 @@ window.NovelReader.registerChapter({
         "wait on someone (phr. v.) 服侍某人",
         "take a swing at (phr.) 揮拳打向；此處為差點動手",
         "waste of space (idiom) 沒用的人；文中的 flying 呼應原文用「飛舞」諧音罵「廢物」",
-        "put on a serious face (phr.) 擺出嚴肅的表情"
+        "put on a serious face (phr.) 擺出嚴肅的表情",
+        "patrol (v.i.) 巡邏；正文的 patrolling 修飾 guards（第 5 級）",
+        "restrain (v.t.) 克制；正文用 restrain the urge（第 6 級）",
+        "blush (n.) 臉紅；此處指臉上泛起的紅暈（第 5 級）"
       ],
       "study": [
         "restrain",

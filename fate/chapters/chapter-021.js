@@ -38,7 +38,11 @@ window.NovelReader.registerChapter({
         "throw someone off their game (idiom) 打亂某人的節奏；正文指初見邪魔時發揮失常",
         "come up short (phr. v.) 未能成功、表現不如預期",
         "loot (v. / n.) 搜刮戰利品／戰利品；looting 是動名詞，free loot 中則是不可數名詞",
-        "in one fluid motion (phr.) 一氣呵成；fluid 作形容詞，修飾 motion"
+        "in one fluid motion (phr.) 一氣呵成；fluid 作形容詞，修飾 motion",
+        "casualty (n.) 傷亡者；正文用複數 no casualties（第 6 級）",
+        "encounter (n.) 遭遇；正文搭配 first encounter with（第 4 級）",
+        "comrade (n.) 同袍；正文用 two comrades（第 6 級）",
+        "virtue (n.) 美德；正文用 looting is a virtue 作遊戲式吐槽（第 4 級）"
       ],
       "study": [
         "on-the-verge-of",
@@ -76,7 +80,11 @@ window.NovelReader.registerChapter({
         "make a run for it (idiom) 拔腿逃跑；it 是固定用法，無須指特定事物",
         "press one’s advantage (phr.) 乘勝追擊；advantage 在這裡是名詞",
         "reduce … to (phr.) 使……化成；正文是 reduced both knights to charred ash",
-        "to its limit (phr.) 到極限；正文搭配 pushing"
+        "to its limit (phr.) 到極限；正文搭配 pushing",
+        "sensitivity (n.) 感知能力；此處指血統帶來的靈性感應（第 5 級）",
+        "delicate (adj.) 細緻的；正文修飾細密的電弧（第 4 級）",
+        "feeble (adj.) 虛弱的；此處是雷獸眼中的人類（第 6 級）",
+        "intruder (n.) 入侵者；是雷獸對闖入者的稱呼（第 6 級）"
       ],
       "study": [
         "catch-sight-of"
@@ -107,7 +115,10 @@ window.NovelReader.registerChapter({
         "singed (adj.) 被輕微燒焦的；正文與 frizzed 並列形容頭髮",
         "shake off (phr. v.) 擺脫；此處指龍裔能解除負面狀態",
         "finishing range (gaming n. phr.) 斬殺線；指剩餘體力低到足以被最後一擊擊倒的範圍",
-        "dividing line (n. phr.) 分水嶺、區隔；此處指白銀階是實力出現質變的門檻"
+        "dividing line (n. phr.) 分水嶺、區隔；此處指白銀階是實力出現質變的門檻",
+        "radiate (v.i.) 從某處散發；正文搭配 radiate from（第 6 級）",
+        "formidable (adj.) 強大得令人敬畏的；正文形容龍種的體魄（第 6 級）",
+        "fundamental (adj.) 根本的；正文用 in a fundamental way 說明白銀階的質變（第 4 級）"
       ],
       "study": [
         "stand-a-chance",
@@ -140,7 +151,8 @@ window.NovelReader.registerChapter({
         "be cooked (slang) 完了、沒救了；正文對應「丸辣」的網路口吻",
         "on instinct (phr.) 憑本能；正文修飾 dodged",
         "catch fire (phr.) 著火；catch 是動詞，fire 在搭配中不加冠詞",
-        "see someone in a whole new light (idiom) 對某人刮目相看"
+        "see someone in a whole new light (idiom) 對某人刮目相看",
+        "erupt (v.i.) 猛然噴出；正文指火柱衝上天空（第 5 級）"
       ],
       "study": [
         "have-yet-to",
