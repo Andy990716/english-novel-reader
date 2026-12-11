@@ -120,7 +120,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 21,
     "title": "I’m Super Mega Ultra Mad Right Now",
-    "file": "chapters/chapter-021.js?v=e55630fc79d2",
+    "file": "chapters/chapter-021.js?v=1cea9aee1ff5",
     "image": "images/chapter-021.webp"
+  },
+  {
+    "id": 22,
+    "title": "The Beauty of Those Stats",
+    "file": "chapters/chapter-022.js?v=bcf988641a63",
+    "image": "images/chapter-022.webp"
   }
 ];
