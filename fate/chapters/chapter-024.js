@@ -9,7 +9,7 @@ window.NovelReader.registerChapter({
         "The cutting wind off the ice-crystal blade hit Augulite, and only then did she come to her senses. Even she found the dense net of sword strokes in front of her a little difficult to deal with.",
         "Only a little, though.",
         "She hadn’t become the strongest knight of her generation in the Wintermarch, or earned such high praise from the knight elders, without a few tricks of her own. She planted her feet, gathered her strength in both fists, and thrust them forward with unstoppable force.",
-        "The net of sword strokes fell apart as easily as paper tears. Augulite was unharmed.",
+        "The net of sword strokes broke apart as if it had been made of paper. Augulite was unharmed.",
         "The only change, if anything, was that the corners of her mouth kept creeping upward. In the end she just couldn’t hold it in. “Pfft… Ha ha ha ha!”",
         "Nope. No way was she keeping a straight face.",
         "How was anyone supposed to keep a straight face at something that funny?",
@@ -65,7 +65,7 @@ window.NovelReader.registerChapter({
         "The Great Thunderbolt and the Eternal Flame… Weren’t those Zeus’s divine powers in Greek mythology?",
         "The connection between Zeus and the Great Thunderbolt went without saying. The Cyclopes had forged that lightning spear for the father of the gods. It was a detail just about every mythology fan knew by heart. And with Marvel movies having been such a hit in his previous life, even plenty of people who knew next to nothing about mythology had some idea who Zeus was.",
         "As for the Eternal Flame, it wasn’t nearly as famous as the Great Thunderbolt. For a lot of people, all that came to mind was that it had something to do with Prometheus.",
-        "Gothes could still remember the rough outline of the story. If he remembered right, Prometheus had taken pity on humanity. He’d dared to defy Zeus’s ban and steal fire from the sun god Apollo’s blazing chariot and brought it to humankind, who’d been trudging all alone through the dark…",
+        "Gothes could still remember the rough outline of the story. If he remembered right, Prometheus had taken pity on humanity. He’d defied Zeus’s ban to steal fire from the sun god Apollo’s blazing chariot. Then he brought it to humankind, left to trudge alone through the dark…",
         "What a great and noble god. Nothing like that stud Zeus!",
         "Gothes himself might be a pile driver of a man who spent all four seasons, all twelve months, and all three hundred and sixty-five days of the year riding women. Even he thought Zeus had a rather flexible sense of where to draw the line.",
         "He, for one, would never go after anything that wasn’t humanoid.",
@@ -82,7 +82,7 @@ window.NovelReader.registerChapter({
         "“That’s why you’re the one fit to wield them. It could only be you.”"
       ],
       "vocab": [
-        "defy (v.t.) 公然違抗；正文用 defy Zeus’s ban，動詞直接接受詞（第 5 級）",
+        "defy (v.t.) 公然違抗；正文用 defied Zeus’s ban，動詞直接接受詞（第 5 級）",
         "solemn (adj.) 莊重而嚴肅的；正文用 sounded so solemn 寫出說話口氣（第 6 級）",
         "extract (v.t.) 萃取、提取；正文和 refine 共用受詞 the divine material（第 6 級）",
         "refine (v.t.) 提煉；正文指從魔龍雙翼提取材料後再加以精煉（第 6 級）"
@@ -94,9 +94,9 @@ window.NovelReader.registerChapter({
         "A rare trace of something had crept into Augulite’s quiet voice. Was that… envy?",
         "That was what startled Seti. The swords’ origins weren’t what she found so hard to believe. It was her proud sister actually envying something someone else had.",
         "It felt too unreal!",
-        "“Now do you see why I said you’d been blessed with dragon blood?”",
+        "“Now do you see why I said you’d received the blessing of dragonkind?”",
         "Augulite paid no attention to the astonished look Seti gave her. She went on, bitterness creeping into her voice.",
-        "“It’s more than what dragon blood did to transform you down to the marrow and remake your frail human body. You have a destiny, too. You’re meant to slay the dragon!”",
+        "“Dragon blood was enough to transform your frail human body down to the marrow. And there’s more. You have a destiny, too. You’re meant to slay the dragon!”",
         "Seti’s look of surprise vanished. She lowered her head and stood silent as a statue.",
         "“A blessing… Ha. Some blessing…”",
         "She’d had to endure the grief of a loved one’s death from illness, the pain of hearing people curse and insult her, and the guilt of blaming herself for her own cowardice. It took the young woman a long time to raise her head. She had only just turned eighteen, and the meek, almost servile look she usually wore was gone from her face.",
@@ -111,7 +111,7 @@ window.NovelReader.registerChapter({
         "What is there in my whole life for you to envy?"
       ],
       "vocab": [
-        "transform (v.t.) 徹底改變；正文用 transform you down to the marrow，受詞 you 指瑟緹（第 4 級）",
+        "transform (v.t.) 徹底改變；正文用 transform your frail human body，受詞是瑟緹原本脆弱的人類身軀（第 4 級）",
         "destiny (n.) 命定的道路；正文指奧古莉特認為瑟緹身負屠龍天命（第 5 級）",
         "endure (v.t.) 忍受；正文直接接 the grief 等受詞，和第 23 章「持續存在」的不及物用法不同（第 4 級）",
         "grief (n.) 悲痛；正文以 the grief of a loved one’s death 指喪親之痛（第 4 級）",

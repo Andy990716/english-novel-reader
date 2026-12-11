@@ -138,7 +138,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 24,
     "title": "The Great Thunderbolt and the Eternal Flame",
-    "file": "chapters/chapter-024.js?v=5e58758d8180",
+    "file": "chapters/chapter-024.js?v=b0a2ce308da5",
     "image": "images/chapter-024.webp"
+  },
+  {
+    "id": 25,
+    "title": "A Blade in Defiance of Fate",
+    "file": "chapters/chapter-025.js?v=12c6ace28d5c",
+    "image": "images/chapter-025.webp"
   }
 ];
