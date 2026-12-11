@@ -144,7 +144,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 25,
     "title": "A Blade in Defiance of Fate",
-    "file": "chapters/chapter-025.js?v=12c6ace28d5c",
+    "file": "chapters/chapter-025.js?v=49fe952df92a",
     "image": "images/chapter-025.webp"
+  },
+  {
+    "id": 26,
+    "title": "If I Fail, I’ll Die by My Own Blade",
+    "file": "chapters/chapter-026.js?v=98ce0a34e4b4",
+    "image": "images/chapter-026.webp"
   }
 ];
