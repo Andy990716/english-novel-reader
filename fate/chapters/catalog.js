@@ -168,7 +168,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 29,
     "title": "So My Childhood Sweetheart Is My Knight Instructor",
-    "file": "chapters/chapter-029.js?v=d408eece1ed4",
+    "file": "chapters/chapter-029.js?v=40f546745cc0",
     "image": "images/chapter-029.webp"
+  },
+  {
+    "id": 30,
+    "title": "My Boy, Do You Hunger for Power?",
+    "file": "chapters/chapter-030.js?v=959a5a865fce",
+    "image": "images/chapter-030.webp"
   }
 ];
