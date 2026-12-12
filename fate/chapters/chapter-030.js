@@ -28,7 +28,7 @@ window.NovelReader.registerChapter({
         "At first Gothes thought they were just going to take a nap.",
         "Then he felt her hand slowly reach over and wander across him. So much for a nap.",
         "Behind his tightly closed lids, his eyes kept twitching. He was wide awake and anything but calm.",
-        "Her hand was light and gentle. Even through his clothes he could feel how slender and soft it was, like thick cream tucked inside a cream puff. A touch you might want to savor.",
+        "Her touch was featherlight. Even through his clothes he could feel how slender and soft her hand was, like the rich cream inside a cream puff. A touch you might want to savor.",
         "His Highness had been holding back for days. Now she was pushing him past his limit.",
         "Isadora, are you trying to torment me to death so you can inherit my throne?"
       ],
@@ -100,7 +100,7 @@ window.NovelReader.registerChapter({
       "title": "Part 3 — The King’s Question",
       "paragraphs": [
         "…",
-        "That afternoon, Isadora talked until she wore herself out. Gothes’s heart kept jumping into his throat. He was afraid she might lose what little restraint she had and eat him alive.",
+        "That afternoon, Isadora had a great deal to say and talked until she wore herself out. Gothes’s heart kept jumping into his throat. He was afraid she might lose what little restraint she had and eat him alive.",
         "But he did learn why his childhood sweetheart had left to travel through foreign countries at just fourteen.",
         "It had all been for Gothes and his ambition to rule!",
         "The two had grown up together. Gothes had scarcely given Isadora a second thought, but she’d never forgotten the grand ambitions His Highness used to talk about all the time.",
@@ -118,7 +118,7 @@ window.NovelReader.registerChapter({
         "“Yes.”",
         "Gothes’s hand trembled slightly, but he showed little on his face. He nodded. “Father, I heard you wanted to see me?”",
         "King Isaac coughed twice. Then he spoke slowly, in a voice that was growing weaker by the day.",
-        "“Gothes, you should know that times change. History keeps rolling forward. Nothing can last forever. Nothing can stay as it always was and still lead the world forward…”",
+        "“Gothes, you should know that the times keep advancing. History marches on. Nothing can last forever. Nothing can stay as it always was and still lead the world forward…”",
         "Even someone as composed as Gothes couldn’t keep his voice from shaking.",
         "“F-Father, what do you mean?”",
         "This time the king didn’t cough. His words came easily.",

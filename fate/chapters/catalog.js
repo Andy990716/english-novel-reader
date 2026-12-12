@@ -174,7 +174,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 30,
     "title": "My Boy, Do You Hunger for Power?",
-    "file": "chapters/chapter-030.js?v=959a5a865fce",
+    "file": "chapters/chapter-030.js?v=2e3d184804a9",
     "image": "images/chapter-030.webp"
+  },
+  {
+    "id": 31,
+    "title": "The Fate Obelisk",
+    "file": "chapters/chapter-031.js?v=9819e479d5b2",
+    "image": "images/chapter-031.webp"
   }
 ];
