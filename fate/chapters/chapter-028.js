@@ -58,7 +58,7 @@ window.NovelReader.registerChapter({
         "And when a man gets his hands on power, his hunger to rule shoots up! Spikes! Goes through the fucking roof!",
         "Damn it, I need to let this out before I blow the hell up!",
         "He thrust an arm out and tried punching the wall beside him.",
-        "A flash of blinding white light was there and gone. The beam punched clean through the wall, as if a gigantic steel spike had been driven through it. Its afterimage hung in the air for a long time.",
+        "A flash of blinding white light was there and gone. The blast punched clean through the wall as if a gigantic steel spike had been driven through the stone. Its afterimage hung in the air for a long time.",
         "“The power of the Sacred Mark,” Gothes marveled. “It really is something!”",
         "There was more. Fusing the Sacred Mark of Origin with his existing Winter Knight class had fed enough power back into him to raise his supernatural rank.",
         "Black Iron rookie, who? That’s Lord Bronze to you!",
@@ -108,7 +108,7 @@ window.NovelReader.registerChapter({
         "Gothes could still vaguely recall the shock of reading that letter about how much she missed him.",
         "He was happy General Willie’s daughter was back. He was happy he had a childhood sweetheart. Finding out they were the same person, and that she gave off the unmistakable vibe of a girl whose feelings came on way too strong? That he wasn’t happy about at all!",
         "As prince, he had no choice but to deal with her.",
-        "And if he didn’t dial back the charm to just the right level, Isadora might lose her head, come at him like a storm and eat him alive!",
+        "And if he didn’t get the level of charm just right, Isadora might lose her head, come at him like a storm and eat him alive!",
         "He couldn’t run. He couldn’t tolerate his own cowardice, either.",
         "So he got his head on straight and rushed out the door.",
         "“Let’s go see what she’s like!”"
@@ -133,7 +133,7 @@ window.NovelReader.registerChapter({
         "There she was beside General Willie, with officials practically tripping over each other to give her gifts. Gothes couldn’t stop staring.",
         "My childhood sweetheart was this beautiful?",
         "Wait. Why’s my radar going off?!",
-        "Alarmed, Gothes put every trick he’d learned over the years for keeping the recoil down to work.",
+        "Alarmed, Gothes used every trick he’d learned over the years to keep the recoil down.",
         "Get the hell back down! Going all sunflower on me at a time like this? You want me to die of embarrassment?",
         "A mere tool, defying the will of its master? How interesting."
       ],

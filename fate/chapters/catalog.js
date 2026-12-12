@@ -162,7 +162,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 28,
     "title": "The Power of the Sacred Mark",
-    "file": "chapters/chapter-028.js?v=23368ce24733",
+    "file": "chapters/chapter-028.js?v=96c97592b5fc",
     "image": "images/chapter-028.webp"
+  },
+  {
+    "id": 29,
+    "title": "So My Childhood Sweetheart Is My Knight Instructor",
+    "file": "chapters/chapter-029.js?v=d408eece1ed4",
+    "image": "images/chapter-029.webp"
   }
 ];
