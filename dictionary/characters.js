@@ -1,6 +1,12 @@
 // [English name, Chinese name, aliases, [chapter, profile detail] entries]
 // Only include information disclosed by the listed chapter.
 window.NovelCharacters = {
+  'future-girlfriend': [
+    ['Song Yunshen', '宋雲深', ['Yunshen'], [[1, '寧江中學高一五班學生。買來的日記本會提前出現陌生人的筆跡。']]],
+    ['Xu Zhuoyue', '許卓躍', ['Zhuoyue'], [[1, '宋雲深的同桌兼好友，剛理了寸頭，最愛食堂的奧爾良雞腿。']]],
+    ['Xia Yunuo', '夏瑜諾', ['Yunuo'], [[1, '五班學習委員，常找宋雲深問數學題，右眼角有顆淡痣。']]],
+    ['Ms. Jiang', '姜老師', ['Jiang'], [[1, '五班的英文老師，這堂課點許卓躍回答昨天的作業題。']]]
+  ],
   fate: [
     ['Gothes Rolex', '歌特思・羅列克斯', ['Gothes'], [
       [1, '羅列克斯公國的養子王子，野心勃勃。透過命運系統，他能進入命運劇本，以劇中人物的身分行動。'],

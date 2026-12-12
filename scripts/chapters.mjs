@@ -4,7 +4,7 @@ import { relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const books = { 'faceless-mask': root, fate: resolve(root, 'fate') };
+const books = { 'faceless-mask': root, fate: resolve(root, 'fate'), 'future-girlfriend': resolve(root, 'future-girlfriend') };
 const chapterScript = 'window.NovelReader.registerChapter';
 const checksum = text => createHash('sha256').update(text).digest('hex').slice(0, 12);
 const chapterName = id => 'chapter-' + String(id).padStart(3, '0');
@@ -155,7 +155,7 @@ function run(args) {
       throw new Error(relative(root, addition.path) + ' already exists with different content.');
     }
   } else if (!['sync', 'check'].includes(command) || args.length > 1) {
-    throw new Error('Usage: npm run chapters -- [sync | check | add <fate|faceless-mask> <chapter-number> <draft.md>]');
+    throw new Error('Usage: npm run chapters -- [sync | check | add <fate|faceless-mask|future-girlfriend> <chapter-number> <draft.md>]');
   }
 
   const planned = Object.entries(books).flatMap(([key, directory]) => planBook(directory, addition?.book === key ? addition : null));

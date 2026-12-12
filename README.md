@@ -1,6 +1,6 @@
 # English Novel Reader
 
-Mobile-friendly English reading practice for *Wait, They’re All Real?* and *I Really Didn’t Mean to Control Them!*. Each book has its own reading progress and bookmarks, with bilingual vocabulary and display controls.
+Mobile-friendly English reading practice for *Wait, They’re All Real?* and *Are You My Future Girlfriend, Too?*, alongside *I Really Didn’t Mean to Control Them!*. Each book has its own reading progress and bookmarks, with bilingual vocabulary and display controls.
 
 ## Publish with GitHub Pages
 
@@ -34,7 +34,7 @@ The second paragraph of the translation.
 - rely-on
 ```
 
-From the repository root, run the command below with the target chapter number and draft path. Use `fate` for *I Really Didn’t Mean to Control Them!* or `faceless-mask` for *Wait, They’re All Real?*.
+From the repository root, run the command below with the target chapter number and draft path. Use `fate` for *I Really Didn’t Mean to Control Them!*, `future-girlfriend` for *Are You My Future Girlfriend, Too?*, or `faceless-mask` for *Wait, They’re All Real?*.
 
 ```sh
 npm run chapters -- add fate 6 /tmp/chapter-6.md
