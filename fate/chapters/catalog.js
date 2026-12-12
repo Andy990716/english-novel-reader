@@ -156,7 +156,13 @@ window.NOVEL_CATALOG = [
   {
     "id": 27,
     "title": "Dawnlight — Guardian of the Sacred Spring",
-    "file": "chapters/chapter-027.js?v=42a128ae5ad0",
+    "file": "chapters/chapter-027.js?v=48606cf2af0d",
     "image": "images/chapter-027.webp"
+  },
+  {
+    "id": 28,
+    "title": "The Power of the Sacred Mark",
+    "file": "chapters/chapter-028.js?v=23368ce24733",
+    "image": "images/chapter-028.webp"
   }
 ];
