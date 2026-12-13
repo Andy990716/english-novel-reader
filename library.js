@@ -121,6 +121,31 @@
     resume.textContent = hasProgress ? '繼續閱讀 ' + chapterLabel + ' →' : '開始閱讀 →';
     resume.onclick = () => window.NovelReader.open(last.id, true);
   }
+  function renderListeningResume() {
+    const button = $('continueListening');
+    const audiobook = window.NovelAudiobook;
+    const last = audiobook?.lastPosition(window.NOVEL_CATALOG);
+    button.hidden = !last;
+    if (!last) {
+      button.onclick = null;
+      return;
+    }
+    const { chapter } = last;
+    let { position } = last;
+    const setLabel = () => {
+      button.textContent = '繼續聽第 ' + chapter.id + ' 章 · ' + audiobook.positionLabel(position);
+    };
+    const openChapter = async () => {
+      if (await window.NovelReader.open(chapter.id, false, { paragraph: position.paragraph, listening: true })) audiobook.resume();
+    };
+    setLabel();
+    button.onclick = openChapter;
+    if (!Number.isInteger(position.paragraph)) audiobook.positionDetails(chapter, position).then(details => {
+      if (button.onclick !== openChapter) return;
+      position = details;
+      setLabel();
+    });
+  }
   function route(initial = false) {
     const hash = location.hash || '#home';
     if (!initial && hash === lastRoute && !$('readingView').hidden && hash === '#chapter-' + window.NovelReader.getChapter()) return;
@@ -134,7 +159,7 @@
     $('libraryHome').hidden = false; $('readingView').hidden = true;
     $('progress').style.width = '0%';
     document.title = homeTitle;
-    renderContents(); renderBookmarks();
+    renderContents(); renderBookmarks(); renderListeningResume();
     if (match) { history.replaceState(null, '', '#home'); window.NovelReader.notice('這個章節還沒上線，請從目錄選擇。'); }
     const target = hash === '#contents' ? $('contents') : hash === '#bookmarks' ? $('bookmarks') : $('libraryHome');
     target.scrollIntoView({ behavior: 'instant', block: 'start' });
@@ -147,10 +172,13 @@
       if (button) addBookmark(Number(button.dataset.paragraph), true);
     });
     window.addEventListener('hashchange', () => route());
-    window.addEventListener('storage', event => { if (event.key === key || event.key === null) {
-      if ($('libraryHome').hidden) refreshBookmarkButtons();
-      else renderBookmarks();
-    } });
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) {
+        if ($('libraryHome').hidden) refreshBookmarkButtons();
+        else renderBookmarks();
+      }
+      if (!$('libraryHome').hidden && (event.key === null || window.NovelAudiobook?.isPositionKey(event.key))) renderListeningResume();
+    });
     route(true);
   }
   window.NovelLibrary = { init, addBookmark, refreshBookmarkButtons };

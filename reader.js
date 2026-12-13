@@ -8,7 +8,7 @@
   let studyBank;
   let list = [], current = null, loaded = false, navigation = 0, gesture = 0;
   let saveTimer = 0, noticeTimer = 0, paragraphs = [];
-  let lastSaved, narrationScrollTop;
+  let lastSaved, narrationScrollTop, listeningEntry = false;
   const state = { theme: 'light', background: 'glow', size: 18, vocab: true, chapter: 1, positions: {}, anchors: {}, percentages: {}, font: 'serif', lineHeight: '1.9', art: true };
   try {
     const saved = JSON.parse(localStorage.getItem(key) || '{}');
@@ -78,9 +78,10 @@
     return { paragraph: low, fraction: Math.max(0, Math.min(1, (edge - rect.top) / Math.max(rect.height, 1))) };
   }
   function progress() {
-    if (!loaded || current === null || $('readingView').hidden) return;
+    if (!loaded || current === null || $('readingView').hidden || listeningEntry) return;
     if (narrationScrollTop === scrollY) return;
     narrationScrollTop = undefined;
+    state.chapter = current;
     const box = $('reader').getBoundingClientRect();
     const start = box.top + scrollY;
     const distance = Math.max(box.height - innerHeight, 1);
@@ -154,6 +155,7 @@
       section.append(make('h3', '', part.title));
       const jump = make('button', 'part-link', part.title);
       jump.onclick = () => {
+        listeningEntry = false;
         section.scrollIntoView({ behavior: 'instant', block: 'start' });
         progress();
       };
@@ -230,12 +232,13 @@
     progress(); save();
     window.NovelAudiobook?.close();
     narrationScrollTop = undefined;
+    listeningEntry = Boolean(options.listening);
     const token = ++navigation, startGesture = gesture;
     const savedTop = state.positions[item.id];
     const anchor = state.anchors[item.id] ? { ...state.anchors[item.id] } : null;
     current = item.id; loaded = false; paragraphs = [];
     window.NovelWords?.reset();
-    state.chapter = current; save();
+    if (!options.listening) { state.chapter = current; save(); }
     $('libraryHome').hidden = true; $('readingView').hidden = false;
     if (location.hash !== '#chapter-' + current) history.pushState(null, '', '#chapter-' + current);
     $('reader').textContent = '正在載入章節…';
@@ -253,7 +256,8 @@
           top = rect.top + scrollY + rect.height * (Number(target.fraction) || 0) - (innerWidth > 850 ? 100 : 20);
         } else if (resume && Number.isFinite(savedTop)) top = savedTop;
         else top = $('readingView').getBoundingClientRect().top + scrollY - (innerWidth > 850 ? 85 : 12);
-        window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+        if (options.listening) scrollForNarration(Math.max(0, top));
+        else window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
       }
       window.NovelWords?.decorate(paragraphs, chapter);
       loaded = true; progress();
@@ -272,6 +276,7 @@
     progress(); save();
     window.NovelAudiobook?.close();
     narrationScrollTop = undefined;
+    listeningEntry = false;
     navigation++;
     loaded = false;
     window.NovelWords?.reset();
@@ -327,12 +332,26 @@
     });
     document.querySelector('.skip-link').onclick = event => {
       event.preventDefault();
+      listeningEntry = false;
       const target = $('readingView').hidden ? $('contents') : $('reader');
       target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });
       target.scrollIntoView({ behavior: 'instant', block: 'start' });
     };
-    $('jumpTop').onclick = () => window.scrollTo({ top: 0, behavior: 'instant' });
+    $('jumpTop').onclick = () => {
+      listeningEntry = false;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    };
+    for (const type of ['wheel', 'touchmove']) window.addEventListener(type, event => {
+      if (!event.ctrlKey && (event.touches?.length ?? 1) === 1 && !event.target.closest?.('.audiobook-dock, dialog')) listeningEntry = false;
+    }, { passive: true });
+    window.addEventListener('keydown', event => {
+      if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(event.key) &&
+          !event.target.closest?.('button, input, select, textarea, summary, dialog, [contenteditable]')) listeningEntry = false;
+    });
+    window.addEventListener('pointerdown', event => {
+      if (event.clientX >= document.documentElement.clientWidth) listeningEntry = false;
+    });
     window.addEventListener('scroll', () => {
       clearTimeout(saveTimer);
       saveTimer = setTimeout(() => { progress(); save(); }, 140);

@@ -66,6 +66,8 @@ The renderer writes a mono 48 kbps MP3 and its sentence timings to the book’s 
 
 The floating player follows the current sentence by default. Manual scrolling pauses automatic following for seven seconds after scrolling stops. Readers can return to the current sentence immediately or disable automatic following in the player’s options.
 
+The book home shows the latest unfinished listening position with its chapter and paragraph. A chapter also shows its own saved paragraph on the resume button. Positions stay in the browser and apply to the matching version of the recording.
+
 ## Note about previous deployment services
 
 The repository still contains older `server.js`, `package.json`, and `render.yaml` files from previous Render/Railway deployment experiments. **GitHub Pages ignores these files** and does not use the password authentication in `server.js`. This Pages website is public and should not be used to store secrets.
