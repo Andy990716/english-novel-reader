@@ -9,7 +9,7 @@ window.NovelReader.registerChapter({
         "Saturday, June 21. The summer solstice.",
         "Xia Yunuo walked through the university gates with her backpack on, swept along with the crowd.",
         "At nineteen, she had the kind of face that stood out even in a loose blue-and-white T-shirt. At least nine out of ten guys who passed her couldn’t help turning for a glimpse of her profile.",
-        "She was a striking sight on that walk across campus, and the impression she left on some of those guys would last. Years from now they might have forgotten what the campus itself looked like. They’d still remember the girl who’d once crossed their field of view.",
+        "She was a striking sight on that walk across campus, and the impression she left on some of those guys would last. Years from now they might have forgotten what the campus itself looked like. They’d still remember the girl who’d once caught their eye.",
         "Yunuo went up to the second floor of the first-year teaching building, entered the first classroom and took her usual spot in the middle of the third row.",
         "Out of habit she glanced to her left, toward the window seat in the fourth row. All she saw was Xu Zhuoyue with his head down, rushing to finish his homework. She looked away at once and got her textbook ready for morning reading practice.",
         "Time crept by. More and more of her classmates arrived, but no one said hello to her.",
@@ -62,7 +62,7 @@ window.NovelReader.registerChapter({
         "Sure, he knew he was handsome, but surely she had better things to think about than his face while she was going over English vocabulary.",
         "Yunshen rubbed his chin. He couldn’t make sense of the way Yunuo’s mind worked.",
         "Zhuoyue noticed where he was looking and snickered. “What are you doing? Got the hots for her again?”",
-        "“Get lost.” Yunshen rolled his eyes at him. Then he asked in complete earnest, “Little Yue, can I ask you something?”",
+        "“Get lost.” Yunshen rolled his eyes at him. Then, with a perfectly straight face, he asked, “Little Yue, can I ask you something?”",
         "“Don’t call me Little Yue,” Zhuoyue said with a scowl.",
         "“Little Xu.”",
         "“Go on.”",
@@ -76,7 +76,7 @@ window.NovelReader.registerChapter({
       ],
       "vocab": [
         "distinguish (v.t.) 分辨，distinguish A from B 指辨別 A 和 B（第 4 級）",
-        "in earnest (phr.) 認真地，此處指宋雲深忽然一本正經地發問",
+        "with a straight face (phr.) 板著臉、不露笑意，此處指宋雲深忽然一本正經地發問",
         "talk through gritted teeth (phr.) 咬著牙說話，帶著不滿或忍耐的語氣",
         "burst out laughing (phr.) 突然笑出聲"
       ],

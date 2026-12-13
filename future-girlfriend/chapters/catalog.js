@@ -15,8 +15,15 @@ window.NOVEL_CATALOG = [
   {
     "id": 3,
     "title": "Hearing Each Other’s Thoughts",
-    "file": "chapters/chapter-003.js?v=0d17cf18ca76",
+    "file": "chapters/chapter-003.js?v=ef8d9122f338",
     "titleZh": "互聽心聲",
     "image": "images/chapter-003.webp"
+  },
+  {
+    "id": 4,
+    "title": "Future Girlfriend",
+    "file": "chapters/chapter-004.js?v=bdb84df64e46",
+    "titleZh": "未來女友",
+    "image": "images/chapter-004.webp"
   }
 ];
