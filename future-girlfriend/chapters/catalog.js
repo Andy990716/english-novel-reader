@@ -28,7 +28,11 @@ window.NOVEL_CATALOG = [
     "title": "Future Girlfriend",
     "file": "chapters/chapter-004.js?v=6fe38c6ddd27",
     "titleZh": "未來女友",
-    "image": "images/chapter-004.webp"
+    "image": "images/chapter-004.webp",
+    "audio": {
+      "src": "audio/chapter-004.mp3?v=64df3caa8c9c",
+      "cues": "audio/chapter-004.json?v=761dcdd1a8fd"
+    }
   },
   {
     "id": 5,
