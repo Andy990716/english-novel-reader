@@ -55,5 +55,12 @@ window.NOVEL_CATALOG = [
       "src": "audio/chapter-006.mp3?v=ccea0fd490da",
       "cues": "audio/chapter-006.json?v=f047934f4d50"
     }
+  },
+  {
+    "id": 7,
+    "title": "Ningning’s Cup",
+    "file": "chapters/chapter-007.js?v=373bb1aa21a0",
+    "titleZh": "檸檸的水杯",
+    "image": "images/chapter-007.webp"
   }
 ];
