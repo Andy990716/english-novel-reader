@@ -5,7 +5,8 @@
   "description": "Password-protected personal English reading practice website",
   "scripts": {
     "start": "node server.js",
-    "chapters": "node scripts/chapters.mjs"
+    "chapters": "node scripts/chapters.mjs",
+    "audiobook": "python3 scripts/render-audiobook.py"
   },
   "engines": {
     "node": ">=20"

@@ -53,16 +53,17 @@ Edit `dictionary/characters.js` for names, alternate spellings and profile detai
 
 ## Render an audiobook chapter
 
-Install `kokoro-onnx==0.6.1` in a Python 3.11–3.13 virtual environment and make FFmpeg with `libmp3lame` available. Download `kokoro-v1.0.int8.onnx` and `voices-v1.0.bin` from the [Kokoro ONNX v1.1 model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1) to a location outside the repository. Narration uses the `af_heart` voice from [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M).
+Install `kokoro-onnx==0.6.1` in a Python 3.11–3.13 virtual environment and make FFmpeg with `libmp3lame` and `ffprobe` available. Download `kokoro-v1.0.int8.onnx` and `voices-v1.0.bin` from the [Kokoro ONNX v1.1 model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1) to `~/.local/share/novel-audiobook` or set `NOVEL_AUDIO_MODEL_DIR` to their directory. Narration uses the `af_heart` voice from [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M).
 
 ```sh
-python scripts/render-audiobook.py future-girlfriend 3 \
-  --model /path/to/kokoro-v1.0.int8.onnx --voices /path/to/voices-v1.0.bin
-npm run chapters
-npm run chapters -- check
+# Add a new chapter from a draft and build its audiobook.
+npm run audiobook -- future-girlfriend 7 --draft /tmp/chapter-7.md
+
+# After editing existing chapter prose, rebuild its audiobook.
+npm run audiobook -- future-girlfriend 3
 ```
 
-The renderer writes a mono 48 kbps MP3 and its sentence timings to the book’s `audio/` directory. Commit both with the generated catalog and reader page. Regenerate the recording when the chapter’s prose changes. The catalog skips the old recording until its timings match the current prose. Playback starts only when the reader taps Play, and listening position is saved separately from reading progress.
+The command renders and verifies the mono 48 kbps MP3, updates the sentence timings and catalogs, and runs the chapter check. Commit the resulting chapter, audio files and generated pages through the existing GitHub Pages workflow. A matching recording is reused as-is. Use `--rebuild` after changing the voice model if the prose stays the same. When the prose changes, the first build fills a local cache of lossless sentence audio. Future builds reuse exact sentence matches with the same voice, models and engine, and rebuild all timings from the new chapter order. The cache defaults to `~/.cache/novel-audiobook` or the equivalent XDG cache directory. It does not belong in a commit. The catalog skips recordings that no longer match the prose until they are rebuilt.
 
 The floating player follows the current sentence by default. Manual scrolling pauses automatic following for seven seconds after scrolling stops. Readers can return to the current sentence immediately or disable automatic following in the player’s options.
 

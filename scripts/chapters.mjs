@@ -192,26 +192,34 @@ function planBook(directory, addition) {
   };
 }
 
+function prepareAddition(book, id, draft) {
+  const name = chapterName(id) + '.js';
+  const path = resolve(books[book], 'chapters', name);
+  const text = readDraft(readFileSync(draft, 'utf8'), id, draft);
+  if (existsSync(path) && readFileSync(path, 'utf8') !== text) {
+    throw new Error(relative(root, path) + ' already exists with different content.');
+  }
+  return { book, name, path, text };
+}
+
 function run(args) {
   let addition;
   const [command = 'sync', book, number, draft] = args;
-  if (command === 'narration' && args.length === 3 && Object.hasOwn(books, book) && /^[1-9]\d*$/.test(number) && Number.isSafeInteger(Number(number))) {
-    const id = Number(number);
+  const id = Number(number);
+  const validTarget = Object.hasOwn(books, book) && /^[1-9]\d*$/.test(number) && Number.isSafeInteger(id);
+  if (command === 'narration' && (args.length === 3 || args.length === 4) && validTarget) {
     const file = resolve(books[book], 'chapters', chapterName(id) + '.js');
-    const chapter = readChapter(readFileSync(file, 'utf8'), id, relative(root, file));
+    const text = draft ? prepareAddition(book, id, draft).text : readFileSync(file, 'utf8');
+    const label = relative(root, file);
+    const chapter = readChapter(text, id, label);
+    if (book === 'fate') validateFateVocabulary(chapter, label);
     console.log(JSON.stringify(narration(chapter)));
     return;
   }
-  if (command === 'add' && args.length === 4 && Object.hasOwn(books, book) && /^[1-9]\d*$/.test(number) && Number.isSafeInteger(Number(number))) {
-    const id = Number(number);
-    const name = chapterName(id) + '.js';
-    addition = { book, name, text: readDraft(readFileSync(draft, 'utf8'), id, draft) };
-    addition.path = resolve(books[book], 'chapters', name);
-    if (readdirSync(resolve(books[book], 'chapters')).includes(name) && readFileSync(addition.path, 'utf8') !== addition.text) {
-      throw new Error(relative(root, addition.path) + ' already exists with different content.');
-    }
+  if (command === 'add' && args.length === 4 && validTarget) {
+    addition = prepareAddition(book, id, draft);
   } else if (!['sync', 'check'].includes(command) || args.length > 1) {
-    throw new Error('Usage: npm run chapters -- [sync | check | narration <book> <chapter-number> | add <book> <chapter-number> <draft.md>]');
+    throw new Error('Usage: npm run chapters -- [sync | check | narration <book> <chapter-number> [draft.md] | add <book> <chapter-number> <draft.md>]');
   }
 
   const shelf = resolve(root, 'index.html');
