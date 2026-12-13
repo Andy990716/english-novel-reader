@@ -12,7 +12,7 @@ The reader is a static site. It does **not** need Node.js, Render, Railway, envi
 4. Choose branch **main** and folder **/(root)**, then click **Save**.
 5. GitHub Pages provides a live URL after publishing: **https://andy990716.github.io/english-novel-reader/**
 
-The site entrypoint is `index.html`. Static files `styles.css`, `reader.js`, `chapters/catalog.js`, and `chapters/chapter-*.js` must remain in place. `.nojekyll` disables Jekyll processing.
+The bookshelf is `index.html`. The reading pages are `faceless-mask.html`, `fate/index.html`, and `future-girlfriend/index.html`. Static files `styles.css`, `reader.js`, `chapters/catalog.js`, and `chapters/chapter-*.js` must remain in place. `.nojekyll` disables Jekyll processing.
 
 ## Update the novel
 

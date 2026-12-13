@@ -1,0 +1,198 @@
+.bookshelf-page {
+  --shelf-width: 1140px;
+  --shelf-gutter: clamp(16px, 4.4vw, 48px);
+  min-height: 100vh;
+}
+
+.shelf-header {
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+}
+
+.shelf-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: var(--shelf-width);
+  margin: auto;
+  padding: 11px var(--shelf-gutter);
+}
+
+.shelf-brand,
+.shelf-study {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.shelf-brand {
+  font: 700 1.22rem/1.2 Georgia, serif;
+}
+
+.shelf-study {
+  gap: 7px;
+  padding-inline: 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.shelf-study:hover { border-color: var(--accent); }
+
+.shelf-main {
+  max-width: var(--shelf-width);
+  margin-inline: auto;
+  padding: clamp(30px, 5.2vw, 74px) var(--shelf-gutter) 56px;
+}
+
+.shelf-heading { margin-bottom: clamp(18px, 3vw, 35px); }
+
+.shelf-heading h1 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font: 700 clamp(2.1rem, 5vw, 4rem)/1.16 "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+}
+
+.shelf-heading p {
+  margin: 0;
+  color: var(--sub);
+  font-size: clamp(.86rem, 1.6vw, 1rem);
+}
+
+.shelf-books {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(15px, 2.5vw, 26px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shelf-book {
+  --book-accent: #845030;
+  --cover-background: #604434;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 8px 25px #201a1611;
+}
+
+.shelf-book--fate {
+  --book-accent: #684673;
+  --cover-background: #4a384e;
+}
+
+.shelf-book--mask {
+  --book-accent: #3d655e;
+  --cover-background: #314942;
+}
+
+html[data-theme="dark"] .shelf-book,
+html[data-theme="dusk"] .shelf-book { --book-accent: var(--accent); }
+
+.shelf-cover {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--cover-background);
+}
+
+.shelf-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shelf-book--mask img { object-position: 64% 42%; }
+.shelf-book--fate img { object-position: 59% 50%; }
+.shelf-book--diary img { object-position: 60% 57%; }
+
+.shelf-book-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(15px, 2.25vw, 23px);
+}
+
+.shelf-book-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin: 0 0 7px;
+  color: var(--sub);
+  font-size: .82rem;
+}
+
+.shelf-book-meta span:first-child {
+  color: var(--book-accent);
+  font-weight: 650;
+}
+
+.shelf-book h2 {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-size: clamp(1.16rem, 2.2vw, 1.43rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.shelf-book-english {
+  margin: 0 0 13px;
+  color: var(--sub);
+  font: .99rem/1.35 Georgia, serif;
+}
+
+.shelf-book-summary {
+  margin: 0 0 18px;
+  color: var(--sub);
+  font-size: .9rem;
+}
+
+.shelf-open {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+  color: var(--book-accent);
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.shelf-book:hover { border-color: var(--book-accent); }
+
+.shelf-book:focus-visible,
+.shelf-study:focus-visible,
+.shelf-brand:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .shelf-main { padding-top: 24px; }
+  .shelf-books { grid-template-columns: minmax(0, 1fr); }
+  .shelf-book { display: grid; grid-template-columns: clamp(84px, 30%, 184px) minmax(0, 1fr); }
+  .shelf-cover { aspect-ratio: auto; }
+  .shelf-book-info { padding: 12px 14px; }
+  .shelf-book--mask img { object-position: 60% 42%; }
+  .shelf-book--fate img { object-position: 57% 50%; }
+  .shelf-book--diary img { object-position: 62% 55%; }
+  .shelf-book h2 { text-wrap: wrap; }
+  .shelf-book-english { margin-bottom: 7px; font-size: .88rem; }
+  .shelf-book-summary { margin-bottom: 8px; font-size: .82rem; line-height: 1.5; }
+  .shelf-open { padding-top: 7px; }
+}

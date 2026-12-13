@@ -136,7 +136,7 @@ function planBook(directory, addition) {
   }).sort((a, b) => a.id - b.id);
 
   const catalogText = 'window.NOVEL_CATALOG = ' + JSON.stringify(catalog, null, 2) + ';\n';
-  const page = resolve(directory, 'index.html');
+  const page = resolve(directory, directory === root ? 'faceless-mask.html' : 'index.html');
   const pageText = readFileSync(page, 'utf8');
   const catalogTag = /(<script src="chapters\/catalog\.js)(?:\?[^"]*)?("><\/script>)/g;
   const countLabel = /(<span id="countLabel">)[^<]*(<\/span>)/g;
@@ -144,11 +144,14 @@ function planBook(directory, addition) {
     if ([...pageText.matchAll(pattern)].length !== 1) throw new Error('Unexpected chapter markup in ' + relative(root, page));
   }
   const count = catalog.length + (catalog.length === 1 ? ' chapter' : ' chapters');
-  return [
-    [resolve(chapters, 'catalog.js'), catalogText],
-    [page, pageText.replace(catalogTag, (_, start, end) => start + '?v=' + checksum(catalogText) + end)
-      .replace(countLabel, (_, start, end) => start + count + end)]
-  ];
+  return {
+    count: catalog.length,
+    files: [
+      [resolve(chapters, 'catalog.js'), catalogText],
+      [page, pageText.replace(catalogTag, (_, start, end) => start + '?v=' + checksum(catalogText) + end)
+        .replace(countLabel, (_, start, end) => start + count + end)]
+    ]
+  };
 }
 
 function run(args) {
@@ -166,7 +169,16 @@ function run(args) {
     throw new Error('Usage: npm run chapters -- [sync | check | add <fate|faceless-mask|future-girlfriend> <chapter-number> <draft.md>]');
   }
 
-  const planned = Object.entries(books).flatMap(([key, directory]) => planBook(directory, addition?.book === key ? addition : null));
+  const shelf = resolve(root, 'index.html');
+  let shelfText = readFileSync(shelf, 'utf8');
+  const planned = Object.entries(books).flatMap(([key, directory]) => {
+    const { count, files } = planBook(directory, addition?.book === key ? addition : null);
+    const shelfCount = new RegExp('(<span data-shelf-count="' + key + '">)[^<]*(</span>)', 'g');
+    if ([...shelfText.matchAll(shelfCount)].length !== 1) throw new Error('Unexpected chapter count for ' + key + ' in index.html.');
+    shelfText = shelfText.replace(shelfCount, (_, start, end) => start + count + ' 章' + end);
+    return files;
+  });
+  planned.push([shelf, shelfText]);
   if (addition) {
     try {
       writeFileSync(addition.path, addition.text, { flag: 'wx' });
