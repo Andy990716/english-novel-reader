@@ -2,10 +2,15 @@
 // Only include information disclosed by the listed chapter.
 window.NovelCharacters = {
   'future-girlfriend': [
-    ['Song Yunshen', '宋雲深', ['Yunshen'], [[1, '寧江中學高一五班學生。買來的日記本會提前出現陌生人的筆跡。']]],
-    ['Xu Zhuoyue', '許卓躍', ['Zhuoyue'], [[1, '宋雲深的同桌兼好友，剛理了寸頭，最愛食堂的奧爾良雞腿。']]],
+    ['Song Yunshen', '宋雲深', ['Yunshen', 'Shenshen'], [
+      [1, '寧江中學高一五班學生。買來的日記本會提前出現陌生人的筆跡。'],
+      [2, '父親暱稱他「深深」。他開始比對筆跡和聲音，想查清楚日記與心聲的來源。']
+    ]],
+    ['Xu Zhuoyue', '許卓躍', ['Zhuoyue', 'Old Xu'], [[1, '宋雲深的同桌兼好友，剛理了寸頭，最愛食堂的奧爾良雞腿。']]],
     ['Xia Yunuo', '夏瑜諾', ['Yunuo'], [[1, '五班學習委員，常找宋雲深問數學題，右眼角有顆淡痣。']]],
-    ['Ms. Jiang', '姜老師', ['Jiang'], [[1, '五班的英文老師，這堂課點許卓躍回答昨天的作業題。']]]
+    ['Ms. Jiang', '姜老師', ['Jiang'], [[1, '五班的英文老師，這堂課點許卓躍回答昨天的作業題。']]],
+    ['Song Mingyuan', '宋明遠', ['Mingyuan', 'Old Song'], [[2, '宋雲深的父親，戴無框眼鏡。他打算暑假獨自旅行兩個月，把東區一間公寓的收租交給雲深。']]],
+    ['Yan Zhenxia', '顏珍霞', ['Zhenxia'], [[2, '宋家東區公寓的租客。宋明遠透過微信將她介紹給兒子，讓宋雲深接手收租。']]]
   ],
   fate: [
     ['Gothes Rolex', '歌特思・羅列克斯', ['Gothes'], [
