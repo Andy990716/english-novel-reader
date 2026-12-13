@@ -8,7 +8,7 @@
   let studyBank;
   let list = [], current = null, loaded = false, navigation = 0, gesture = 0;
   let saveTimer = 0, noticeTimer = 0, paragraphs = [];
-  let lastSaved;
+  let lastSaved, narrationScrollTop;
   const state = { theme: 'light', background: 'glow', size: 18, vocab: true, chapter: 1, positions: {}, anchors: {}, percentages: {}, font: 'serif', lineHeight: '1.9', art: true };
   try {
     const saved = JSON.parse(localStorage.getItem(key) || '{}');
@@ -63,8 +63,7 @@
     }
     $('artToggle').checked = state.art;
     const themeAction = state.theme === 'dark' || state.theme === 'dusk' ? '切換暖白模式' : '切換深色模式';
-    $('themeBtn').setAttribute('aria-label', themeAction);
-    $('themeBtn').title = themeAction;
+    $('themeBtn').textContent = themeAction;
   }
   function position() {
     if (!paragraphs.length) return null;
@@ -80,6 +79,8 @@
   }
   function progress() {
     if (!loaded || current === null || $('readingView').hidden) return;
+    if (narrationScrollTop === scrollY) return;
+    narrationScrollTop = undefined;
     const box = $('reader').getBoundingClientRect();
     const start = box.top + scrollY;
     const distance = Math.max(box.height - innerHeight, 1);
@@ -89,6 +90,10 @@
     state.percentages[current] = pct;
     $('progress').style.width = pct + '%';
     $('readingPercent').textContent = '本章 ' + pct + '%';
+  }
+  function scrollForNarration(top) {
+    window.scrollTo({ top, behavior: 'instant' });
+    narrationScrollTop = scrollY;
   }
   function showStudy(refs) {
     const panel = make('details', 'vocab-card study-panel');
@@ -201,7 +206,7 @@
     $('nextBtn').textContent = index === list.length - 1 ? '已讀到最新章' : '下一章 →';
     document.title = 'Chapter ' + chapter.id + ' · ' + chapter.title + ' | English Reader';
     applySettings();
-    window.NovelAudiobook?.mount(item, paragraphs);
+    window.NovelAudiobook?.mount(item, paragraphs, scrollForNarration);
   }
   function load(item) {
     if (data.has(item.id)) return Promise.resolve(data.get(item.id));
@@ -224,6 +229,7 @@
     if (!item) { notice('找不到這個章節，請從目錄選擇。'); return false; }
     progress(); save();
     window.NovelAudiobook?.close();
+    narrationScrollTop = undefined;
     const token = ++navigation, startGesture = gesture;
     const savedTop = state.positions[item.id];
     const anchor = state.anchors[item.id] ? { ...state.anchors[item.id] } : null;
@@ -265,6 +271,7 @@
   function leave() {
     progress(); save();
     window.NovelAudiobook?.close();
+    narrationScrollTop = undefined;
     navigation++;
     loaded = false;
     window.NovelWords?.reset();
@@ -305,6 +312,19 @@
     $('backgroundSelect').onchange = event => update('background', event.target.value);
     $('artToggle').onchange = event => update('art', event.target.checked);
     $('settingsBtn').onclick = () => $('settingsDialog').showModal();
+    document.addEventListener('click', event => {
+      for (const menu of document.querySelectorAll('.control-menu[open]')) {
+        if (!menu.contains(event.target) || (menu.closest('.audiobook-dock') === null && event.target.closest('button, a'))) menu.open = false;
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      const menu = event.target.closest('.control-menu[open]');
+      if (menu) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
     document.querySelector('.skip-link').onclick = event => {
       event.preventDefault();
       const target = $('readingView').hidden ? $('contents') : $('reader');

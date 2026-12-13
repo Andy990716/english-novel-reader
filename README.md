@@ -64,6 +64,8 @@ npm run chapters -- check
 
 The renderer writes a mono 48 kbps MP3 and its sentence timings to the book’s `audio/` directory. Commit both with the generated catalog and reader page. Regenerate the recording when the chapter’s prose changes. The catalog skips the old recording until its timings match the current prose. Playback starts only when the reader taps Play, and listening position is saved separately from reading progress.
 
+The floating player follows the current sentence by default. Manual scrolling pauses automatic following for seven seconds after scrolling stops. Readers can return to the current sentence immediately or disable automatic following in the player’s options.
+
 ## Note about previous deployment services
 
 The repository still contains older `server.js`, `package.json`, and `render.yaml` files from previous Render/Railway deployment experiments. **GitHub Pages ignores these files** and does not use the password authentication in `server.js`. This Pages website is public and should not be used to store secrets.

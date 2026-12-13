@@ -45,14 +45,36 @@ button:disabled{opacity:.4;cursor:default}
 .bookmark-open{flex:1;min-width:0;text-align:left;border:0;background:none;color:var(--ink);cursor:pointer;padding:0}
 .bookmark-excerpt{display:block;font:17px/1.6 Georgia,serif;margin-top:8px;overflow-wrap:anywhere}
 .bookmark-remove{flex-shrink:0}
-.reader-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.audiobook{display:grid;gap:12px;margin:0 0 16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font:14px/1.4 system-ui,sans-serif}
-.audiobook-heading,.audiobook-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
-.audiobook-heading label{margin-inline-start:auto;display:flex;align-items:center;gap:6px}
-.audiobook audio{width:100%;height:48px;color-scheme:light}
-html:is([data-theme=dark],[data-theme=dusk]) .audiobook audio{color-scheme:dark}
-.audiobook [hidden],.audiobook-status:empty{display:none}
-.audiobook-status{margin:0}
+.reader-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+#readingTime{margin-inline-start:auto}
+.audiobook:has(> [data-start][hidden]){display:contents}
+.control-menu{position:relative}
+.control-menu>summary{list-style:none;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.control-menu>summary::-webkit-details-marker{display:none}
+.control-menu>summary::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.control-menu[open]>summary{border-color:var(--accent)}
+.control-menu-items{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:8;width:max-content;min-width:158px;max-width:calc(100vw - 24px);display:grid;gap:5px;padding:7px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 8px 22px #0002}
+.reader-actions .control-menu-items{inset-inline:auto;left:0;width:min(240px,calc(100vw - 28px))}
+.control-menu-items>.navbtn,.control-menu-items>.vocab-toggle{text-align:start}
+.control-menu-items .part-navigation{margin:0;padding:0 7px}
+.control-menu-items .part-navigation summary{min-height:44px;line-height:44px}
+.control-menu-items .part-link{text-align:start}
+.control-menu-items #partList{max-height:36vh;overflow:auto;padding-top:0}
+.audiobook-dock{position:fixed;z-index:11;inset-inline:12px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:490px;margin-inline:auto;display:grid;gap:5px;padding:8px 10px 10px;background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:0 8px 28px #0003;font:14px/1.35 system-ui,sans-serif}
+.audiobook-timeline{display:flex;align-items:center;gap:9px}
+.audiobook-timeline input{min-width:0;height:28px;flex:1;accent-color:var(--accent);cursor:pointer}
+.audiobook-time{color:var(--sub);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.audiobook-actions{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:5px;align-items:stretch}
+.audiobook-actions .navbtn{padding-inline:9px;white-space:nowrap;text-align:center}
+.audiobook-actions .control-menu-items{top:auto;bottom:calc(100% + 8px)}
+.audio-options label{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-inline:6px}
+.audio-options input{width:19px;height:19px;accent-color:var(--accent)}
+.audiobook-skip{display:flex;gap:5px}
+.audiobook-status{margin:0;padding:1px 2px}
+.audiobook-status:empty{display:none}
+body{padding-bottom:var(--audiobook-space,0px)}
+.jump-top,.reader-notice{margin-bottom:var(--audiobook-space,0px)}
+@media(max-width:380px){.reader-actions .control-menu-items{inset-inline:auto 0;width:180px}.audiobook-dock{inset-inline:7px}.audiobook-actions .navbtn{padding-inline:6px}}
 .is-narrating{box-shadow:-3px 0 var(--accent)}
 ::highlight(audiobook-sentence){background-color:#ffe082;color:#292317}
 .part-navigation{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:20px;padding:10px 14px}

@@ -1,6 +1,8 @@
 (function () {
   'use strict';
   const speedKey = 'novel-audiobook-speed';
+  const followKey = 'novel-audiobook-follow';
+  const manualScrollDelay = 7000;
   let closePlayer;
 
   function read(key) {
@@ -40,7 +42,12 @@
     return cues[low - 1];
   }
 
-  function mount(chapter, paragraphs) {
+  function formatTime(seconds) {
+    const whole = Math.floor(seconds);
+    return Math.floor(whole / 60) + ':' + String(whole % 60).padStart(2, '0');
+  }
+
+  function mount(chapter, paragraphs, scrollForNarration) {
     close();
     if (!chapter.audio) return;
 
@@ -60,28 +67,45 @@
     panel.className = 'audiobook';
     panel.setAttribute('aria-label', '有聲書');
     panel.innerHTML = `
-      <div class="audiobook-heading">
-        <strong>有聲書</strong>
-        <button type="button" class="navbtn" data-start>播放本章</button>
-        <label>語速 <select aria-label="語速">
-          <option value="0.75">0.75×</option><option value="0.9">0.9×</option>
-          <option value="1" selected>1×</option><option value="1.1">1.1×</option>
-          <option value="1.25">1.25×</option><option value="1.5">1.5×</option>
-        </select></label>
-      </div>
-      <audio controls preload="none" hidden aria-label="本章朗讀"></audio>
-      <div class="audiobook-actions" hidden>
-        <button type="button" class="navbtn" data-back>後退 15 秒</button>
-        <button type="button" class="navbtn" data-forward>前進 15 秒</button>
-        <button type="button" class="navbtn" data-jump disabled>跳到朗讀句</button>
-      </div>
-      <p class="muted audiobook-status" role="status"></p>`;
-    document.querySelector('.reading-tools').after(panel);
+      <button type="button" class="navbtn" data-start>播放有聲書</button>
+      <audio preload="none" hidden></audio>
+      <div class="audiobook-dock" hidden>
+        <div class="audiobook-timeline">
+          <input type="range" aria-label="播放進度" min="0" max="1" value="0" step="0.1" disabled>
+          <span class="audiobook-time">0:00 / –:––</span>
+        </div>
+        <div class="audiobook-actions">
+          <button type="button" class="navbtn primary" data-play>暫停</button>
+          <button type="button" class="navbtn" data-stop>停止</button>
+          <button type="button" class="navbtn" data-jump disabled>回到朗讀</button>
+          <details class="control-menu audio-options">
+            <summary class="navbtn">選項</summary>
+            <div class="control-menu-items">
+              <label>語速 <select aria-label="語速">
+                <option value="0.75">0.75×</option><option value="0.9">0.9×</option>
+                <option value="1" selected>1×</option><option value="1.1">1.1×</option>
+                <option value="1.25">1.25×</option><option value="1.5">1.5×</option>
+              </select></label>
+              <label><input type="checkbox" data-follow checked> 自動跟讀</label>
+              <div class="audiobook-skip">
+                <button type="button" class="navbtn" data-back>後退 15 秒</button>
+                <button type="button" class="navbtn" data-forward>前進 15 秒</button>
+              </div>
+            </div>
+          </details>
+        </div>
+        <p class="muted audiobook-status" role="status"></p>
+      </div>`;
+    document.querySelector('.reader-actions').prepend(panel);
 
     const audio = panel.querySelector('audio');
     const start = panel.querySelector('[data-start]');
+    const dock = panel.querySelector('.audiobook-dock');
+    const play = panel.querySelector('[data-play]');
+    const slider = panel.querySelector('input[type="range"]');
+    const time = panel.querySelector('.audiobook-time');
     const speed = panel.querySelector('select');
-    const actions = panel.querySelector('.audiobook-actions');
+    const follow = panel.querySelector('[data-follow]');
     const jump = panel.querySelector('[data-jump]');
     const status = panel.querySelector('[role="status"]');
     const media = navigator.mediaSession;
@@ -89,12 +113,91 @@
     const highlightName = 'audiobook-sentence';
     let cues = [], activeCue, activeParagraph, range, ready = false, sessionActive = false;
     let lastSave = 0, lastSeconds = resumeAt, fetchingCues = false;
+    let failed = false, scrubbing = false, followFrame = 0, returnTimer = 0, lastScroll = scrollY;
     const observer = new MutationObserver(drawHighlight);
+    const dockSize = new ResizeObserver(() => {
+      if (!dock.hidden) document.documentElement.style.setProperty('--audiobook-space', dock.offsetHeight + 20 + 'px');
+    });
+    dockSize.observe(dock);
 
     if (resumeAt >= 1) start.textContent = '繼續聽本章';
     speed.value = read(speedKey) || '1';
     if (!speed.value) speed.value = '1';
     audio.playbackRate = audio.defaultPlaybackRate = Number(speed.value);
+    follow.checked = read(followKey) !== 'off';
+
+    function cancelFollow() {
+      cancelAnimationFrame(followFrame);
+      followFrame = 0;
+    }
+
+    function revealCue(force = false) {
+      if (!activeParagraph || dock.hidden || document.hidden || document.querySelector('dialog[open]')) return;
+      if (!force && (!follow.checked || returnTimer || audio.paused || scrubbing || followFrame)) return;
+      const lines = range?.getClientRects();
+      const first = lines?.[0] ?? activeParagraph.getBoundingClientRect();
+      const last = lines?.[lines.length - 1] ?? first;
+      const header = document.querySelector('.topbar').getBoundingClientRect();
+      const topEdge = Math.max(0, header.bottom) + 16;
+      const bottomEdge = dock.getBoundingClientRect().top - 22;
+      if (!force && first.top >= topEdge && last.bottom <= bottomEdge) return;
+      const from = scrollY;
+      const anchor = topEdge + Math.max(0, bottomEdge - topEdge) * 0.28;
+      const target = Math.max(0, Math.min(from + first.top - anchor, document.documentElement.scrollHeight - innerHeight));
+      if (Math.abs(target - from) < 3) return;
+
+      cancelFollow();
+      const move = top => {
+        scrollForNarration(top);
+        lastScroll = scrollY;
+      };
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        move(target);
+        return;
+      }
+      const began = performance.now();
+      function step(now) {
+        if (Math.abs(scrollY - lastScroll) > 2) {
+          lastScroll = scrollY;
+          deferFollow();
+          return;
+        }
+        const fraction = Math.max(0, Math.min(1, (now - began) / 260));
+        move(from + (target - from) * (1 - (1 - fraction) ** 3));
+        followFrame = fraction < 1 ? requestAnimationFrame(step) : 0;
+      }
+      lastScroll = from;
+      followFrame = requestAnimationFrame(step);
+    }
+
+    function clearFollowDelay() {
+      clearTimeout(returnTimer);
+      returnTimer = 0;
+      jump.textContent = '回到朗讀';
+    }
+
+    function deferFollow() {
+      cancelFollow();
+      if (dock.hidden || !follow.checked) return;
+      clearTimeout(returnTimer);
+      jump.textContent = '恢復跟讀';
+      returnTimer = setTimeout(() => {
+        clearFollowDelay();
+        if (!audio.paused) revealCue(true);
+      }, manualScrollDelay);
+    }
+
+    function updateTimeline(seconds = audio.currentTime) {
+      const duration = ready && Number.isFinite(audio.duration) ? audio.duration : 0;
+      slider.disabled = !duration;
+      slider.max = duration || 1;
+      slider.value = seconds;
+      const display = formatTime(seconds) + ' / ' + (duration ? formatTime(duration) : '–:––');
+      if (time.textContent !== display) {
+        time.textContent = display;
+        slider.setAttribute('aria-valuetext', display);
+      }
+    }
 
     function drawHighlight() {
       highlight?.delete(highlightName);
@@ -115,6 +218,7 @@
       }
       drawHighlight();
       jump.disabled = !activeParagraph;
+      revealCue();
     }
 
     function savePosition() {
@@ -136,6 +240,7 @@
 
     const handlers = {
       play: () => audio.play().catch(showError), pause: () => audio.pause(),
+      stop: stopPlayback,
       seekbackward: event => seek(audio.currentTime - (event.seekOffset ?? 15)),
       seekforward: event => seek(audio.currentTime + (event.seekOffset ?? 15)),
       seekto: event => seek(event.seekTime),
@@ -151,15 +256,15 @@
     }
 
     function showError() {
-      if (controller.signal.aborted) return;
+      if (dock.hidden || controller.signal.aborted) return;
       savePosition();
+      failed = true;
       ready = false;
       updateCue();
+      updateTimeline();
       resumeAt = lastSeconds;
       status.textContent = '暫時無法播放音訊，請重試。';
-      start.textContent = '重試播放';
-      start.hidden = false;
-      actions.hidden = audio.hidden = true;
+      play.textContent = '重試';
     }
 
     async function loadCues() {
@@ -179,33 +284,68 @@
       }
     }
 
-    start.addEventListener('click', () => {
+    function startPlayback() {
       status.textContent = '音訊載入中…';
-      const moveFocus = document.activeElement === start;
+      failed = false;
       start.hidden = true;
-      actions.hidden = audio.hidden = false;
-      if (moveFocus) audio.focus({ preventScroll: true });
+      dock.hidden = false;
+      play.textContent = '暫停';
+      lastScroll = scrollY;
       audio.src = source;
       audio.play().catch(showError);
       loadCues();
+    }
+
+    start.addEventListener('click', () => {
+      startPlayback();
+      play.focus({ preventScroll: true });
     }, events);
+    play.addEventListener('click', () => {
+      if (failed) startPlayback();
+      else if (audio.paused) audio.play().catch(showError);
+      else audio.pause();
+    }, events);
+    panel.querySelector('[data-stop]').addEventListener('click', stopPlayback, events);
     speed.addEventListener('change', () => {
       audio.playbackRate = audio.defaultPlaybackRate = Number(speed.value);
       save(speedKey, speed.value);
     }, events);
+    follow.addEventListener('change', () => {
+      save(followKey, follow.checked ? 'on' : 'off');
+      clearFollowDelay();
+      if (follow.checked) revealCue(true);
+      else cancelFollow();
+    }, events);
+    slider.addEventListener('input', () => {
+      scrubbing = true;
+      cancelFollow();
+      updateTimeline(Number(slider.value));
+    }, events);
+    slider.addEventListener('change', () => {
+      scrubbing = false;
+      seek(Number(slider.value));
+    }, events);
+    slider.addEventListener('pointercancel', () => {
+      scrubbing = false;
+      updateTimeline();
+    }, events);
     panel.querySelector('[data-back]').addEventListener('click', () => seek(audio.currentTime - 15), events);
     panel.querySelector('[data-forward]').addEventListener('click', () => seek(audio.currentTime + 15), events);
     jump.addEventListener('click', () => {
-      const rect = range?.getClientRects()[0] ?? activeParagraph?.getBoundingClientRect();
-      if (rect) window.scrollTo({ top: Math.max(0, scrollY + rect.top - innerHeight * 0.35), behavior: 'instant' });
+      clearFollowDelay();
+      revealCue(true);
     }, events);
     audio.addEventListener('loadedmetadata', () => {
+      if (dock.hidden) return;
       ready = true;
       if (resumeAt > 0) seek(resumeAt < audio.duration - 1 ? resumeAt : 0);
       resumeAt = 0;
       updateCue();
+      updateTimeline();
     }, events);
     audio.addEventListener('playing', () => {
+      if (dock.hidden) return;
+      play.textContent = '暫停';
       if (status.textContent === '音訊載入中…') status.textContent = '';
       if (media && !sessionActive) {
         sessionActive = true;
@@ -216,36 +356,73 @@
         for (const [name, action] of Object.entries(handlers)) setAction(name, action);
       }
       updateMediaState();
+      revealCue();
     }, events);
-    audio.addEventListener('waiting', () => { status.textContent = '音訊載入中…'; }, events);
+    audio.addEventListener('waiting', () => { if (!dock.hidden) status.textContent = '音訊載入中…'; }, events);
     audio.addEventListener('error', showError, events);
     audio.addEventListener('timeupdate', () => {
       updateCue();
+      if (!scrubbing) updateTimeline();
       if (Date.now() - lastSave >= 5000) savePosition();
     }, events);
     for (const event of ['pause', 'seeked', 'ended', 'ratechange']) audio.addEventListener(event, () => {
       updateCue();
       savePosition();
       updateMediaState();
+      if (event === 'pause' || event === 'ended') {
+        cancelFollow();
+        if (!failed) play.textContent = audio.ended ? '重新播放' : '繼續播放';
+      }
     }, events);
+    window.addEventListener('scroll', () => {
+      if (Math.abs(scrollY - lastScroll) < 2) return;
+      lastScroll = scrollY;
+      deferFollow();
+    }, { ...events, passive: true });
+    for (const type of ['touchmove', 'wheel']) window.addEventListener(type, event => {
+      if (!dock.hidden && !dock.contains(event.target) && !event.ctrlKey && (event.touches?.length ?? 1) === 1) deferFollow();
+    }, { ...events, passive: true });
     window.addEventListener('pagehide', savePosition, events);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) savePosition(); }, events);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        cancelFollow();
+        savePosition();
+      } else revealCue();
+    }, events);
 
-    closePlayer = () => {
+    function stopPlayback() {
+      const moveFocus = !controller.signal.aborted && dock.contains(document.activeElement);
       savePosition();
-      controller.abort();
+      resumeAt = lastSeconds;
+      ready = false;
+      failed = false;
+      scrubbing = false;
+      dock.hidden = true;
+      dock.querySelector('details').open = false;
+      start.hidden = false;
+      start.textContent = resumeAt >= 1 ? '繼續聽本章' : '播放有聲書';
+      if (moveFocus) start.focus({ preventScroll: true });
+      document.documentElement.style.removeProperty('--audiobook-space');
+      clearFollowDelay();
+      cancelFollow();
       audio.pause();
       audio.removeAttribute('src');
       audio.load();
-      observer.disconnect();
-      highlight?.delete(highlightName);
-      activeParagraph?.classList.remove('is-narrating');
+      updateCue();
+      updateTimeline(0);
       if (sessionActive) {
+        sessionActive = false;
         for (const name of Object.keys(handlers)) setAction(name, null);
         media.metadata = null;
         media.playbackState = 'none';
         media.setPositionState?.();
       }
+    }
+
+    closePlayer = () => {
+      controller.abort();
+      stopPlayback();
+      dockSize.disconnect();
       panel.remove();
     };
   }
