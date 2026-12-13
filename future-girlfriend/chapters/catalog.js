@@ -62,5 +62,12 @@ window.NOVEL_CATALOG = [
     "file": "chapters/chapter-007.js?v=373bb1aa21a0",
     "titleZh": "檸檸的水杯",
     "image": "images/chapter-007.webp"
+  },
+  {
+    "id": 8,
+    "title": "I Want to Grow Up Faster",
+    "file": "chapters/chapter-008.js?v=0e735a18c73c",
+    "titleZh": "我想快點長大",
+    "image": "images/chapter-008.webp"
   }
 ];
