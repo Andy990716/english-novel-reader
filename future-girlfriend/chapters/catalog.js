@@ -22,8 +22,15 @@ window.NOVEL_CATALOG = [
   {
     "id": 4,
     "title": "Future Girlfriend",
-    "file": "chapters/chapter-004.js?v=bdb84df64e46",
+    "file": "chapters/chapter-004.js?v=6fe38c6ddd27",
     "titleZh": "未來女友",
     "image": "images/chapter-004.webp"
+  },
+  {
+    "id": 5,
+    "title": "The Mystery Girl’s Handwriting",
+    "file": "chapters/chapter-005.js?v=c709d1497fdf",
+    "titleZh": "神秘女孩的筆跡",
+    "image": "images/chapter-005.webp"
   }
 ];

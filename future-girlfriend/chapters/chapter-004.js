@@ -87,7 +87,7 @@ window.NovelReader.registerChapter({
       "paragraphs": [
         "Yunshen stopped paying attention to Zhuoyue and lowered his head to study Yunuo’s handwriting closely.",
         "To be fair, at first glance it really did look like the hand he was looking for.",
-        "But someone’s English and Chinese handwriting might differ. Yunshen flipped through the workbook, looking for Chinese translations Yunuo had written in the margins so he could compare them with the writing he remembered from the diary.",
+        "But someone’s English and Chinese handwriting might differ. Yunshen flipped through the workbook, looking for any Chinese translations Yunuo had written in it so he could compare them with the writing he remembered from the diary.",
         "The resemblance was striking.",
         "But there were subtle differences.",
         "Yunuo’s writing was neat and elegant, with a certain sharpness beneath its grace.",

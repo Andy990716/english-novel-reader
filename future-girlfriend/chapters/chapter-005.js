@@ -1,0 +1,143 @@
+window.NovelReader.registerChapter({
+  "id": 5,
+  "title": "The Mystery Girl’s Handwriting",
+  "titleZh": "神秘女孩的筆跡",
+  "parts": [
+    {
+      "title": "Part 1 — Fortune Takes Turns",
+      "paragraphs": [
+        "Saturday morning’s classes went by quickly.",
+        "At noon, Song Yunshen and Xu Zhuoyue dashed straight for the cafeteria.",
+        "On the way, Zhuoyue turned to him. “How come you didn’t bet me on lunch today? Don’t tell me the cafeteria lady you bribed took the day off.”",
+        "“I told you, I didn’t bribe anyone.” Yunshen rolled his eyes. “Are you getting hooked on losing or something?”",
+        "“I haven’t won a damn thing yet! You’re not getting away!” Zhuoyue raised his voice. “I’m betting on Orleans-style chicken leg again. I refuse to believe I’ll lose this time!”",
+        "“Fine, fine.” Yunshen had no entry from the future diary for today, so he picked whatever came to mind. “I’ll go with red-braised pork.”",
+        "They reached the cafeteria in no time.",
+        "The moment they got in line and looked up, Zhuoyue planted his hands on his hips, tipped his head back, and let out three triumphant laughs.",
+        "“Ha! Ha! Ha!”",
+        "“What’s wrong with you?”",
+        "“Fortune takes turns, and today it’s my turn!” Zhuoyue pointed at the electronic menu. “Look. Look! What do those five big characters say?”",
+        "Yunshen glanced at the characters for “Orleans-Style Chicken Leg” and wordlessly took out the meal card he hadn’t used in more than a week. He held it out to Zhuoyue. “Here. A little gift from your old man.”",
+        "“Hmph.” Zhuoyue snatched the card. He’d finally won one. He could let the crack about being his dad slide.",
+        "Yunshen didn’t mind. He’d been winning for a week anyway. He might as well lose once in a while and let the leeks grow back before the next harvest.",
+        "The future diary didn’t update every day, and the dates it picked were completely random.",
+        "It just so happened that the entries he’d seen in the past couple of weeks had all been about dates within the coming week.",
+        "Yunshen had assumed the diary would only show dates in the near future.",
+        "Yesterday’s entry had blown that assumption apart.",
+        "It had jumped straight from 2025 to 2036, a full eleven years!",
+        "There was nothing to stop new entries from showing up for dates anywhere in between, either.",
+        "Hopefully whoever wrote the diary would mature a little with time and stop obsessing over what the campus cafeteria was serving every day.",
+        "Would it kill them to keep up with international news and the stock market?",
+        "A little information from the future might let him make some cash and buy that high-end computer he wanted a bit sooner."
+      ],
+      "vocab": [
+        "bribe (v.t.) 收買、賄賂，此處是許卓躍開玩笑說他收買了食堂阿姨（第 6 級）",
+        "update (v.i.) 更新，此處指日記自行出現新內容（第 5 級）",
+        "random (adj.) 隨機的，此處指日記選中的日期無固定規律（第 5 級）",
+        "assumption (n.) 假設、原先的想法，此處指他以為日記只會寫近期的事（第 5 級）",
+        "let the leeks grow back (phr.) 「養韭菜」的投資圈梗，把輸錢的人比作收割後還會再長的韭菜。此處是宋雲深打趣，偶爾讓朋友贏一把，才有下次可賭"
+      ],
+      "study": [
+        "might-as-well",
+        "assume-assumption",
+        "keep-up-with"
+      ]
+    },
+    {
+      "title": "Part 2 — The Rent Comes With Work",
+      "paragraphs": [
+        "“You playing basketball this afternoon?” Zhuoyue asked over lunch.",
+        "“No.” Yunshen shook his head. “I’ve got something to do.”",
+        "“Don’t you just have to sign in at English Club?” Zhuoyue couldn’t believe him. “Sign in, then come play.”",
+        "“I’ve got family business.”",
+        "“Like what?”",
+        "“I need to inherit the family business.”",
+        "“Ha. Fine, don’t tell me.”",
+        "These days, nobody believed you even when you told the truth.",
+        "Yunshen sighed. After lunch, the two of them went back to their classroom.",
+        "Finals were coming up, so Ningjiang University had added review classes that Saturday morning. Once those were over, there were no more classes that day.",
+        "The afternoon was still set aside for club activities as usual. Students who belonged to a club could stay on campus for lunch and then go straight to their club meetings.",
+        "Zhuoyue was in the basketball club, while Yunshen belonged to the English Club.",
+        "It wasn’t that Yunshen liked English all that much. The club simply asked very little of him. He could sign in and leave.",
+        "He could also use it to fob off Old Song. His dad would take it as evidence of his determination to study harder and might even give him a bigger allowance.",
+        "But now the rent was his allowance, and there was no chance of getting that amount raised.",
+        "He was even considering quitting the club.",
+        "“Really not playing?” Zhuoyue asked as he packed his bag.",
+        "Yunshen shook his head and pulled out his phone. “I told you, I’ve got something to do. Go play.”",
+        "“All right. See you.” Zhuoyue grabbed his backpack, waved goodbye, and raced off to the basketball court.",
+        "As Yunshen packed up, he opened WeChat and looked at that morning’s chat.",
+        "[Yan Zhenxia: Hello! Sorry, I went out to work the night shift yesterday and didn’t pay much attention to my messages.]",
+        "[Song Yunshen: No problem. My dad talked to you, right?]",
+        "[Yan Zhenxia: Yes. I’m supposed to pay the rent directly to you from now on?]",
+        "[Song Yunshen: Yep.]",
+        "[Song Yunshen: Dad said it’s 2,000 yuan a month, due at the end of the month, and you cover the water and electricity bills. I just wanted to confirm that with you.]",
+        "[Yan Zhenxia: Yes, that’s right.]",
+        "[Song Yunshen: If that’s all good, I’ll be in touch at the end of the month.]",
+        "[Yan Zhenxia: Actually... there’s one thing I wanted to mention.]",
+        "[Song Yunshen: Go ahead.]",
+        "[Yan Zhenxia: Something seems to be wrong with our water heater. The water keeps going hot and cold, and the flow’s a little weak too. I’m not sure what’s going on.]",
+        "[Song Yunshen: Oh, I can come by and take a look when I have some time.]",
+        "[Yan Zhenxia: Okay, thanks for the trouble. When do you think you’ll be free?]",
+        "[Song Yunshen: This afternoon?]",
+        "[Yan Zhenxia: That works. Just let me know when you’re on your way.]",
+        "[Song Yunshen: OK.]",
+        "The tenant’s water heater was having trouble, so Yunshen really did have somewhere to be.",
+        "Earning that two thousand yuan in spending money wasn’t so easy.",
+        "He’d see what was wrong with the water heater first. If he could fix it himself, all the better. That would save him the cost of calling a technician out for a repair.",
+        "With that thought, he slung on his backpack and headed for the English Club’s meeting room."
+      ],
+      "vocab": [
+        "inherit (v.t.) 繼承，inherit the family business 指接手家業（第 5 級）",
+        "determination (n.) 決心，指他想讓父親看到自己用功的決心（第 4 級）",
+        "allowance (n.) 零用錢，此處指後來以租金代替的生活費與零用錢（第 4 級）",
+        "shift (n.) 班次，work the night shift 指上夜班（第 4 級）",
+        "tenant (n.) 房客，指租住宋家公寓的顏珍霞（第 6 級）",
+        "technician (n.) 技術人員、維修師傅，此處指可到府檢修熱水器的人（第 4 級）",
+        "sign in (phr.) 簽到，指在活動室的簽到表上留下姓名"
+      ]
+    },
+    {
+      "title": "Part 3 — The Letter on Top",
+      "paragraphs": [
+        "Ningjiang University had a rich and varied club scene.",
+        "Well... on the surface, at least.",
+        "In reality, most of those clubs existed for show. The campus club participation rate was only about twenty percent. The other eighty percent hadn’t signed up for anything.",
+        "Students who weren’t in clubs headed home as soon as morning classes ended.",
+        "They still had class on Saturday morning that week, after all. And plenty of them were coming back Sunday evening to claim a seat and review together.",
+        "It was supposed to be a two-day weekend. In practice, they got a little over a day to themselves.",
+        "Most people wanted to get home early and have a bit more time to have fun.",
+        "Naturally, Yunshen was no exception.",
+        "When he reached the English Club’s room, he quickly signed the sheet by the door and got ready to leave.",
+        "Just as he was about to go, a striking young woman walked past. The faint fragrance she carried lingered as she stopped in front of the club’s letter box.",
+        "Her long, smooth hair hung loose. In profile, her features were soft. Xia Yunuo had the classic melon-seed face, with a narrow, pointed chin. This woman’s was more oval.",
+        "She was beautiful...",
+        "She wore nothing fancy, just a loose, light-colored shirt. Her face alone was enough to leave a lasting impression.",
+        "The woman raised her right hand and slipped an envelope into the box. Then she signed in at the door, turned, and left.",
+        "Yunshen watched her walk away. Almost without knowing why, he went over to the letter box, opened it, and took the letter on top.",
+        "The letter box was a little idea the English Club’s faculty adviser had come up with.",
+        "Members could write letters about anything. They could share something personal, chew someone out, or just rant, as long as they wrote in English.",
+        "Other members could then pick out a letter at random and write back in English, going off whatever it said.",
+        "Yunshen hadn’t really meant anything by it. He just thought the woman he’d seen was especially pretty. What if she happened to be his future girlfriend?",
+        "He might as well see what her handwriting looked like.",
+        "Still, how often did coincidences like that happen?",
+        "It was just an impulse. He figured he’d give it a shot, so he opened the envelope as he walked.",
+        "Then, a second later, just as he stepped through the club room door, he stopped dead in his tracks."
+      ],
+      "vocab": [
+        "participation (n.) 參與，participation rate 指參與率（第 4 級）",
+        "striking (adj.) 引人注目的，此處指女孩一走過就吸引了宋雲深的注意（第 5 級）",
+        "fragrance (n.) 香氣，指女孩經過時留下的淡淡香味（第 6 級）",
+        "profile (n.) 側臉、側面輪廓，in profile 指從側面看（第 5 級）",
+        "oval (adj.) 橢圓形的，形容女孩較圓潤的鵝蛋臉（第 4 級）",
+        "impression (n.) 印象，leave a lasting impression 指留下深刻而持久的印象（第 4 級）",
+        "coincidence (n.) 巧合，指女孩恰巧就是日記主人或未來女友的可能性（第 5 級）",
+        "impulse (n.) 一時興起的衝動，指他臨時起意拿走信件（第 5 級）",
+        "stop dead in one’s tracks (phr.) 突然停住腳步，指走到門口時猛然愣住"
+      ],
+      "study": [
+        "participate-participation",
+        "as-long-as"
+      ]
+    }
+  ]
+});
