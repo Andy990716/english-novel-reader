@@ -39,7 +39,11 @@ window.NOVEL_CATALOG = [
     "title": "The Mystery Girl’s Handwriting",
     "file": "chapters/chapter-005.js?v=f2d3a3e2deb8",
     "titleZh": "神秘女孩的筆跡",
-    "image": "images/chapter-005.webp"
+    "image": "images/chapter-005.webp",
+    "audio": {
+      "src": "audio/chapter-005.mp3?v=832982996080",
+      "cues": "audio/chapter-005.json?v=3d8ee1d571d1"
+    }
   },
   {
     "id": 6,
