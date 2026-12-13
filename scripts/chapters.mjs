@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -10,6 +10,42 @@ const checksum = text => createHash('sha256').update(text).digest('hex').slice(0
 const chapterName = id => 'chapter-' + String(id).padStart(3, '0');
 const nonempty = text => typeof text === 'string' && text.trim().length > 0;
 const study = JSON.parse(readFileSync(resolve(root, 'dictionary/study.json'), 'utf8'));
+
+const narrationVersion = chapter => checksum(JSON.stringify(chapter.parts.map(part => part.paragraphs)));
+
+function narration(chapter) {
+  const segmenter = new Intl.Segmenter('en', { granularity: 'sentence' });
+  const sentences = [];
+  let paragraph = 0;
+  for (const part of chapter.parts) {
+    for (const prose of part.paragraphs) {
+      for (const { segment, index } of segmenter.segment(prose)) {
+        const text = segment.trim();
+        if (!/[\p{L}\p{N}]/u.test(text)) continue;
+        const start = index + segment.length - segment.trimStart().length;
+        sentences.push({ paragraph, start, end: start + text.length, text, pause: 0.15 });
+      }
+      if (sentences.at(-1)?.paragraph === paragraph) sentences.at(-1).pause = 0.3;
+      paragraph++;
+    }
+    if (sentences.length) sentences.at(-1).pause = 0.6;
+  }
+  return { source: narrationVersion(chapter), sentences };
+}
+
+function chapterAudio(directory, id, chapter) {
+  const base = 'audio/' + chapterName(id);
+  const timings = resolve(directory, base + '.json');
+  if (!existsSync(timings)) return;
+  const bytes = readFileSync(timings);
+  const { source, audio, cues } = JSON.parse(bytes);
+  if (source !== narrationVersion(chapter)) return;
+  const recording = resolve(directory, base + '.mp3');
+  if (!existsSync(recording) || checksum(readFileSync(recording)) !== audio || !Array.isArray(cues) || !cues.length) {
+    throw new Error(relative(root, timings) + ' has no matching audio and sentence timings. Regenerate the recording.');
+  }
+  return { src: base + '.mp3?v=' + audio, cues: base + '.json?v=' + checksum(bytes) };
+}
 
 function validateChapter(chapter, id, label) {
   if (chapter?.id !== id || !nonempty(chapter.title) || !Array.isArray(chapter.parts) || !chapter.parts.length) {
@@ -132,6 +168,8 @@ function planBook(directory, addition) {
     if (chapter.titleZh) entry.titleZh = chapter.titleZh;
     const image = ['webp', 'png', 'jpg', 'jpeg', 'avif'].map(ext => chapterName(id) + '.' + ext).find(name => images.has(name));
     if (image) entry.image = 'images/' + image;
+    const audio = chapterAudio(directory, id, chapter);
+    if (audio) entry.audio = audio;
     return entry;
   }).sort((a, b) => a.id - b.id);
 
@@ -157,6 +195,13 @@ function planBook(directory, addition) {
 function run(args) {
   let addition;
   const [command = 'sync', book, number, draft] = args;
+  if (command === 'narration' && args.length === 3 && Object.hasOwn(books, book) && /^[1-9]\d*$/.test(number) && Number.isSafeInteger(Number(number))) {
+    const id = Number(number);
+    const file = resolve(books[book], 'chapters', chapterName(id) + '.js');
+    const chapter = readChapter(readFileSync(file, 'utf8'), id, relative(root, file));
+    console.log(JSON.stringify(narration(chapter)));
+    return;
+  }
   if (command === 'add' && args.length === 4 && Object.hasOwn(books, book) && /^[1-9]\d*$/.test(number) && Number.isSafeInteger(Number(number))) {
     const id = Number(number);
     const name = chapterName(id) + '.js';
@@ -166,7 +211,7 @@ function run(args) {
       throw new Error(relative(root, addition.path) + ' already exists with different content.');
     }
   } else if (!['sync', 'check'].includes(command) || args.length > 1) {
-    throw new Error('Usage: npm run chapters -- [sync | check | add <fate|faceless-mask|future-girlfriend> <chapter-number> <draft.md>]');
+    throw new Error('Usage: npm run chapters -- [sync | check | narration <book> <chapter-number> | add <book> <chapter-number> <draft.md>]');
   }
 
   const shelf = resolve(root, 'index.html');

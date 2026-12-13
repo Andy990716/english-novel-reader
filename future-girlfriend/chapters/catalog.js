@@ -17,7 +17,11 @@ window.NOVEL_CATALOG = [
     "title": "Hearing Each Other’s Thoughts",
     "file": "chapters/chapter-003.js?v=ef8d9122f338",
     "titleZh": "互聽心聲",
-    "image": "images/chapter-003.webp"
+    "image": "images/chapter-003.webp",
+    "audio": {
+      "src": "audio/chapter-003.mp3?v=167e5c72822b",
+      "cues": "audio/chapter-003.json?v=7f5a6eafa9ee"
+    }
   },
   {
     "id": 4,

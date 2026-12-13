@@ -51,6 +51,19 @@ For Fate chapters 9 and later, include at least 10 different level 4–6 headwor
 
 Edit `dictionary/characters.js` for names, alternate spellings and profile details. Keep each book’s entries together. Give each detail the first chapter that reveals it, and list the details in chapter order. Increment the `characters.js` version in both reader entry pages when updating this file.
 
+## Render an audiobook chapter
+
+Install `kokoro-onnx==0.6.1` in a Python 3.11–3.13 virtual environment and make FFmpeg with `libmp3lame` available. Download `kokoro-v1.0.int8.onnx` and `voices-v1.0.bin` from the [Kokoro ONNX v1.1 model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1) to a location outside the repository. Narration uses the `af_heart` voice from [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M).
+
+```sh
+python scripts/render-audiobook.py future-girlfriend 3 \
+  --model /path/to/kokoro-v1.0.int8.onnx --voices /path/to/voices-v1.0.bin
+npm run chapters
+npm run chapters -- check
+```
+
+The renderer writes a mono 48 kbps MP3 and its sentence timings to the book’s `audio/` directory. Commit both with the generated catalog and reader page. Regenerate the recording when the chapter’s prose changes. The catalog skips the old recording until its timings match the current prose. Playback starts only when the reader taps Play, and listening position is saved separately from reading progress.
+
 ## Note about previous deployment services
 
 The repository still contains older `server.js`, `package.json`, and `render.yaml` files from previous Render/Railway deployment experiments. **GitHub Pages ignores these files** and does not use the password authentication in `server.js`. This Pages website is public and should not be used to store secrets.

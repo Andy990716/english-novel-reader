@@ -46,6 +46,15 @@ button:disabled{opacity:.4;cursor:default}
 .bookmark-excerpt{display:block;font:17px/1.6 Georgia,serif;margin-top:8px;overflow-wrap:anywhere}
 .bookmark-remove{flex-shrink:0}
 .reader-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.audiobook{display:grid;gap:12px;margin:0 0 16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font:14px/1.4 system-ui,sans-serif}
+.audiobook-heading,.audiobook-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.audiobook-heading label{margin-inline-start:auto;display:flex;align-items:center;gap:6px}
+.audiobook audio{width:100%;height:48px;color-scheme:light}
+html:is([data-theme=dark],[data-theme=dusk]) .audiobook audio{color-scheme:dark}
+.audiobook [hidden],.audiobook-status:empty{display:none}
+.audiobook-status{margin:0}
+.is-narrating{box-shadow:-3px 0 var(--accent)}
+::highlight(audiobook-sentence){background-color:#ffe082;color:#292317}
 .part-navigation{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:20px;padding:10px 14px}
 .part-navigation summary{cursor:pointer;font-size:14px;min-height:26px}
 #partList{display:grid;gap:8px;padding:14px 0 4px}

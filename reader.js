@@ -201,6 +201,7 @@
     $('nextBtn').textContent = index === list.length - 1 ? '已讀到最新章' : '下一章 →';
     document.title = 'Chapter ' + chapter.id + ' · ' + chapter.title + ' | English Reader';
     applySettings();
+    window.NovelAudiobook?.mount(item, paragraphs);
   }
   function load(item) {
     if (data.has(item.id)) return Promise.resolve(data.get(item.id));
@@ -222,6 +223,7 @@
     const item = list.find(item => item.id === Number(id));
     if (!item) { notice('找不到這個章節，請從目錄選擇。'); return false; }
     progress(); save();
+    window.NovelAudiobook?.close();
     const token = ++navigation, startGesture = gesture;
     const savedTop = state.positions[item.id];
     const anchor = state.anchors[item.id] ? { ...state.anchors[item.id] } : null;
@@ -262,6 +264,7 @@
   }
   function leave() {
     progress(); save();
+    window.NovelAudiobook?.close();
     navigation++;
     loaded = false;
     window.NovelWords?.reset();
