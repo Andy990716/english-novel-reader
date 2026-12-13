@@ -7,6 +7,7 @@ html[data-theme="light"] {
 .wrap:has(#readingView[hidden]) {
   display: block;
   max-width: 1120px;
+  padding-top: clamp(12px, 2vw, 24px);
 }
 
 .wrap:has(#readingView[hidden]) .rail {
@@ -42,7 +43,7 @@ html[data-theme="light"] {
   grid-template-areas: "book cover" "actions cover";
   align-items: center;
   column-gap: clamp(22px, 6vw, 82px);
-  padding: clamp(24px, 5vw, 58px);
+  padding: clamp(24px, 4.5vw, 44px);
   border: 1px solid var(--line);
   border-radius: 24px;
   background: linear-gradient(124deg, var(--surface) 22%, color-mix(in srgb, var(--wash) 32%, var(--surface)));
@@ -65,8 +66,6 @@ html[data-theme="light"] {
   letter-spacing: -.025em;
 }
 
-.future-title-break { display: none; }
-
 .future-english-title {
   margin: .85rem 0 .6rem;
   color: var(--accent);
@@ -85,7 +84,7 @@ html[data-theme="light"] {
 .future-cover {
   grid-area: cover;
   justify-self: center;
-  width: min(100%, 192px);
+  width: min(100%, 174px);
   margin: 0;
   overflow: hidden;
   border: 1px solid #fff3df52;
@@ -207,7 +206,6 @@ html[data-theme="light"] {
   }
 
   .future-book { align-self: center; }
-  .future-title-break { display: initial; }
   .future-book h1 { font-size: clamp(1.4rem, 5.8vw, 2.5rem); }
   .future-genre { margin-bottom: .45rem; font-size: .72rem; }
   .future-english-title { margin-top: .55rem; font-size: clamp(.9rem, 3.3vw, 1.2rem); text-wrap: wrap; }
