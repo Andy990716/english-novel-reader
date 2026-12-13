@@ -15,6 +15,9 @@ function validateChapter(chapter, id, label) {
   if (chapter?.id !== id || !nonempty(chapter.title) || !Array.isArray(chapter.parts) || !chapter.parts.length) {
     throw new Error(label + ' must contain chapter ' + id + ', a title and at least one section.');
   }
+  if (chapter.titleZh !== undefined && !nonempty(chapter.titleZh)) {
+    throw new Error(label + ' has an empty or invalid Chinese title.');
+  }
   for (const [index, part] of chapter.parts.entries()) {
     if (!nonempty(part?.title) || !Array.isArray(part.paragraphs) || !part.paragraphs.length ||
         !part.paragraphs.every(nonempty) || !Array.isArray(part.vocab) || !part.vocab.every(nonempty)) {
@@ -44,7 +47,11 @@ function readChapter(text, id, file) {
 function readDraft(text, id, file) {
   const [heading, ...lines] = text.trim().split(/\r?\n/);
   if (!heading.startsWith('# ')) throw new Error(file + ' must begin with a chapter title using #.');
-  const chapter = { id, title: heading.slice(2).trim(), parts: [] };
+  const chapter = { id, title: heading.slice(2).trim() };
+  if (lines[0]?.startsWith('Title-Zh:')) {
+    chapter.titleZh = lines.shift().slice('Title-Zh:'.length).trim();
+  }
+  chapter.parts = [];
   let section, paragraph = [], list;
 
   function flushParagraph() {
@@ -122,6 +129,7 @@ function planBook(directory, addition) {
     const chapter = readChapter(text, id, label);
     if (directory === books.fate) validateFateVocabulary(chapter, label);
     const entry = { id, title: chapter.title, file: 'chapters/' + name + '?v=' + checksum(text) };
+    if (chapter.titleZh) entry.titleZh = chapter.titleZh;
     const image = ['webp', 'png', 'jpg', 'jpeg', 'avif'].map(ext => chapterName(id) + '.' + ext).find(name => images.has(name));
     if (image) entry.image = 'images/' + image;
     return entry;

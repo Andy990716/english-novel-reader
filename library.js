@@ -77,10 +77,17 @@
   function renderContents() {
     const list = window.NOVEL_CATALOG;
     const state = window.NovelReader.getState();
-    const query = $('chapterSearch').value.trim().toLocaleLowerCase();
-    const chapters = list.filter(ch => (ch.id + ' ' + ch.title + ' chapter ' + ch.id + ' 第' + ch.id + '章').toLocaleLowerCase().includes(query));
+    const search = $('chapterSearch');
+    const searchControls = search.closest('[data-chapter-search]');
+    if (searchControls) searchControls.hidden = list.length < 2;
+    const query = search.value.normalize('NFKC').trim().toLocaleLowerCase().replace(/^第\s*(\d+)\s*章$/, '第$1章');
+    const chapters = list.filter(ch =>
+      [String(ch.id), ch.title, ch.titleZh, 'chapter ' + ch.id, '第' + ch.id + '章']
+        .some(term => term?.normalize('NFKC').toLocaleLowerCase().includes(query)));
     $('homeContents').replaceChildren();
-    $('chapterCount').textContent = list.length + (list.length === 1 ? ' chapter' : ' chapters');
+    const count = $('chapterCount');
+    const localizedCount = count.dataset.format === 'zh';
+    count.textContent = localizedCount ? list.length + ' 章' : list.length + (list.length === 1 ? ' chapter' : ' chapters');
     $('searchStatus').textContent = query ? '找到 ' + chapters.length + ' 個章節' : '';
     if (!chapters.length) $('homeContents').append(make('p', 'empty-state', '沒有符合的章節，試試其他標題或編號。'));
     chapters.forEach(chapter => {
@@ -91,18 +98,28 @@
       }
       const body = make('div', 'chapter-card-body');
       const kicker = make('div', 'chapter-card-meta');
-      kicker.append(make('span', 'eyebrow', 'CHAPTER ' + String(chapter.id).padStart(2, '0')));
-      if (chapter.id === list.at(-1).id) kicker.append(make('span', 'new-label', '最新章'));
-      body.append(kicker, make('h3', '', chapter.title));
+      kicker.append(make('span', 'eyebrow', localizedCount ? '第 ' + chapter.id + ' 章' : 'CHAPTER ' + String(chapter.id).padStart(2, '0')));
+      if (chapter.id === list.at(-1).id && (!localizedCount || list.length > 1)) kicker.append(make('span', 'new-label', '最新章'));
+      body.append(kicker, make('h3', '', chapter.titleZh || chapter.title));
+      if (chapter.titleZh) {
+        const englishTitle = make('p', 'chapter-title-en', chapter.title);
+        englishTitle.lang = 'en';
+        body.append(englishTitle);
+      }
       const pct = Math.max(0, Math.min(100, Number(state.percentages[chapter.id]) || 0));
-      body.append(make('span', 'muted', pct >= 98 ? '已讀完' : pct > 0 ? '已讀 ' + pct + '%' : '開始閱讀 →'));
+      const status = pct >= 98 ? '已讀完' : pct > 0 ? '已讀 ' + pct + '%' : '開始閱讀';
+      body.append(make('span', 'muted', pct === 0 && !localizedCount ? status + ' →' : status));
       const track = make('div', 'card-progress'); const fill = make('span'); fill.style.width = pct + '%'; track.append(fill); body.append(track);
       link.append(body); $('homeContents').append(link);
     });
     const last = list.find(ch => ch.id === Number(state.chapter)) || list[0];
     const hasProgress = Number(state.positions[last.id]) > 0 || state.anchors[last.id];
-    $('resumeLabel').textContent = hasProgress ? '上次讀到 Chapter ' + last.id + ' · ' + last.title : '從第一章開始，慢慢走進這個世界。';
-    $('continueReading').textContent = hasProgress ? '繼續閱讀 Chapter ' + last.id + ' →' : '開始閱讀 →';
+    const chapterLabel = localizedCount ? '第 ' + last.id + ' 章' : 'Chapter ' + last.id;
+    $('resumeLabel').textContent = hasProgress ? '上次讀到 ' + chapterLabel + ' · ' + (last.titleZh || last.title)
+      : (localizedCount ? '' : '從第一章開始，慢慢走進這個世界。');
+    const resume = $('continueReading');
+    resume.textContent = hasProgress ? '繼續閱讀 ' + chapterLabel + ' →' : '開始閱讀 →';
+    resume.onclick = () => window.NovelReader.open(last.id, true);
   }
   function route(initial = false) {
     const hash = location.hash || '#home';
@@ -124,7 +141,6 @@
   }
   function init() {
     $('chapterSearch').addEventListener('input', renderContents);
-    $('continueReading').onclick = () => window.NovelReader.open(Number(window.NovelReader.getState().chapter) || 1, true);
     $('addBookmark').onclick = () => addBookmark();
     $('reader').addEventListener('click', event => {
       const button = event.target.closest('.paragraph-mark');

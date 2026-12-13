@@ -1,6 +1,7 @@
 window.NovelReader.registerChapter({
   "id": 1,
   "title": "Still in Tenth Grade, Already Getting News of a Divorce",
+  "titleZh": "高一在讀，通知離婚",
   "parts": [
     {
       "title": "Part 1 — When in Doubt, Pick C",

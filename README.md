@@ -36,6 +36,8 @@ The second paragraph of the translation.
 
 From the repository root, run the command below with the target chapter number and draft path. Use `fate` for *I Really Didn’t Mean to Control Them!*, `future-girlfriend` for *Are You My Future Girlfriend, Too?*, or `faceless-mask` for *Wait, They’re All Real?*.
 
+To show a Traditional Chinese chapter title in the catalog alongside the English title, write `Title-Zh: 中文章名` immediately below the English title in the draft.
+
 ```sh
 npm run chapters -- add fate 6 /tmp/chapter-6.md
 npm run chapters -- check
