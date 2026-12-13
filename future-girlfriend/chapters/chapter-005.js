@@ -103,7 +103,7 @@ window.NovelReader.registerChapter({
         "Well... on the surface, at least.",
         "In reality, most of those clubs existed for show. The campus club participation rate was only about twenty percent. The other eighty percent hadn’t signed up for anything.",
         "Students who weren’t in clubs headed home as soon as morning classes ended.",
-        "They still had class on Saturday morning that week, after all. And plenty of them were coming back Sunday evening to claim a seat and review together.",
+        "They still had class on Saturday morning that week, after all. And plenty of them had made plans to return on Sunday evening to grab a seat and study.",
         "It was supposed to be a two-day weekend. In practice, they got a little over a day to themselves.",
         "Most people wanted to get home early and have a bit more time to have fun.",
         "Naturally, Yunshen was no exception.",

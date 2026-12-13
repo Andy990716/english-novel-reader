@@ -33,8 +33,15 @@ window.NOVEL_CATALOG = [
   {
     "id": 5,
     "title": "The Mystery Girl’s Handwriting",
-    "file": "chapters/chapter-005.js?v=c709d1497fdf",
+    "file": "chapters/chapter-005.js?v=f2d3a3e2deb8",
     "titleZh": "神秘女孩的筆跡",
     "image": "images/chapter-005.webp"
+  },
+  {
+    "id": 6,
+    "title": "Yan Zhenxia’s Daughter",
+    "file": "chapters/chapter-006.js?v=70e14e9f209c",
+    "titleZh": "顏珍霞的女兒",
+    "image": "images/chapter-006.webp"
   }
 ];
