@@ -1,7 +1,7 @@
 window.NovelReader.registerChapter({
   "id": 1,
-  "title": "Still in Tenth Grade, Already Getting News of a Divorce",
-  "titleZh": "高一在讀，通知離婚",
+  "title": "A College Freshman, Already Getting News of a Divorce",
+  "titleZh": "大一在讀，通知離婚",
   "parts": [
     {
       "title": "Part 1 — When in Doubt, Pick C",
@@ -12,8 +12,8 @@ window.NovelReader.registerChapter({
         "“Orleans-style chicken leg!”",
         "“Loser buys dinner.”",
         "“Deal!”",
-        "Fourth row by the window, Class Five, tenth grade, Ningjiang High School. Song Yunshen and Xu Zhuoyue were whispering over a bet on what meat dish the cafeteria would serve that evening.",
-        "The school cafeteria had a peculiar rule about dishes that were pretty much all meat. You could have the crispy chicken cutlet or the Orleans-style chicken leg. You never got both on the same menu. Guess wrong and dinner was on you.",
+        "Fourth row by the window, First-Year Class Five, Ningjiang University. Eighteen-year-old Song Yunshen and Xu Zhuoyue, also eighteen, were whispering over a bet on what meat dish the cafeteria would serve that evening.",
+        "The campus cafeteria had a peculiar rule about dishes that were pretty much all meat. You could have the crispy chicken cutlet or the Orleans-style chicken leg. You never got both on the same menu. Guess wrong and dinner was on you.",
         "“I’m still not buying it.” Xu Zhuoyue, sporting a fresh buzz cut, spoke through gritted teeth. “It’s been a whole week. You can’t keep getting it right every single time.”",
         "“Why’s it so hard for you to face facts?” Song Yunshen said calmly. “It’s called skill.”",
         "“We had the cutlet three days ago. No way are we getting it again today!” Zhuoyue sounded absolutely certain. “It’s been over a damn week since I last saw my favorite chicken legs!”",
@@ -66,7 +66,7 @@ window.NovelReader.registerChapter({
       "paragraphs": [
         "The bell rang. Ms. Jiang hadn’t even finished saying “Class dismissed” before several boys from Class Five, Yunshen and Zhuoyue among them, shot out of the room like the wind.",
         "The whole classroom building hummed and shook as the bell played. Students hurtled toward the cafeteria like piglets let loose from a pen.",
-        "Class Five was on the second floor, which put them at a disadvantage right from the start. The two boys raced down the stairs, caught up with the pack and sprinted the rest of the way as if they were running the hundred meters.",
+        "First-Year Class Five was on the second floor, which put them at a disadvantage right from the start. The two boys raced down the stairs, caught up with the pack and sprinted the rest of the way as if they were running the hundred meters.",
         "Only a handful of students stood scattered among the cafeteria lines, all from classrooms with prime locations. Yunshen and Zhuoyue hurried to join the shortest line. Only then did they have time to look up at the menu.",
         "“Shit!”",
         "Right there on the electronic display above the serving window were the words “Crispy Chicken Cutlet.” Zhuoyue searched in vain for the Orleans-style chicken leg he’d been dreaming of.",
@@ -77,7 +77,7 @@ window.NovelReader.registerChapter({
         "“Get lost.” Yunshen rolled his eyes. Having won himself dinner, he ordered two meat dishes and a side of vegetables, then happily swiped Zhuoyue’s card.",
         "They collected their food and found seats. Halfway through the meal, Zhuoyue nudged Yunshen’s elbow and gave him a meaningful look. “Over there.”",
         "“What?” Yunshen glanced in the direction Zhuoyue was looking. One pretty figure was easy to pick out in the crowd.",
-        "“Xia Yunuo.” Zhuoyue chuckled. “Our class academic rep’s always coming to you with math questions, isn’t she? I’d say you’re in with a chance.”",
+        "“Xia Yunuo.” Zhuoyue chuckled. “Our class academic rep’s always coming to you with calculus questions, isn’t she? I’d say you’re in with a chance.”",
         "“Now who’s got too much time on his hands?” Yunshen shook his head. He was about to look away from Xia Yunuo’s face when that vaguely familiar voice sounded inside his head again.",
         "[Oh... crispy chicken cutlet. I think that’s my big sister’s favorite. Meat dishes cost so much, though. I’ll just get vegetables.]",
         "His head stopped in mid-turn. His eyes stayed on Xia Yunuo’s face as recognition dawned, followed by doubt.",
@@ -89,7 +89,7 @@ window.NovelReader.registerChapter({
         "“Already picturing the wedding and the kids, are we?” Zhuoyue teased him with a grin.",
         "“You’re getting carried away.”",
         "“I’m telling you, plenty of guys in our class like Xia Yunuo. Guys in other classes, too,” Zhuoyue confided. “If you really like her, you’d better make your move.”",
-        "“I fully support the school rule against dating at our age,” Yunshen said with a perfectly straight face, deaf to his friend’s encouragement. “Eat.”",
+        "“I intend to stick to my personal rule: no dating for all four years of college,” Yunshen said with a perfectly straight face, deaf to his friend’s encouragement. “Eat.”",
         "“Yeah, sure. Keep that up.”"
       ],
       "vocab": [
@@ -104,7 +104,7 @@ window.NovelReader.registerChapter({
     {
       "title": "Part 3 — The Date on the Page",
       "paragraphs": [
-        "That night, the moment evening study hall ended, Yunshen and Zhuoyue had their backpacks on and were off through the school gates.",
+        "That night, as soon as they finished studying, Yunshen and Zhuoyue threw on their backpacks and dashed out through the campus gates.",
         "Yunshen cycled all the way back to his apartment complex. As soon as he got home, he rushed into his bedroom, pulled out his key and unlocked the top drawer beneath his desk.",
         "Inside was a diary.",
         "He laid it open on the desk and quickly found the page he wanted.",
@@ -122,7 +122,7 @@ window.NovelReader.registerChapter({
         "The strangest thing of all, though, was that the person writing from the future wasn’t Song Yunshen himself. It was a total stranger. He didn’t recognize the handwriting at all. It certainly wasn’t his.",
         "“I mean, this isn’t a bad thing, but...” Looking down at the entries, he couldn’t help muttering, “Couldn’t you at least write down something useful?”",
         "Major national events, for instance. Which way the stock market was heading. He might even make a little money. Instead, he’d had nearly half a month of the most trivial details imaginable.",
-        "The one thing he knew for sure was that whoever kept the diary was also a student at Ningjiang High School. Beyond that, there weren’t many useful clues.",
+        "The one thing he knew for sure was that whoever kept the diary was also a student at Ningjiang University. Beyond that, there weren’t many useful clues.",
         "“I need to figure out who’s writing this thing...” He absently rubbed his fingers over the notebook and flipped a little farther ahead.",
         "Then he stopped short.",
         "On a page that should have been blank, another entry had appeared.",

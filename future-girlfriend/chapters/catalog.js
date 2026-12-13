@@ -1,15 +1,22 @@
 window.NOVEL_CATALOG = [
   {
     "id": 1,
-    "title": "Still in Tenth Grade, Already Getting News of a Divorce",
-    "file": "chapters/chapter-001.js?v=11bb32e2cabd",
-    "titleZh": "高一在讀，通知離婚"
+    "title": "A College Freshman, Already Getting News of a Divorce",
+    "file": "chapters/chapter-001.js?v=17536830d083",
+    "titleZh": "大一在讀，通知離婚"
   },
   {
     "id": 2,
     "title": "Who Wrote the Diary?",
-    "file": "chapters/chapter-002.js?v=ba0713c77e16",
+    "file": "chapters/chapter-002.js?v=92e3a4e30c67",
     "titleZh": "寫日記的人是誰？",
     "image": "images/chapter-002.webp"
+  },
+  {
+    "id": 3,
+    "title": "Hearing Each Other’s Thoughts",
+    "file": "chapters/chapter-003.js?v=0d17cf18ca76",
+    "titleZh": "互聽心聲",
+    "image": "images/chapter-003.webp"
   }
 ];
