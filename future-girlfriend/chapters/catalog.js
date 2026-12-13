@@ -42,6 +42,10 @@ window.NOVEL_CATALOG = [
     "title": "Yan Zhenxia’s Daughter",
     "file": "chapters/chapter-006.js?v=70e14e9f209c",
     "titleZh": "顏珍霞的女兒",
-    "image": "images/chapter-006.webp"
+    "image": "images/chapter-006.webp",
+    "audio": {
+      "src": "audio/chapter-006.mp3?v=ccea0fd490da",
+      "cues": "audio/chapter-006.json?v=f047934f4d50"
+    }
   }
 ];
