@@ -5,8 +5,12 @@ window.NOVEL_CATALOG = [
     "file": "chapters/chapter-001.js?v=17536830d083",
     "titleZh": "大一在讀，通知離婚",
     "audio": {
-      "src": "audio/chapter-001.mp3?v=84afddea1dd9",
-      "cues": "audio/chapter-001.json?v=52e08408c98a"
+      "src": "audio/chapter-001.mp3?v=01749a0242ac",
+      "cues": "audio/chapter-001.json?v=1924ffd90e0e",
+      "source": "abeac73690ce",
+      "previous": [
+        "84afddea1dd9"
+      ]
     }
   },
   {
@@ -16,8 +20,12 @@ window.NOVEL_CATALOG = [
     "titleZh": "寫日記的人是誰？",
     "image": "images/chapter-002.webp",
     "audio": {
-      "src": "audio/chapter-002.mp3?v=4459ce1a7641",
-      "cues": "audio/chapter-002.json?v=eb236bd30a40"
+      "src": "audio/chapter-002.mp3?v=0bd67993499d",
+      "cues": "audio/chapter-002.json?v=c13da6eddf6c",
+      "source": "670476cbbaca",
+      "previous": [
+        "4459ce1a7641"
+      ]
     }
   },
   {
@@ -27,8 +35,12 @@ window.NOVEL_CATALOG = [
     "titleZh": "互聽心聲",
     "image": "images/chapter-003.webp",
     "audio": {
-      "src": "audio/chapter-003.mp3?v=167e5c72822b",
-      "cues": "audio/chapter-003.json?v=7f5a6eafa9ee"
+      "src": "audio/chapter-003.mp3?v=db7bdeb731a2",
+      "cues": "audio/chapter-003.json?v=fb87d6c84ff2",
+      "source": "67e96b78b412",
+      "previous": [
+        "167e5c72822b"
+      ]
     }
   },
   {
@@ -38,8 +50,12 @@ window.NOVEL_CATALOG = [
     "titleZh": "未來女友",
     "image": "images/chapter-004.webp",
     "audio": {
-      "src": "audio/chapter-004.mp3?v=64df3caa8c9c",
-      "cues": "audio/chapter-004.json?v=761dcdd1a8fd"
+      "src": "audio/chapter-004.mp3?v=7eee412cfc62",
+      "cues": "audio/chapter-004.json?v=c4a6e592f46c",
+      "source": "d694dd8ba163",
+      "previous": [
+        "64df3caa8c9c"
+      ]
     }
   },
   {
@@ -49,8 +65,12 @@ window.NOVEL_CATALOG = [
     "titleZh": "神秘女孩的筆跡",
     "image": "images/chapter-005.webp",
     "audio": {
-      "src": "audio/chapter-005.mp3?v=832982996080",
-      "cues": "audio/chapter-005.json?v=3d8ee1d571d1"
+      "src": "audio/chapter-005.mp3?v=8cee04129e29",
+      "cues": "audio/chapter-005.json?v=c4a9c6d11877",
+      "source": "510e1feca961",
+      "previous": [
+        "832982996080"
+      ]
     }
   },
   {
@@ -60,8 +80,12 @@ window.NOVEL_CATALOG = [
     "titleZh": "顏珍霞的女兒",
     "image": "images/chapter-006.webp",
     "audio": {
-      "src": "audio/chapter-006.mp3?v=ccea0fd490da",
-      "cues": "audio/chapter-006.json?v=f047934f4d50"
+      "src": "audio/chapter-006.mp3?v=7b485dec732f",
+      "cues": "audio/chapter-006.json?v=56bdba19d9eb",
+      "source": "2e71431e0ca3",
+      "previous": [
+        "ccea0fd490da"
+      ]
     }
   },
   {
@@ -71,8 +95,12 @@ window.NOVEL_CATALOG = [
     "titleZh": "檸檸的水杯",
     "image": "images/chapter-007.webp",
     "audio": {
-      "src": "audio/chapter-007.mp3?v=ef8338c7ec67",
-      "cues": "audio/chapter-007.json?v=6c23db1120dc"
+      "src": "audio/chapter-007.mp3?v=661b24abffdf",
+      "cues": "audio/chapter-007.json?v=98e234b382a6",
+      "source": "67a096b9a2ae",
+      "previous": [
+        "ef8338c7ec67"
+      ]
     }
   },
   {
@@ -82,8 +110,12 @@ window.NOVEL_CATALOG = [
     "titleZh": "我想快點長大",
     "image": "images/chapter-008.webp",
     "audio": {
-      "src": "audio/chapter-008.mp3?v=68986ac0bc3a",
-      "cues": "audio/chapter-008.json?v=3612267978e7"
+      "src": "audio/chapter-008.mp3?v=12f6bdd3bc5d",
+      "cues": "audio/chapter-008.json?v=31eb4f04abce",
+      "source": "897bbdd01805",
+      "previous": [
+        "68986ac0bc3a"
+      ]
     }
   },
   {
@@ -93,8 +125,12 @@ window.NOVEL_CATALOG = [
     "titleZh": "夏瑾舒的懷疑",
     "image": "images/chapter-009.webp",
     "audio": {
-      "src": "audio/chapter-009.mp3?v=3f64fe9fe10d",
-      "cues": "audio/chapter-009.json?v=56cb97b1b38f"
+      "src": "audio/chapter-009.mp3?v=eb90ccfa59a5",
+      "cues": "audio/chapter-009.json?v=3192a943cb53",
+      "source": "02f9d3cc04f1",
+      "previous": [
+        "3f64fe9fe10d"
+      ]
     }
   },
   {
@@ -104,8 +140,12 @@ window.NOVEL_CATALOG = [
     "titleZh": "情侶杯",
     "image": "images/chapter-010.webp",
     "audio": {
-      "src": "audio/chapter-010.mp3?v=c371e0385c6d",
-      "cues": "audio/chapter-010.json?v=a276ea520eb6"
+      "src": "audio/chapter-010.mp3?v=617c0f242dbe",
+      "cues": "audio/chapter-010.json?v=5f29960a9c76",
+      "source": "9057218d3ca7",
+      "previous": [
+        "c371e0385c6d"
+      ]
     }
   }
 ];
