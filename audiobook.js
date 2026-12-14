@@ -4,7 +4,7 @@
   const followKey = 'novel-audiobook-follow';
   const manualScrollDelay = 7000;
   const positionPrefix = 'novel-audiobook-position:' + document.documentElement.dataset.book + ':';
-  let closePlayer, resumePlayer;
+  let closePlayer, resumePlayer, recentTimings;
 
   function read(key) {
     try { return localStorage.getItem(key); } catch (_) { return null; }
@@ -73,10 +73,14 @@
   }
 
   async function fetchTimings(chapter, signal) {
-    const response = await fetch(chapter.audio.cues, { signal });
+    const url = chapter.audio.cues;
+    const revision = recordingRevision(chapter);
+    if (recentTimings?.url === url && recentTimings.data.audio === revision) return recentTimings.data;
+    const response = await fetch(url, { signal });
     if (!response.ok) throw new Error('Sentence timings unavailable');
     const timing = await response.json();
-    if (timing.audio !== recordingRevision(chapter) || !Array.isArray(timing.cues) || !timing.cues.length) throw new Error('Sentence timings out of date');
+    if (timing.audio !== revision || !Array.isArray(timing.cues) || !timing.cues.length) throw new Error('Sentence timings out of date');
+    if (!signal?.aborted) recentTimings = { url, data: timing };
     return timing;
   }
 
@@ -264,8 +268,9 @@
 
     function updateTimeline(seconds = audio.currentTime) {
       const duration = ready && Number.isFinite(audio.duration) ? audio.duration : 0;
-      slider.disabled = !duration;
-      slider.max = duration || 1;
+      const max = String(duration || 1);
+      if (slider.max !== max) slider.max = max;
+      if (slider.disabled === Boolean(duration)) slider.disabled = !duration;
       slider.value = seconds;
       const display = formatTime(seconds) + ' / ' + (duration ? formatTime(duration) : '–:––');
       if (time.textContent !== display) {
@@ -334,7 +339,7 @@
     }
 
     function showError(error) {
-      if (dock.hidden || controller.signal.aborted) return;
+      if (dock.hidden || controller.signal.aborted || error?.name === 'AbortError') return;
       savePosition();
       failed = true;
       ready = false;
@@ -343,6 +348,7 @@
       resumeAt = lastSeconds;
       const needsTap = error?.name === 'NotAllowedError';
       status.textContent = needsTap ? '點一下播放，即可從上次位置繼續。' : '暫時無法播放音訊，請重試。';
+      play.disabled = false;
       play.textContent = needsTap ? '播放' : '重試';
     }
 
@@ -378,9 +384,10 @@
       failed = false;
       start.hidden = true;
       dock.hidden = false;
-      play.textContent = '暫停';
       lastScroll = scrollY;
       if (previousPosition) {
+        play.disabled = true;
+        play.textContent = '載入中';
         await loadCues();
         if (request !== playbackRequest || controller.signal.aborted) return;
         if (previousPosition) {
@@ -389,6 +396,8 @@
           return;
         }
       }
+      play.disabled = false;
+      play.textContent = '暫停';
       audio.src = source;
       audio.play().catch(error => { if (request === playbackRequest) showError(error); });
       loadCues();
@@ -470,6 +479,7 @@
       updateMediaState();
       if (event === 'pause' || event === 'ended') {
         cancelFollow();
+        if (status.textContent === '音訊載入中…') status.textContent = '';
         if (!failed) play.textContent = audio.ended ? '重新播放' : '繼續播放';
       }
     }, events);
@@ -497,6 +507,7 @@
       ready = false;
       failed = false;
       scrubbing = false;
+      play.disabled = false;
       dock.hidden = true;
       dock.querySelector('details').open = false;
       start.hidden = false;
