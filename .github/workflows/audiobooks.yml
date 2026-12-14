@@ -27,9 +27,11 @@ jobs:
     outputs:
       count: ${{ steps.plan.outputs.count }}
       matrix: ${{ steps.plan.outputs.matrix }}
+      commit: ${{ steps.plan.outputs.commit }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -41,6 +43,7 @@ jobs:
           jq -c '[.[] | select(.ready | not) | {book, id, cast}]' "$RUNNER_TEMP/plan.json" > "$RUNNER_TEMP/work.json"
           echo "matrix=$(jq -c '{include: .}' "$RUNNER_TEMP/work.json")" >> "$GITHUB_OUTPUT"
           echo "count=$(jq 'length' "$RUNNER_TEMP/work.json")" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           jq -r '"Recordings already ready: \(map(select(.ready)) | length)/\(length)"' "$RUNNER_TEMP/plan.json" >> "$GITHUB_STEP_SUMMARY"
 
   render:
@@ -59,6 +62,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ needs.plan.outputs.commit }}
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -127,6 +131,7 @@ jobs:
       - name: Verify and publish recordings
         env:
           GH_TOKEN: ${{ github.token }}
+          PLANNED_COMMIT: ${{ needs.plan.outputs.commit }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -137,7 +142,7 @@ jobs:
             npm run chapters -- check
             node scripts/chapters.mjs audiobook-plan > "$RUNNER_TEMP/ready.json"
             remaining=$(jq '[.[] | select(.ready | not)] | length' "$RUNNER_TEMP/ready.json")
-            if [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ] && [ "$remaining" -ne 0 ]; then
+            if [ "$(git rev-parse HEAD)" = "$PLANNED_COMMIT" ] && [ "$remaining" -ne 0 ]; then
               echo 'This revision still has recordings that failed validation.' >&2
               exit 1
             fi

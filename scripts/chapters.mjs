@@ -78,12 +78,14 @@ function importAudio(stage) {
   for (const { book, chapter, audioBase } of audioChapters()) {
     const incoming = resolve(stage, audioBase);
     if (!existsSync(incoming + '.json')) continue;
-    const recording = readAudioCandidate(incoming, chapterNarration(book, chapter));
+    const plan = chapterNarration(book, chapter);
+    const output = resolve(root, audioBase);
+    if (readAudioCandidate(output, plan)) continue;
+    const recording = readAudioCandidate(incoming, plan);
     if (!recording) {
       console.log('Skipped changed or invalid recording: ' + book + ' ' + chapter.id);
       continue;
     }
-    const output = resolve(root, audioBase);
     mkdirSync(resolve(output, '..'), { recursive: true });
     copyFileSync(incoming + '.mp3', output + '.mp3');
     copyFileSync(incoming + '.json', output + '.json');
