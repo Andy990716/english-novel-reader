@@ -53,7 +53,11 @@ Edit `dictionary/characters.js` for names, alternate spellings and profile detai
 
 ## Render an audiobook chapter
 
-Install `kokoro-onnx==0.6.1` in a Python 3.11–3.13 virtual environment and make FFmpeg with `libmp3lame` and `ffprobe` available. Download `kokoro-v1.0.int8.onnx` and `voices-v1.0.bin` from the [Kokoro ONNX v1.1 model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1) to `~/.local/share/novel-audiobook` or set `NOVEL_AUDIO_MODEL_DIR` to their directory. Narration uses the `af_heart` voice from [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M).
+The [Build chapter audiobooks workflow](.github/workflows/audiobooks.yml) runs when chapter prose or casting changes on `main`. It renders new or outdated chapters in parallel, checks each recording and its sentence timings against the latest chapter, then publishes the matching audio through GitHub Pages. The Actions tab also supports a manual run and retry.
+
+The [cast settings](scripts/audiobook-cast.json) assign Heart to the narrator, Michael to the male leads and Bella to the female leads. The generator looks for a named speaker or an established exchange. Ambiguous speech uses the narrator. For a specific chapter, add an exact paragraph, thought or quoted line under `lines`, using `book:chapter` and the Kokoro voice ID. Changes to the cast rebuild only the chapters whose audible assignments changed. These settings do not change the chapter prose.
+
+For a local build, install `kokoro-onnx==0.6.1` in a Python 3.11–3.13 virtual environment and make FFmpeg with `libmp3lame` and `ffprobe` available. Download `kokoro-v1.0.int8.onnx` and `voices-v1.0.bin` from the [Kokoro ONNX v1.1 model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1) to `~/.local/share/novel-audiobook` or set `NOVEL_AUDIO_MODEL_DIR` to their directory.
 
 ```sh
 # Add a new chapter from a draft and build its audiobook.
@@ -63,7 +67,7 @@ npm run audiobook -- future-girlfriend 7 --draft /tmp/chapter-7.md
 npm run audiobook -- future-girlfriend 3
 ```
 
-The command renders and verifies the mono 48 kbps MP3, updates the sentence timings and catalogs, and runs the chapter check. Commit the resulting chapter, audio files and generated pages through the existing GitHub Pages workflow. A matching recording is reused as-is. Use `--rebuild` after changing the voice model if the prose stays the same. When the prose changes, the first build fills a local cache of lossless sentence audio. Future builds reuse exact sentence matches with the same voice, models and engine, and rebuild all timings from the new chapter order. The cache defaults to `~/.cache/novel-audiobook` or the equivalent XDG cache directory. It does not belong in a commit. The catalog skips recordings that no longer match the prose until they are rebuilt.
+The command renders and verifies one mono 48 kbps MP3, updates the sentence timings and catalogs, and runs the chapter check. A matching recording is reused as-is. Use `--rebuild` after changing the model files. Future builds reuse exact text and voice matches from a lossless cache and recalculate the sentence timings. The cache defaults to `~/.cache/novel-audiobook` or the equivalent XDG cache directory. Keep the cache outside commits. The catalog skips recordings that no longer match the prose until they are rebuilt.
 
 The floating player follows the current sentence by default. Manual scrolling pauses automatic following for seven seconds after scrolling stops. Readers can return to the current sentence immediately or disable automatic following in the player’s options.
 

@@ -1,0 +1,598 @@
+{
+  "narrator": "af_heart",
+  "books": {
+    "future-girlfriend": {
+      "am_michael": [
+        "Song Yunshen",
+        "Yunshen",
+        "Shenshen"
+      ],
+      "af_bella": [
+        "Xia Yunuo",
+        "Yunuo",
+        "Xiao Nuo"
+      ],
+      "am_adam": [
+        "Xu Zhuoyue",
+        "Zhuoyue",
+        "Old Xu",
+        "Song Mingyuan",
+        "Mingyuan",
+        "Old Song"
+      ],
+      "af_sarah": [
+        "Ms. Jiang",
+        "Jiang Wenpei",
+        "Wenpei",
+        "Yan Zhenxia",
+        "Zhenxia"
+      ],
+      "af_nova": [
+        "Kang Ping",
+        "Sister Ping",
+        "Bai Feini",
+        "Feini",
+        "Xia Jinshu",
+        "Jinshu"
+      ],
+      "af_sky": [
+        "Xia Kening",
+        "Kening",
+        "Ningning"
+      ],
+      "am_fenrir": [
+        "Zhong Long",
+        "Fat Dragon"
+      ]
+    },
+    "fate": {
+      "am_michael": [
+        "Gothes Rolex",
+        "Gothes",
+        "Blazing Star Rolex",
+        "Blazing Star"
+      ],
+      "af_bella": [
+        "Seti North",
+        "Seti"
+      ],
+      "am_adam": [
+        "Neil North",
+        "Neil",
+        "King Isaac",
+        "Isaac",
+        "the king",
+        "the old king"
+      ],
+      "am_fenrir": [
+        "Grayson North",
+        "Grayson",
+        "Piamis Cord",
+        "Piamis",
+        "General Willie"
+      ],
+      "af_sarah": [
+        "Anda Rolex",
+        "Anda",
+        "Royalis"
+      ],
+      "af_nova": [
+        "Augulite North",
+        "Augulite"
+      ],
+      "af_aoede": [
+        "Melus",
+        "Annabelle Azure",
+        "Annabelle"
+      ],
+      "af_sky": [
+        "Isadora Bell",
+        "Isadora"
+      ]
+    },
+    "faceless-mask": {
+      "am_michael": [
+        "Chen Jiang"
+      ],
+      "af_bella": [
+        "Chen Zhixia",
+        "Zhixia",
+        "Xiaxia"
+      ],
+      "am_adam": [
+        "old yellow ox",
+        "the old yellow ox",
+        "the ox"
+      ]
+    }
+  },
+  "lines": {
+    "future-girlfriend:1": {
+      "[Pick C.]": "af_bella",
+      "[A, B and D don’t work in this sentence structure. You could just eliminate those three. Besides, can’t you tell the answer just by looking at it?]": "af_bella",
+      "[Oh... crispy chicken cutlet. I think that’s my big sister’s favorite. Meat dishes cost so much, though. I’ll just get vegetables.]": "af_bella"
+    },
+    "future-girlfriend:3": {
+      "[Could it be her? She’s been asking me calculus questions every day lately. I’ll get a good look next time she comes over.]": "am_michael",
+      "[Song Yunshen is pretty good-looking.]": "af_bella",
+      "Huh?": "am_michael",
+      "What the hell?": "am_michael",
+      "What just happened?": "am_michael",
+      "But why would she think something like that out of nowhere?": "am_michael",
+      "[Ms. Jiang’s legs are really fair. I wonder if Xia Yunuo’s are that fair, too. Her cheeks are so fair and soft-looking, so I bet they are.]": "am_michael",
+      "[Why is Song Yunshen such a creep?]": "af_bella"
+    },
+    "future-girlfriend:4": {
+      "[Why did he ask to borrow my English homework?]": "af_bella",
+      "[If only Xia Yunuo were my future girlfriend.]": "am_michael"
+    },
+    "fate:1": {
+      "“Why did I ever accept that invitation?”": "am_michael",
+      "“Damn you, Fate. Playing dirty, are we?”": "am_michael",
+      "“Act out a Fate Scenario? What does that mean?”": "am_michael",
+      "“Start the Fate Scenario!”": "am_michael"
+    },
+    "faceless-mask:2": {
+      "“Yes.”": "am_michael",
+      "“This is…”": "am_michael",
+      "“Isn’t this… the story of the Cowherd and the Weaver Girl?”": "am_michael",
+      "“So… I’m the Cowherd?”": "am_michael",
+      "“I’m not doing it.”": "am_michael",
+      "“I didn’t steal it.”": "am_michael",
+      "“You didn’t steal it?”": "am_adam",
+      "“Life may be hard, but a man has to draw the line somewhere. And when it comes to marriage, both people ought to want it.”": "am_michael",
+      "“All I have to do is steal that robe, and I get to marry a celestial maiden…”": "am_michael",
+      "“Tsk. A celestial maiden… Whatever else she’s like, she’s bound to be stunning, face and figure both…”": "am_michael",
+      "“She’s an immortal maiden, and a breathtaking one at that. How many men wouldn’t like her?”": "am_michael",
+      "“But I’m going to court her openly and let her choose to marry me of her own free will. I won’t get her by stealing from her or forcing her into it.”": "am_michael",
+      "“There’s something to be said for cowherds, too.”": "am_michael",
+      "“If she doesn’t fancy me, all that proves is she has no taste. She’ll have missed her chance with a once-in-a-lifetime catch like me.”": "am_michael",
+      "“Where’s that feather robe I told you to steal?”": "am_adam",
+      "“Do you know how rare a chance this is? They’re immortal maidens from a cultivation sect! Marry any one of them and you’ll never have to worry about a thing again!”": "am_adam",
+      "“What, you don’t want to marry her? Don’t you like her?”": "am_adam",
+      "“Are you a fool? She’s an immortal maiden of a cultivation sect, someone important! She’s met every kind of promising young man there is. Why would she give a cowherd like you a second look?”": "am_adam"
+    },
+    "faceless-mask:1": {
+      "“Spiritual energy is coming back? The stuff I read about in novels is real now?”": "am_michael",
+      "“Guardian?”": "am_michael",
+      "“Pfft… cough, cough!”": "am_michael",
+      "“A what?”": "am_michael",
+      "“What are you doing?”": "am_michael",
+      "“Wait… did that medicine of yours scramble your brain?”": "am_michael",
+      "“You think paying for the pavement is the problem here?”": "am_michael",
+      "“Enough fooling around, Xiaxia. Is your leg bothering you again? Or did you have a nightmare?”": "am_michael",
+      "“…Some Demon Lord. You’re more like a little Demon Pearl.”": "am_michael",
+      "“Money, money, money… Where am I going to get the money?”": "am_michael",
+      "“Awakened…”": "am_michael",
+      "“What a mess…”": "am_michael",
+      "“If only I could become one of these so-called Awakened… At least I’d be able to make money a lot faster.”": "am_michael",
+      "“Chen Jiang, now that spiritual energy has returned, there’s a secret I have to tell you.”": "af_bella",
+      "“My true identity? I was once a mighty Demon Lord who could send stars falling with a flick of my finger and overturn the cosmos with a sweep of my sleeve. Then I fell victim to a schemer and lost all my cultivation. I had no choice but to shed my mortal body and reincarnate in this world. Before I died, though, I made quite a few arrangements for my rebirth.": "af_bella",
+      "“And for this life, my past self chose you, very, very carefully, to be my…”": "af_bella",
+      "“No.”": "af_bella",
+      "“A child groom.”": "af_bella",
+      "“It’s true. Don’t believe me? I’ll prove it.”": "af_bella",
+      "“Spiritual energy’s back, isn’t it? I’m going to prove I really am a Demon Lord.”": "af_bella",
+      "“Just watch,”": "af_bella",
+      "“I’ll leap from the fourteenth floor, spread my invisible wings, and blitz the concrete all the way down at ground level!”": "af_bella",
+      "“Oh… maybe I did get a bit carried away.”": "af_bella",
+      "“The concrete downstairs is public property. If I break it, I’ll have to pay for the damage…”": "af_bella",
+      "“…Forget it. You wouldn’t get it.”": "af_bella",
+      "“As a mighty Demon Lord, I have an evil plan to destroy the world, and I really ought to get it ready. Go do whatever you need to do, Chen Jiang. Don’t mind me.”": "af_bella"
+    },
+    "fate:2": {
+      "“…And are you willing to accept that?”": "am_michael",
+      "“I understand why you’re worried, and I can see how much you’ve sacrificed for your father,”": "am_michael",
+      "“But you started with the wrong idea. How can you love anybody else if you can’t learn to love yourself?”": "am_michael",
+      "“You’ve spent years holding that anger down. Let it out.”": "am_michael",
+      "“Dragons are the mark of a sovereign!”": "am_michael",
+      "“It’s been a long time, my dear little sister.”": "af_nova"
+    },
+    "fate:3": {
+      "“Oh, why the puzzled look?”": "af_nova",
+      "“Is it because we hardly ever see each other? I write to you and send you photographs every month so my dear little sister won’t forget what I look like or what I’m like. Even if you don’t care for me, do you really have to erase every memory of me?”": "af_nova",
+      "“Tell me about your sister. What’s she like? How do you two get along?”": "am_michael"
+    },
+    "fate:4": {
+      "“The Primordial God…”": "am_michael",
+      "“According to the Hymn of the First God, the first god made a refuge where all living things could dwell in peace. Then he chased the Will of the Black Tide to the ends of the world. He sealed it away for tens of thousands of years, at the cost of falling into an eternal sleep.”": "af_nova",
+      "“To call me the Primordial God’s chosen is an insult to his greatness and dignity. Me? You could add up every kingdom in the world, and they still wouldn’t be worth a single hair on his head!”": "af_nova"
+    },
+    "fate:5": {
+      "“And if we take an innocent life out of prejudice, wouldn’t that disgrace the name of knight too?”": "am_adam",
+      "“Whatever the reason, whatever the circumstances, slaughter and destruction were never the lessons the Founding Knight meant to pass down to us.”": "am_adam",
+      "“If you’re determined to make Seti pay with her life for the dragon’s curse upon the Wintermarch, then let me die in her place.”": "am_adam",
+      "“Nobody likes you,”": "am_fenrir",
+      "“Nobody expects you to be the dawn of the Wintermarch. They’d all love to skin you alive, tear out your sinews and bones, drink their fill of your dragon blood, and burn what’s left of you—”": "am_fenrir",
+      "“You’re nothing but a disaster for the Wintermarch. And today, I, Piamis, will tear you out by the root!”": "am_fenrir"
+    },
+    "fate:6": {
+      "“That girl… She’s nothing like she used to be. Has she been holding it all in for too many years?”": "am_adam",
+      "“There’s no need to dress up what you got wrong. But if you insist on an explanation, here it is. You’re weak.”": "af_bella",
+      "“Do you understand now?”": "af_bella"
+    },
+    "fate:7": {
+      "“Uh… Oh. Oh!”": "af_bella",
+      "“What a lovely dream.”": "af_bella",
+      "“Dreams end, don’t they? Sooner or later you have to wake up.”": "af_bella",
+      "“And when I do, I’ll still be the wretch everybody in the Wintermarch hates. The girl with the Dragon’s Curse. The walking disaster who should’ve had the decency to die…”": "af_bella",
+      "“But it’s so unfair!”": "af_bella",
+      "“What if it wasn’t a dream?”": "af_bella"
+    },
+    "fate:8": {
+      "“The Winter Knight’s path, the Knightly Arts, Combat Instinct… Does that mean I get the character’s abilities just for playing out their scenario?”": "am_michael",
+      "“First, though, I’d better figure out how to avoid getting sacrificed. The most broken game mechanic in the world is worth precisely nothing if I never get to use it.”": "am_michael",
+      "“Comrades! Eyes this way, please. I’d like to say a few words!”": "am_michael",
+      "“Really? You’d better mean it!”": "am_michael",
+      "“I want to train you as my manservant more and more by the minute… Well, since death doesn’t scare you, there’s no point in keeping you here so you can learn by slow degrees what despair feels like. I’ll take you all to the altar this instant.”": "af_aoede",
+      "“I do hope you won’t lose your nerve and fall to your knees begging for mercy when the time comes. I might find that rather disappointing.”": "af_aoede"
+    },
+    "fate:9": {
+      "“You needy bitch! You’re dead!”": "am_michael",
+      "“Just messing with you!”": "am_michael",
+      "“Big Sis! What are you doing here?”": "am_michael",
+      "“Turn the gears of time, scorn the beauty of eternity, and sow the power of withering across the land!”": "af_aoede",
+      "“O great god who rules the primal force of decay, I, Melus, your most faithful servant, swear by my blood today to offer you the purest and fairest sacrifice in all the world…”": "af_aoede",
+      "“Everyone who laid a hand on Prince Gothes: kill them all! Not one left! Burn what remains!”": "af_sarah"
+    },
+    "fate:10": {
+      "“Well, about that…”": "af_sarah",
+      "“I actually put a tracking spell on you. If you’re in danger or I lose contact with you, I can sense it from my end. And if I can’t find you, I can activate the spell myself to pick up your trail.”": "af_sarah",
+      "“Don’t worry. It was all part of my plan.”": "af_sarah",
+      "“I thank Your Majesty for your boundless mercy!”": "am_michael",
+      "“By the way, have you ever heard of the Wintermarch?”": "am_michael"
+    },
+    "fate:11": {
+      "“Father… is there something wrong with the Wintermarch?”": "am_michael",
+      "“I do. Go and gather them… Oh, one other thing.”": "am_michael",
+      "“Put out an announcement for me. Prince Gothes is looking for a teacher who can train him in the knightly path. Applicants of any nationality or race are welcome.”": "am_michael",
+      "“Nothing’s wrong. It’s just something you shouldn’t know about yet.”": "am_adam",
+      "“They say it happened a long time ago. So long ago that the Primordial God hadn’t even appeared yet.”": "am_adam",
+      "“Chaos and black mist covered the land in those days. The sky wasn’t clear as a mirror the way it is now. It was a stifling gray.”": "am_adam",
+      "“As for this Wintermarch of yours, it was one of the five mightiest knightly territories that followed the Founding Knight. It also played a vital role in helping him cut off the dragon’s wings.”": "am_adam"
+    },
+    "fate:12": {
+      "“Should be about time.”": "am_michael"
+    },
+    "fate:13": {
+      "“You’re planning a cult sacrifice in Rolex, in my own backyard? You really don’t take me seriously. Right, you know the line. Come clean and I’ll go easy on you. Resist and I’ll come down hard. Tell me everything and you might live.”": "am_michael",
+      "“Say you surrender now. I might consider having a little fun with you. What do you say?”": "am_michael"
+    },
+    "fate:14": {
+      "“Oh, the poor thing. Being betrayed like that. What do you think, kitty?”": "am_michael",
+      "“Big Sis, it’s a long story…”": "am_michael",
+      "“But first, can you take care of these two cultists’ bodies for me? I’m still not skilled enough to get rid of them without leaving so much as a bone.”": "am_michael"
+    },
+    "fate:15": {
+      "“That’ll do it, Big Sis.”": "am_michael",
+      "“That’s true, but… no. Rolex won’t end here.”": "am_michael",
+      "“If we give up hope ourselves, who’s going to bring the dawn to this long, long night? I’m better off doing something than standing here wondering what to do.”": "am_michael",
+      "“Nope. Can’t read another word. I absolutely cannot read another word, I tell ya!”": "am_michael",
+      "“…You don’t make anything easy, do you?”": "am_michael",
+      "“Suits me just fine, though. When have I ever been content with the way things are? Start the scenario!”": "am_michael"
+    },
+    "fate:16": {
+      "“Yes. I’m ready!”": "af_bella",
+      "“I thought once you’d let out all that anger you’d bottled up for years, you’d go right back to your old self. I figured your big sister would have to knock some sense into you again… Looks like I worried for nothing.”": "af_nova",
+      "“Well? The Hunt or the Journey?”": "af_nova",
+      "“Seti is my daughter. I’m Neil North, and A brat like you has no business running his mouth about her!”": "am_adam",
+      "“She gave the finest performance in this year’s Knights’ Tournament. She carries the honor of the Winter Knights. Insult her and you insult the Wintermarch!”": "am_adam",
+      "“Grayson, I hope you simply lost your head this once. Don’t let me hear it a second time!”": "am_adam"
+    },
+    "fate:17": {
+      "“A Black Iron demon this close to the edge?”": "af_bella",
+      "“It should be fine. The Wintermarch sends knights to patrol and monitor Witherwind every year. There’s no way a Gold-rank demon could emerge here.”": "af_bella",
+      "“Why would a being like that stoop to helping me change my fate…?”": "af_bella",
+      "“From what I saw, that Black Iron demon barely cost you any supernatural power. You won’t get any stronger that way. Why waste time and energy on something that gets you nowhere when you could challenge a stronger opponent and show what you can really do?”": "af_bella",
+      "[Well… all right.]": "af_bella",
+      "“Blazing Star. You can call me Blazing Star Rolex.”": "am_michael"
+    },
+    "fate:18": {
+      "“When did I ever say I was a devil?”": "am_michael",
+      "“That’s normal.”": "am_michael",
+      "“Oh, right. You asked me something earlier. Now I’ve got a question for you. What year, month, and day is it on the World Calendar?”": "am_michael",
+      "“…I knew it.”": "am_michael"
+    },
+    "fate:19": {
+      "“For you? No. For me… it’s a huge deal.”": "af_bella",
+      "“I see… Do you have any way to get in touch with Dawnlight?”": "af_bella",
+      "“If I could get the knights to help us break out of this bind, it would save us a great deal of trouble.”": "af_bella",
+      "“Wait. I’m not imagining it…”": "af_bella",
+      "“So we’re entering the inner forest now. We’re on the verge of running into Bronze or even Silver demons, right?”": "af_bella"
+    },
+    "fate:20": {
+      "“Tch. You’ve got demons right in front of you and you’re still looking at me like you want me dead? The three of you are hopeless.”": "af_bella",
+      "“You three can go match wits with thin air.”": "af_bella"
+    },
+    "fate:21": {
+      "“Something’s wrong!”": "af_bella",
+      "“Not bad. That was pretty brave. Radiant Flame Style!”": "af_nova",
+      "“You’ve yet to awaken, and you still had the nerve to draw your sword against a demon a whole rank above you…”": "af_nova",
+      "“Seti, I have to say it. I see you in a whole new light!”": "af_nova"
+    },
+    "fate:22": {
+      "“Seti”": "af_bella",
+      "“Then you underestimate me. Even if Augulite hadn’t been there to back me up, I’d still have taken that beast on and killed it my own way. Having your sister here just saved me a lot of trouble.”": "af_bella",
+      "“If you want a place among the truly strong, you have to find out what it takes to grow stronger with your life on the line.”": "af_bella",
+      "“How can you expect to reap a harvest if you won’t put in the work?”": "af_bella",
+      "“Pfft… Ha ha ha ha ha!”": "af_nova",
+      "“Ha! You’re adorable, just like my little sister. What a shame, though.”": "af_nova",
+      "“You do remember the Wintermarch code well.”": "af_nova",
+      "“But knowing the code by heart won’t get you there. To become strong, you have to temper yourself.”": "af_nova"
+    },
+    "fate:23": {
+      "“Don’t rely too much on the weapons you carry. Once you’re strong enough, your own body becomes a weapon nothing can break. Nothing will ever feel as natural to use as a body you’ve tempered over and over.”": "af_nova",
+      "“Ha ha ha! Yes! That’s the look! The look of someone who’d do anything to get stronger!”": "af_nova",
+      "“My dear little sister, at last you’ve shown me there’s something different about you!”": "af_nova",
+      "“If those bonds hadn’t existed, our knightly ancestors could never have driven back the Demon Dragon ten thousand years ago. The Wintermarch would never have endured for ten thousand years. You and I wouldn’t even have been born!”": "af_bella"
+    },
+    "fate:24": {
+      "“What are you laughing at?”": "af_bella",
+      "“A blessing… Ha. Some blessing…”": "af_bella",
+      "“But did any of you ever ask me what I wanted?!”": "af_bella",
+      "“Ha ha ha, sorry. It’s just that what you said was so funny.”": "af_nova",
+      "“I never imagined you used to look up to me, let alone make it your goal to be like me. That just shows you have no idea what terrifying power you hold. How pitiful. How foolish!”": "af_nova",
+      "“You could violate the whole damn world with that power, and you don’t even know it. You lower yourself to follow in the footsteps of mortals like us…”": "af_nova"
+    },
+    "fate:25": {
+      "“You, the people of the Wintermarch, every last one of you. What gives you the right to force me into this role? To make me endure all of this? Is it really right just because you call it destiny?”": "af_bella",
+      "“If the price of this destiny is losing my mother, facing contempt day after day, and giving up the life that should’ve been mine, then I’d rather have no such destiny at all!”": "af_bella",
+      "“Still throwing a tantrum after all you’ve been blessed with, huh? Look at you, Miss Big Kid. You haven’t the slightest intention of taking on the duty that comes with it. What a waste of two divine swords.”": "af_nova",
+      "“Good!”": "af_nova",
+      "“I’ll give you what you want!”": "af_nova",
+      "“With this fire, there’s nothing I cannot cut!”": "af_nova"
+    },
+    "fate:26": {
+      "“Not bad, not bad! That poor little kid I remember is finally starting to look like someone strong. You’ve made your big sister very happy.”": "af_nova",
+      "“So I’m the opponent you have to beat before you take on the dragon? Heh. Interesting.”": "af_nova",
+      "“And if you fail?”": "af_nova",
+      "“This is only the first step. Remember this, Augulite. I’ll beat you for real. Then I’m going after that wretched Demon Dragon that killed Mother!”": "af_bella",
+      "“If I fail, I’ll die by my own blade!”": "af_bella",
+      "“Blazing Star, are you there?”": "af_bella",
+      "“Blazing Star, do you also think everything I’ve gained is a ‘blessing’?”": "af_bella"
+    },
+    "fate:27": {
+      "“…Yes. That’s right.”": "af_bella",
+      "“A curse is a curse, whatever power it gives me. It still killed my mother, left the people of the Wintermarch to endure tens of thousands of years of ice and snow, and passed down hatred from one generation to the next!”": "af_bella",
+      "“Blazing Star? Blazing Star, are you there?”": "af_bella",
+      "“Dawnlight!”": "af_bella",
+      "“Which knightly territory do you want to visit, then?”": "am_adam",
+      "“Dawnlight… Very well. You were bound to go there sooner or later.”": "am_adam"
+    },
+    "fate:28": {
+      "“My Fate Score went up. I thought it would go down… All right, I think I understand how it works now.”": "am_michael",
+      "“In other words, the more Seti’s fate changes by the end of the scenario, the less likely my Fate Score is to decline!”": "am_michael",
+      "“Thunderfire Forge… That’s got to have something to do with the Great Thunderbolt and the Eternal Flame.”": "am_michael",
+      "“Is that good news?”": "am_michael",
+      "“Let’s go see what she’s like!”": "am_michael"
+    },
+    "fate:29": {
+      "“It really is you, Gothe—Your Highness! Hehe, I thought my eyes were playing tricks on me.”": "af_sky",
+      "“What’s the harm? His Highness and I go way back. We don’t have to put on airs!”": "af_sky",
+      "“Gothes, can I call you Gothes like I did when we were little?”": "af_sky"
+    },
+    "fate:30": {
+      "“Sorry, Gothes. I got a little carried away just now. Are you hurt?”": "af_sky",
+      "“Let’s just lie down and rest a while, then. I can lie beside you, can’t I?”": "af_sky",
+      "“I’m fine. A little wind and frost, that’s all.”": "am_michael",
+      "“F-Father, what do you mean?”": "am_michael",
+      "“Gothes, you should know that the times keep advancing. History marches on. Nothing can last forever. Nothing can stay as it always was and still lead the world forward…”": "am_adam"
+    },
+    "fate:31": {
+      "“What exactly is a Fate Obelisk?”": "am_michael",
+      "“From the name, all I can guess is that it has something to do with fate. Whether it reveals the future or makes sense of the past… Well, I’ve never owned or even seen one before. I couldn’t tell you.”": "am_michael",
+      "“The Empire’s willing to step in? We’ve got this in the bag!”": "am_michael",
+      "“My boy, do you know what this is?”": "am_adam",
+      "“My boy, did you see it?”": "am_adam",
+      "“Fortunately, those arrogant people didn’t ignore us this time. They sent an envoy.”": "am_adam"
+    },
+    "future-girlfriend:7": {
+      "“There we go,”": "am_michael",
+      "“Where’s the bathroom? I’ll take a look at the water heater.”": "am_michael",
+      "“I don’t need anything from the fridge.”": "am_michael",
+      "“A glass of water is fine.”": "am_michael",
+      "“You’ve got quite a few people living here?”": "am_michael",
+      "“Yeah, it’s right next door. I’m a freshman,”": "am_michael",
+      "“Really?”": "am_michael",
+      "“Does she go to Ningjiang too?”": "am_michael",
+      "“Oh, I see.”": "am_michael",
+      "“I don’t need it just yet. You can leave it over there.”": "am_michael",
+      "[So she’s a freshman too. There might only be a few months between us.]": "am_michael",
+      "“Some grit was blocking the filter on the inlet pipe. That’s why the temperature kept going from hot to cold and the water flow was weak.”": "am_michael",
+      "“It should be fine now. Try it again tonight and let me know if it’s still giving you trouble.”": "am_michael",
+      "“Well, if that’s everything, I’ll get going.”": "am_michael",
+      "“You can call me Xiao Song,”": "am_michael",
+      "“Whatever it is, go ahead. Cats and dogs are a no, though.”": "am_michael",
+      "“What about it?”": "am_michael",
+      "“How long are we talking?”": "am_michael",
+      "[That’s nearly half a month late...]": "am_michael",
+      "[Giving them more time isn’t the same as cutting the rent. That should be okay, right?]": "am_michael",
+      "[Hmm... I can put the tenant and the rent out of my mind for now. I need to sit down and think about how to write back.]": "am_michael",
+      "“Sorry, I was in the bathroom.”": "af_sarah",
+      "“Come right in. You don’t have to take your shoes off.”": "af_sarah",
+      "“Of course, of course. Thanks for coming.”": "af_sarah",
+      "“Ningning, there’s still an unopened drink in the fridge, isn’t there? Go get it for our guest,”": "af_sarah",
+      "“Of course, of course.”": "af_sarah",
+      "“Ningning, go get him some water, then.”": "af_sarah",
+      "“Y-yes...”": "af_sarah",
+      "“There are four of us.”": "af_sarah",
+      "“Does your shirt say Ningjiang University? Do you go there?”": "af_sarah",
+      "“Oh, right. No wonder that shirt looked familiar.”": "af_sarah",
+      "“One of my kids goes there too.”": "af_sarah",
+      "“No, no.”": "af_sarah",
+      "“Ningning turned eighteen this year. She’s a freshman at Shulan College.”": "af_sarah",
+      "“Of course, of course. Just say the word if you get thirsty.”": "af_sarah",
+      "“Thank you, thank you. I really appreciate you coming over,”": "af_sarah",
+      "“Of course, of course. I’ll see you out.”": "af_sarah",
+      "“No, no, we’d never keep pets.”": "af_sarah",
+      "“Um, Xiao Song,”": "af_sarah",
+      "“I wanted to ask about this month’s rent...”": "af_sarah",
+      "“Could I have a few extra days to pay it?”": "af_sarah",
+      "“Next month... the twelfth of next month. Oh, actually, the eleventh will do!”": "af_sarah",
+      "“I know the landlord’s already done a lot for us,”": "af_sarah",
+      "“Around here, a fifty-square-meter apartment goes for twenty-two hundred to twenty-five hundred yuan a month.”": "af_sarah",
+      "“It was kind of him to bring ours down to two thousand a month in the first place. We’re all very grateful.”": "af_sarah",
+      "“This month’s different, honestly. I hurt my leg at work and I just can’t come up with the money this month.”": "af_sarah",
+      "“But I promise I won’t be behind again next month!”": "af_sarah",
+      "[Song Mingyuan: That family’s got it hard. Help them out if they run into trouble, but you can’t waive or reduce the rent. That’s a matter of principle. Don’t let anyone talk you into it.]": "am_adam",
+      "“I just mopped the floor...”": "af_sky",
+      "“Huh?”": "af_sky",
+      "“I was saving it for myself...”": "af_sky",
+      "“Okay.”": "af_sky"
+    },
+    "future-girlfriend:8": {
+      "[It matches! It really does!]": "am_michael",
+      "[When I go back to campus to study tomorrow evening, should I just check one class at a time?]": "am_michael",
+      "[Forget it. There’s no rush. I should figure out how to reply first.]": "am_michael",
+      "“What’s up?”": "am_michael",
+      "“Come in.”": "am_michael",
+      "“Yeah. Just got back a little while ago.”": "am_michael",
+      "“Yeah.”": "am_michael",
+      "“You only said I couldn’t lower the rent. You didn’t say I couldn’t give them more time.”": "am_michael",
+      "“You mean Auntie Yan was lying?”": "am_michael",
+      "“Okay.”": "am_michael",
+      "“Oh, Dad?”": "am_michael",
+      "“Didn’t you say last night you’d get an English teacher to tutor me over the summer?”": "am_michael",
+      "“No, no, let’s get one. I really do need help with English.”": "am_michael",
+      "“I just don’t think a teacher is right for me.”": "am_michael",
+      "“With one-on-one lessons, sitting right in front of a teacher would make me so nervous I wouldn’t get much out of it.”": "am_michael",
+      "“So...”": "am_michael",
+      "“Ahem... How about we find a student who’s good at English and have them come here to tutor me?”": "am_michael",
+      "“I haven’t decided that yet.”": "am_michael",
+      "“Uh...”": "am_michael",
+      "[Having Dad watch while I’m trying to get to know my future girlfriend would be pretty awkward, wouldn’t it?]": "am_michael",
+      "[If Dad wants to watch, let him.]": "am_michael",
+      "“But I haven’t got that kind of money. You really will have to pay for the lessons.”": "am_michael",
+      "“Who is this?”": "am_michael",
+      "“Wow, Old Song! Always so generous!”": "am_michael",
+      "“Huh?”": "am_michael",
+      "“Why so many conditions?”": "am_michael",
+      "“O-okay...”": "am_michael",
+      "“Shenshen?”": "am_adam",
+      "“I’ll come in and tell you.”": "am_adam",
+      "“You went over to the rental today?”": "am_adam",
+      "“And you gave them more time to pay?”": "am_adam",
+      "“That’s fine.”": "am_adam",
+      "“You’re the landlord now. It’s your call. Just remember that some tenants will be honest and others won’t. You’ll have to learn to distinguish between them.”": "am_adam",
+      "“That’s not what I meant.”": "am_adam",
+      "“We own more than one apartment. You’ll meet plenty of other tenants later on.”": "am_adam",
+      "“What is it?”": "am_adam",
+      "“Mm.”": "am_adam",
+      "“Get at least a hundred on the English exam and I won’t hire anyone, all right?”": "am_adam",
+      "“Just tell me what you’re after.”": "am_adam",
+      "“A guy or a girl?”": "am_adam",
+      "“I’m open to tutoring if you’re serious. I’ll need to check who you get, though.”": "am_adam",
+      "“Your lessons have to be somewhere the security camera can see. I’ll keep an eye on you.”": "am_adam",
+      "“You’ve got it all worked out, haven’t you?”": "am_adam",
+      "“Add them.”": "am_adam",
+      "“Someone at Shuiting Residences, near Yintai City,”": "am_adam",
+      "“We have a hundred-and-twenty-square-meter apartment there. The rent is thirty-six hundred yuan a month. That ought to cover the lessons.”": "am_adam",
+      "“Who are you calling Old Song, you little brat? I’m your father,”": "am_adam",
+      "“Let’s get one thing straight. Whoever you pick has to be in the top fifty at your university in English. Otherwise, I’m not agreeing to it.”": "am_adam",
+      "“If they don’t make the cut, I’ll hire an English teacher myself.”": "am_adam",
+      "“Got that?”": "am_adam",
+      "“I’m hardly asking for much.”": "am_adam",
+      "“If they can’t make the top fifty in English alone, what are they going to teach you?”": "am_adam"
+    },
+    "future-girlfriend:9": {
+      "[Hello,]": "am_michael",
+      "[It’s very mature and considerate of you to want to ease the financial strain on your family.]": "am_michael",
+      "[From your mom’s perspective, though, you’re still in college. She probably wants you to focus on your studies and have some time to enjoy campus life. She doesn’t want you to have to work as hard as she does to make ends meet, especially so soon.]": "am_michael",
+      "[Neither you nor your mom is in the wrong. You’re both kind, admirable people.]": "am_michael",
+      "[If you’re looking for a way to make it work for both of you, maybe start by thinking about what kind of part-time job to take.]": "am_michael",
+      "[What about tutoring, for instance, if your grades are good enough?]": "am_michael",
+      "[It’s respectable work, and you could keep up with your own studies at the same time. Your mom might be a little more comfortable with that.]": "am_michael",
+      "[If you do talk it over with her, I’d love to hear back from you.]": "am_michael",
+      "[I wish you and your family all the best. I hope things get better for you all.]": "am_michael",
+      "[—Song Yunshen, First-Year Class Five]": "am_michael",
+      "“Three thousand yuan a month for a part-time job...”": "am_michael",
+      "“I can probably afford that.”": "am_michael",
+      "[That Old Song. He’ll pinch every penny he can, even if it means working an angle on his own son.]": "am_michael",
+      "[Saturday, June 21, 2025]": "am_michael",
+      "[I asked to borrow Xia Yunuo’s English homework today. Too bad she turned out not to be the one.]": "am_michael",
+      "[The good news is that I picked up a letter from the English Club’s letter box. If only Ms. Jiang knew who wrote it. All I can do now is leave my reply on the bookcase in the club room and wait.]": "am_michael",
+      "[I wonder if I’ll get a reply.]": "am_michael",
+      "[Oh, and Xia Yunuo said I was handsome today. Oh, come on. You’re making me blush.]": "am_michael",
+      "“Hmm?”": "af_bella",
+      "“Huh?”": "af_bella",
+      "“No. Why are you asking me that all of a sudden?”": "af_bella",
+      "“It was just a calculus problem.”": "af_bella",
+      "“You’re being weird. How do you go from me asking someone a question to me liking him?”": "af_bella",
+      "“He’s really good at calculus.”": "af_bella",
+      "“Finals are coming up. I want to bring my grade up a bit more. I can’t let mine be that much lower than yours, can I?”": "af_bella",
+      "[What if Mom misunderstands and thinks I have some kind of mental illness? She’ll insist on taking me to the hospital, and we’ll spend a fortune for nothing.]": "af_bella",
+      "“Sis, why do you look so strange?”": "af_bella",
+      "“Do you have a crush on someone?”": "af_nova",
+      "“Oh...”": "af_nova",
+      "“I happened to pass your classroom on my way somewhere a couple of days ago. I saw you asking a guy about a problem.”": "af_nova",
+      "“It just surprised me, that’s all.”": "af_nova",
+      "“You said you didn’t have many friends in your class, Xiao Nuo. I didn’t expect you to go up to a classmate and ask him about calculus.”": "af_nova",
+      "[So what the diary said was true?]": "af_nova",
+      "[And the diary entry he wrote that night somehow appeared in my diary... How is that even possible?]": "af_nova",
+      "[A letter from the English Club... I put one in the letter box today. He couldn’t have picked up mine, could he?]": "af_nova",
+      "[And Xiao Nuo... she told a guy to his face that he was handsome?! Xiao Nuo, of all people? No way. No way...]": "af_nova",
+      "“N-nothing...”": "af_nova"
+    },
+    "future-girlfriend:10": {
+      "“I’ll take the mugs,”": "am_michael",
+      "“We only met yesterday. Think of these as a little gift to mark the occasion.”": "am_michael",
+      "“That’s the Shulan emblem, right?”": "am_michael",
+      "“Small world. I took a class over there last semester.”": "am_michael",
+      "“Yeah.”": "am_michael",
+      "“Do you know Ms. Ruan Zheng? Ningjiang and Shulan offer an elective together. I took her class last semester.”": "am_michael",
+      "“Oh? You know her?”": "am_michael",
+      "“What a coincidence.”": "am_michael",
+      "“Well, now you really have to take these. Go on, take them.”": "am_michael",
+      "“Ms. Ruan used to teach me, but she’s also my aunt. She married my mom’s brother.”": "am_michael",
+      "“Back then, my uncle only managed to win her over because I gave him an assist.”": "am_michael",
+      "“Oh. Sure.”": "am_michael",
+      "“No need. It was a gift.”": "am_michael",
+      "“Want to add each other on WeChat?”": "am_michael",
+      "“You’re my aunt’s student, and your family rents from me. If you ever need anything, just let me know.”": "am_michael",
+      "“So, what’d you need a mug for?”": "am_michael",
+      "“I’ll get going, then?”": "am_michael",
+      "“Fat Dragon, I’ve got an assignment for you.”": "am_michael",
+      "“I have a list of women here,”": "am_michael",
+      "“You know everybody. Do me a favor and tell me which ones are pretty.”": "am_michael",
+      "“Deal.”": "am_michael",
+      "“Here.”": "am_michael",
+      "“What do you mean?”": "am_michael",
+      "“...You’ve got the wrong idea. Just pick out the prettiest ones, okay?”": "am_michael",
+      "[I’m not looking for a girlfriend.]": "am_michael",
+      "[I’m looking for my future girlfriend.]": "am_michael",
+      "[Hmm... Why does that sound like pretty much the same thing?]": "am_michael",
+      "“Who do you mean?”": "am_michael",
+      "“Excuse me?”": "af_sky",
+      "“Um... the sign says these are buy one, get one free, right?”": "af_sky",
+      "“What if I only buy one? Could you sell it to me for two yuan fifty?”": "af_sky",
+      "“But...”": "af_sky",
+      "“I never said I was going to buy them...”": "af_sky",
+      "“You’ve had a class at our college?”": "af_sky",
+      "“Ms. Ruan?”": "af_sky",
+      "“She’s teaching my class this semester...”": "af_sky",
+      "“Wait, really?”": "af_sky",
+      "“I only need one. You can have the extra.”": "af_sky",
+      "“I’ll transfer you two yuan fifty, too,”": "af_sky",
+      "“No.”": "af_sky",
+      "“I’m not keeping mine unless you take the money.”": "af_sky",
+      "“Oh. Uh, sure.”": "af_sky",
+      "“Whose fault do you think that is?”": "af_sky",
+      "[Didn’t the owner say these were couple’s mugs? I wonder if he heard the owner. This is so awkward!]": "af_sky",
+      "[Well... saving money matters more, anyway.]": "af_sky",
+      "“Oh... bye.”": "af_sky",
+      "“What’s up, Bro Shen?”": "am_fenrir",
+      "“One dinner. Sound fair?”": "am_fenrir",
+      "“Okay.”": "am_fenrir",
+      "“Let’s see the list.”": "am_fenrir",
+      "“Any requirements?”": "am_fenrir",
+      "“What’s your type, Bro Shen?”": "am_fenrir",
+      "“You’re looking for a girlfriend, aren’t you?”": "am_fenrir",
+      "“Why else would you want me to find out who’s pretty?”": "am_fenrir",
+      "“All right.”": "am_fenrir",
+      "“Wait. Do you want the prettiest few, or the single prettiest one?”": "am_fenrir",
+      "“If you want a few names, that’ll take a bit of work. But if you want the single prettiest one, the answer’s right in front of you.”": "am_fenrir",
+      "“This one.”": "am_fenrir",
+      "“Xia Jinshu. Second-Year Class Four!”": "am_fenrir"
+    }
+  }
+}

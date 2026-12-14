@@ -14,10 +14,9 @@ import zlib
 ROOT = Path(__file__).resolve().parents[1]
 CHAPTERS = ['node', str(ROOT / 'scripts/chapters.mjs')]
 SAMPLE_RATE = 24000
-VOICE = 'af_heart'
 LANGUAGE = 'en-us'
 BIT_RATE = 48000
-CACHE_VERSION = 1
+CACHE_VERSION = 2
 
 
 def file_hash(path):
@@ -29,6 +28,7 @@ def current_recording(recording, timings, source):
     try:
         data = json.loads(timings.read_text(encoding='utf-8'))
         return (isinstance(data, dict) and data.get('source') == source['source']
+                and data.get('cast') == source['cast']
                 and isinstance(data.get('cues'), list) and len(data['cues']) == len(source['sentences'])
                 and data.get('audio') == file_hash(recording)[:12])
     except (FileNotFoundError, ValueError):
@@ -39,7 +39,7 @@ class SentenceCache:
     def __init__(self, args):
         # Only reuse PCM produced by the same models and speech engine settings.
         signature = json.dumps([
-            CACHE_VERSION, SAMPLE_RATE, VOICE, LANGUAGE,
+            CACHE_VERSION, SAMPLE_RATE, LANGUAGE,
             file_hash(args.model), file_hash(args.voices),
             *[version(name) for name in ('kokoro-onnx', 'onnxruntime', 'phonemizer', 'espeakng-loader', 'numpy')],
         ])
@@ -47,13 +47,15 @@ class SentenceCache:
         self.directory.mkdir(parents=True, exist_ok=True)
         self.model = args.model
         self.voices = args.voices
+        self.threads = args.threads
         self.narrator = None
         self.reused = 0
         self.generated = 0
 
-    def get(self, line):
-        text = line['text']
-        path = self.directory / (hashlib.sha256(text.encode('utf-8')).hexdigest() + '.pcm.z')
+    def get(self, piece, paragraph):
+        text, voice = piece['text'], piece['voice']
+        digest = hashlib.sha256((voice + '\0' + text).encode('utf-8')).hexdigest()
+        path = self.directory / (digest + '.pcm.z')
         try:
             pcm = zlib.decompress(path.read_bytes())
         except (FileNotFoundError, zlib.error):
@@ -69,13 +71,24 @@ class SentenceCache:
             import onnxruntime as ort
 
             settings = ort.SessionOptions()
-            settings.intra_op_num_threads = 2
+            settings.intra_op_num_threads = self.threads
+            settings.log_severity_level = 3
             session = ort.InferenceSession(str(self.model), settings, providers=['CPUExecutionProvider'])
             self.narrator = Kokoro.from_session(session, str(self.voices))
 
-        samples, rate = self.narrator.create(text, voice=VOICE, lang=LANGUAGE)
+        samples, rate = self.narrator.create(text, voice=voice, lang=LANGUAGE)
         if rate != SAMPLE_RATE or not samples.size or not np.all(np.isfinite(samples)) or not np.any(samples):
-            raise ValueError(f"No usable narration for paragraph {line['paragraph'] + 1}.")
+            raise ValueError(f'No usable narration for paragraph {paragraph + 1}.')
+        samples = np.array(samples, dtype=np.float32, copy=True)
+        active = samples[np.abs(samples) > 0.012]
+        if active.size:
+            speech_level = np.sqrt(np.mean(active ** 2))
+            samples *= min(10 ** (5 / 20), 0.85 / np.max(np.abs(samples)), 0.12 / speech_level)
+        fade_length = min(round(SAMPLE_RATE * 0.006), samples.size // 2)
+        if fade_length:
+            fade = np.linspace(0, 1, fade_length, dtype=np.float32)
+            samples[:fade_length] *= fade
+            samples[-fade_length:] *= fade[::-1]
         pcm = (np.clip(samples, -1, 1) * 32767).astype('<i2').tobytes()
         with tempfile.NamedTemporaryFile(dir=self.directory, delete=False) as stream:
             temporary = Path(stream.name)
@@ -101,7 +114,18 @@ def verify_encoding(recording, expected_duration):
         raise ValueError('The encoded MP3 does not match the narration format or duration.')
 
 
-def encode(source, recording, timings, cache):
+def previous_positions(timings, source):
+    try:
+        old = json.loads(timings.read_text(encoding='utf-8'))
+        if old['source'] == source['source']:
+            previous = {old['audio']: [[cue[0], cue[1]] for cue in old['cues']], **old.get('previous', {})}
+            return dict(list(previous.items())[:3])
+    except (FileNotFoundError, KeyError, ValueError, TypeError):
+        pass
+    return {}
+
+
+def encode(source, recording, timings, cache, previous):
     cues = []
     offset = 0
     with subprocess.Popen([
@@ -109,21 +133,30 @@ def encode(source, recording, timings, cache):
         '-ac', '1', '-i', 'pipe:0', '-c:a', 'libmp3lame', '-b:a', str(BIT_RATE), str(recording),
     ], stdin=subprocess.PIPE) as encoder:
         for line in source['sentences']:
-            pcm = cache.get(line)
             cues.append([round(offset / SAMPLE_RATE, 3), line['paragraph'], line['start'], line['end']])
+            for i, piece in enumerate(line['pieces']):
+                if i:
+                    transition = round(0.08 * SAMPLE_RATE)
+                    encoder.stdin.write(bytes(transition * 2))
+                    offset += transition
+                pcm = cache.get(piece, line['paragraph'])
+                encoder.stdin.write(pcm)
+                offset += len(pcm) // 2
             silence = round(line['pause'] * SAMPLE_RATE)
-            encoder.stdin.write(pcm)
             encoder.stdin.write(bytes(silence * 2))
-            offset += len(pcm) // 2 + silence
+            offset += silence
         encoder.stdin.close()
         if encoder.wait() != 0:
             raise RuntimeError('FFmpeg could not encode the recording.')
 
     duration = offset / SAMPLE_RATE
     verify_encoding(recording, duration)
-    timings.write_text(json.dumps({
-        'source': source['source'], 'audio': file_hash(recording)[:12], 'cues': cues,
-    }, separators=(',', ':')) + '\n', encoding='utf-8')
+    audio = file_hash(recording)[:12]
+    data = {'source': source['source'], 'cast': source['cast'], 'audio': audio, 'cues': cues}
+    previous.pop(audio, None)
+    if previous:
+        data['previous'] = previous
+    timings.write_text(json.dumps(data, separators=(',', ':')) + '\n', encoding='utf-8')
     return duration
 
 
@@ -135,7 +168,8 @@ def build(args):
     if not source['sentences']:
         raise ValueError('This chapter has no prose to narrate.')
 
-    directory = (ROOT if args.book == 'faceless-mask' else ROOT / args.book) / 'audio'
+    book_dir = Path() if args.book == 'faceless-mask' else Path(args.book)
+    directory = ROOT / book_dir / 'audio'
     name = f'chapter-{args.chapter:03d}'
     recording = directory / f'{name}.mp3'
     timings = directory / f'{name}.json'
@@ -144,19 +178,21 @@ def build(args):
         print(f'{name}: narration is up to date.', flush=True)
     else:
         cache = SentenceCache(args)
-        directory.mkdir(exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=directory, prefix='.render-') as folder:
+        output = args.stage / book_dir / 'audio' if args.stage else directory
+        output.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=output, prefix='.render-') as folder:
             staged_recording = Path(folder) / recording.name
             staged_timings = Path(folder) / timings.name
-            duration = encode(source, staged_recording, staged_timings, cache)
-            if json.loads(subprocess.check_output(narration))['source'] != source['source']:
-                raise ValueError('The prose changed during rendering. Run the command again to use the updated text.')
-            staged_recording.replace(recording)
-            staged_timings.replace(timings)
-        print(f'{name}: {cache.generated} sentences generated, {cache.reused} reused, {duration:.1f} seconds.', flush=True)
+            duration = encode(source, staged_recording, staged_timings, cache, previous_positions(timings, source))
+            if json.loads(subprocess.check_output(narration))['cast'] != source['cast']:
+                raise ValueError('The prose or cast changed during rendering. Run the command again.')
+            staged_recording.replace(output / recording.name)
+            staged_timings.replace(output / timings.name)
+        print(f'{args.book} {name}: {cache.generated} clips generated, {cache.reused} reused, {duration:.1f} seconds.', flush=True)
 
-    subprocess.run([*CHAPTERS, 'add', *target, *draft] if draft else CHAPTERS, check=True)
-    subprocess.run([*CHAPTERS, 'check'], check=True)
+    if not args.stage:
+        subprocess.run([*CHAPTERS, 'add', *target, *draft] if draft else CHAPTERS, check=True)
+        subprocess.run([*CHAPTERS, 'check'], check=True)
 
 
 if __name__ == '__main__':
@@ -168,10 +204,15 @@ if __name__ == '__main__':
     parser.add_argument('chapter', type=int)
     parser.add_argument('--draft', type=Path, help='add a chapter from this Markdown draft after rendering')
     parser.add_argument('--rebuild', action='store_true', help='rebuild even when the current recording matches the prose')
+    parser.add_argument('--stage', type=Path, help='write generated files to a separate build directory')
+    parser.add_argument('--threads', type=int, default=2, help='CPU threads used by the speech engine')
     parser.add_argument('--model', type=Path, default=model_dir / 'kokoro-v1.0.int8.onnx')
     parser.add_argument('--voices', type=Path, default=model_dir / 'voices-v1.0.bin')
     parser.add_argument('--cache-dir', type=Path, default=cache_dir)
     try:
-        build(parser.parse_args())
+        args = parser.parse_args()
+        if args.threads < 1 or (args.stage and args.draft):
+            parser.error('Use a positive thread count and use either --stage or --draft.')
+        build(args)
     except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
         parser.exit(1, f'{error}\n')

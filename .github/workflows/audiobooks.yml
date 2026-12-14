@@ -1,0 +1,152 @@
+name: Build chapter audiobooks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'chapters/chapter-*.js'
+      - 'fate/chapters/chapter-*.js'
+      - 'future-girlfriend/chapters/chapter-*.js'
+      - 'scripts/audiobook-cast.*'
+      - 'scripts/audiobook-cast.test.mjs'
+      - 'scripts/chapters.mjs'
+      - 'scripts/render-audiobook.py'
+      - '.github/workflows/audiobooks.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-audiobooks-main
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      count: ${{ steps.plan.outputs.count }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - id: plan
+        run: |
+          node --test scripts/audiobook-cast.test.mjs
+          node scripts/chapters.mjs audiobook-plan > "$RUNNER_TEMP/plan.json"
+          jq -c '[.[] | select(.ready | not) | {book, id, cast}]' "$RUNNER_TEMP/plan.json" > "$RUNNER_TEMP/work.json"
+          echo "matrix=$(jq -c '{include: .}' "$RUNNER_TEMP/work.json")" >> "$GITHUB_OUTPUT"
+          echo "count=$(jq 'length' "$RUNNER_TEMP/work.json")" >> "$GITHUB_OUTPUT"
+          jq -r '"Recordings already ready: \(map(select(.ready)) | length)/\(length)"' "$RUNNER_TEMP/plan.json" >> "$GITHUB_STEP_SUMMARY"
+
+  render:
+    name: Render ${{ matrix.book }} ${{ matrix.id }}
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      BOOK: ${{ matrix.book }}
+      CHAPTER: ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.local/share/novel-audiobook
+          key: kokoro-onnx-v1.0-int8-ae315a79
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/novel-audiobook
+          key: audiobook-pcm-v2-${{ matrix.book }}-${{ matrix.id }}-${{ matrix.cast }}
+          restore-keys: |
+            audiobook-pcm-v2-${{ matrix.book }}-${{ matrix.id }}-
+      - name: Prepare the free speech engine
+        run: |
+          python -m pip install kokoro-onnx==0.6.1
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          mkdir -p "$HOME/.local/share/novel-audiobook"
+          cd "$HOME/.local/share/novel-audiobook"
+          release=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1
+          for asset in kokoro-v1.0.int8.onnx voices-v1.0.bin; do
+            if [ ! -f "$asset" ]; then
+              curl --fail --location --retry 4 --silent --show-error "$release/$asset" --output "$asset"
+            fi
+          done
+          sha256sum --check <<'SHAS'
+          ae315a79b623f244700e4afb9246c46a26066782e049ba174bf3ba433970ee9c  kokoro-v1.0.int8.onnx
+          bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  voices-v1.0.bin
+          SHAS
+      - name: Build and validate audio and sentence timings
+        run: python scripts/render-audiobook.py "$BOOK" "$CHAPTER" --threads 3 --stage "$RUNNER_TEMP/audiobook"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-${{ matrix.book }}-${{ matrix.id }}
+          path: ${{ runner.temp }}/audiobook/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: [plan, render]
+    if: ${{ !cancelled() && needs.render.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: audio-*
+          path: ${{ runner.temp }}/audiobooks
+          merge-multiple: true
+      - name: Verify and publish recordings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin main
+            git checkout --force --detach FETCH_HEAD
+            node scripts/chapters.mjs import-audio "$RUNNER_TEMP/audiobooks"
+            npm run chapters -- check
+            node scripts/chapters.mjs audiobook-plan > "$RUNNER_TEMP/ready.json"
+            remaining=$(jq '[.[] | select(.ready | not)] | length' "$RUNNER_TEMP/ready.json")
+            if [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ] && [ "$remaining" -ne 0 ]; then
+              echo 'This revision still has recordings that failed validation.' >&2
+              exit 1
+            fi
+            jq -r '"Validated recordings: \(map(select(.ready)) | length)/\(length)"' "$RUNNER_TEMP/ready.json" >> "$GITHUB_STEP_SUMMARY"
+            git add --all
+            if git diff --cached --quiet; then break; fi
+            git commit -m 'Publish synchronized audiobook chapters'
+            if git push origin HEAD:main; then break; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+          done
+          # Pages branch builds are not automatically triggered by GITHUB_TOKEN commits.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq '{status, url}'

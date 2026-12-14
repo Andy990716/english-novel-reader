@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { chapterNarration, narrationVersion } from './audiobook-cast.mjs';
+
+const book = 'future-girlfriend';
+const makeChapter = (...paragraphs) => ({ id: 99, parts: [{ paragraphs, title: 'Scene' }] });
+const voices = sentences => sentences.flatMap(sentence => sentence.pieces.map(piece => piece.voice));
+
+test('uses the named actor for dialogue and keeps the narration in the same sentence cue', () => {
+  const paragraph = '“All right,” Yunuo said.';
+  const plan = chapterNarration(book, makeChapter(paragraph));
+  assert.deepEqual(voices(plan.sentences), ['af_bella', 'af_heart']);
+  assert.equal(plan.sentences[0].start, 0);
+  assert.equal(plan.sentences[0].end, paragraph.length);
+  assert.deepEqual(plan.sentences[0].pieces.map(piece => piece.text), ['All right,', 'Yunuo said.']);
+});
+
+test('assigns adjacent tags and leaves an unsupported exchange with the narrator', () => {
+  const plan = chapterNarration(book, makeChapter(
+    'Yunshen asked, “Can you hear me?”',
+    '“Yes.”',
+    '“How strange.”',
+    '“It happens sometimes,” Yunuo answered.',
+    'The book fell to the floor.',
+    '“Does anyone have a pen?”',
+  ));
+  assert.deepEqual(voices(plan.sentences.filter(s => s.paragraph === 0)), ['af_heart', 'am_michael']);
+  assert.deepEqual(voices(plan.sentences.filter(s => s.paragraph === 1)), ['af_bella']);
+  assert.deepEqual(voices(plan.sentences.filter(s => s.paragraph === 2)), ['am_michael']);
+  assert.deepEqual(voices(plan.sentences.filter(s => s.paragraph === 5)), ['af_heart']);
+});
+
+test('chapter three keeps the selected voices and vocabulary edits keep its narration revision', () => {
+  const chapter = { id: 3, parts: [{ paragraphs: ['[Song Yunshen is pretty good-looking.]', 'Huh?'] }] };
+  const plan = chapterNarration(book, chapter);
+  assert.deepEqual(voices(plan.sentences), ['af_bella', 'am_michael']);
+  chapter.parts[0].vocab = ['good-looking (adj.) 好看的'];
+  assert.equal(narrationVersion(chapter), plan.source);
+  assert.equal(chapterNarration(book, chapter).cast, plan.cast);
+  chapter.parts[0].paragraphs[0] += ' She looked away.';
+  assert.notEqual(narrationVersion(chapter), plan.source);
+});
