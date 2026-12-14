@@ -162,9 +162,12 @@ window.NOVEL_CATALOG = [
     "titleZh": "「夏」至",
     "image": "images/chapter-011.webp",
     "audio": {
-      "src": "audio/chapter-011.mp3?v=7e42c9dd8917",
-      "cues": "audio/chapter-011.json?v=e05a4e11671c",
-      "source": "84bb1149c765"
+      "src": "audio/chapter-011.mp3?v=cac2921b2537",
+      "cues": "audio/chapter-011.json?v=f4f46d0e7a27",
+      "source": "84bb1149c765",
+      "previous": [
+        "7e42c9dd8917"
+      ]
     }
   }
 ];
