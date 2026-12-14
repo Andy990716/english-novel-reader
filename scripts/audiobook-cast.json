@@ -583,25 +583,25 @@
       "“Got that?”": "am_adam",
       "“I’m hardly asking for much.”": "am_adam",
       "“If they can’t make the top fifty in English alone, what are they going to teach you?”": "am_adam",
-      "[Dear teacher]": "af_aoede",
-      "[I have something that troubles me these days]": "af_aoede",
-      "[Dear Teacher,]": "af_aoede",
-      "[Something’s been troubling me lately.]": "af_aoede",
-      "[My family doesn’t have much money, so I try to save wherever I can.]": "af_aoede",
-      "[Mom works very hard. She juggles two jobs and doesn’t come home until late at night.]": "af_aoede",
-      "[I told her I wanted to find a part-time job over the summer, but she wouldn’t let me.]": "af_aoede",
-      "[I don’t know what to do. Should I respect her wishes and give up on getting a job? Or should I find one behind her back and help ease the financial strain on my family?]": "af_aoede",
-      "[Summer break is almost here. I wonder if I’ll find a part-time job that suits me. I wish I could take a little more pressure off Mom.]": "af_aoede",
-      "[August 5, 2025]": "af_aoede",
-      "[I finally got my first paycheck.]": "af_aoede",
-      "[Three thousand yuan in all.]": "af_aoede",
-      "[I was happy and anxious at the same time. As soon as I got home, I gave it all to Mom.]": "af_aoede",
-      "[I’d been working at a bubble tea shop without telling Mom. Every day I told her I was going to the library to study.]": "af_aoede",
-      "[But I want to spend the three thousand yuan on Mom and my younger sister and the others. There’s no way I can keep it a secret anymore.]": "af_aoede",
-      "[Mom didn’t get angry or tell me off. She just held me and cried for a long time.]": "af_aoede",
-      "[I said we could go out for a nice meal. Mom said no. She wanted to put all three thousand yuan away for me.]": "af_aoede",
-      "[I want to change something, but it feels like I haven’t changed anything at all.]": "af_aoede",
-      "[I want to grow up faster.]": "af_aoede"
+      "[Dear teacher]": "af_heart",
+      "[I have something that troubles me these days]": "af_heart",
+      "[Dear Teacher,]": "af_heart",
+      "[Something’s been troubling me lately.]": "af_heart",
+      "[My family doesn’t have much money, so I try to save wherever I can.]": "af_heart",
+      "[Mom works very hard. She juggles two jobs and doesn’t come home until late at night.]": "af_heart",
+      "[I told her I wanted to find a part-time job over the summer, but she wouldn’t let me.]": "af_heart",
+      "[I don’t know what to do. Should I respect her wishes and give up on getting a job? Or should I find one behind her back and help ease the financial strain on my family?]": "af_heart",
+      "[Summer break is almost here. I wonder if I’ll find a part-time job that suits me. I wish I could take a little more pressure off Mom.]": "af_heart",
+      "[August 5, 2025]": "af_heart",
+      "[I finally got my first paycheck.]": "af_heart",
+      "[Three thousand yuan in all.]": "af_heart",
+      "[I was happy and anxious at the same time. As soon as I got home, I gave it all to Mom.]": "af_heart",
+      "[I’d been working at a bubble tea shop without telling Mom. Every day I told her I was going to the library to study.]": "af_heart",
+      "[But I want to spend the three thousand yuan on Mom and my younger sister and the others. There’s no way I can keep it a secret anymore.]": "af_heart",
+      "[Mom didn’t get angry or tell me off. She just held me and cried for a long time.]": "af_heart",
+      "[I said we could go out for a nice meal. Mom said no. She wanted to put all three thousand yuan away for me.]": "af_heart",
+      "[I want to change something, but it feels like I haven’t changed anything at all.]": "af_heart",
+      "[I want to grow up faster.]": "af_heart"
     },
     "future-girlfriend:9": {
       "[Hello,]": "am_michael",
@@ -712,7 +712,9 @@
         "“Read the sign. It’s a special promotion for a pair of couple’s mugs.”": "am_onyx"
       },
       "“If you buy just one, who am I going to sell the other one to?”": "am_onyx",
-      "“No deal. Either buy them together or pick a different mug. See those over there? Four yuan each.”": "am_onyx"
+      "“No deal. Either buy them together or pick a different mug. See those over there? Four yuan each.”": "am_onyx",
+      "[Lost in Deep Clouds: Song Yunshen.]": "am_michael",
+      "[No Lemons for Me: Xia Kening.]": "af_sky"
     },
     "future-girlfriend:5": {
       "“I told you, I didn’t bribe anyone.” Yunshen rolled his eyes. “Are you getting hooked on losing or something?”": {
@@ -762,7 +764,8 @@
       },
       "“All right. See you.” Zhuoyue grabbed his backpack, waved goodbye, and raced off to the basketball court.": {
         "“All right. See you.”": "am_adam"
-      }
+      },
+      "“Here. A little gift from your old man.”": "am_michael"
     },
     "future-girlfriend:6": {
       "“Ms. Jiang?” Yunshen was equally surprised. “What are you doing here?”": {
