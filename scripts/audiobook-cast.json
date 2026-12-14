@@ -861,6 +861,117 @@
         "“Mm-hm.”": "af_sky",
         "“Mom! He’s here!”": "af_sky"
       }
+    },
+    "future-girlfriend:11": {
+      "“Xia Jinshu...” Yunshen leaned over to look at the name, and his expression turned a little strange.": {
+        "“Xia Jinshu...”": "am_michael"
+      },
+      "[What’s with me lately? Why do I keep running into pretty women named Xia?]": "am_michael",
+      "“You know her?” Yunshen asked.": {
+        "“You know her?”": "am_michael"
+      },
+      "“Tell me more.”": "am_michael",
+      "“What do you mean?”": "am_michael",
+      "“I told you, I’m not looking for a girlfriend.” Yunshen could practically feel the cartoon lines of exasperation dropping across his forehead. “Anything else you can tell me?”": {
+        "“I told you, I’m not looking for a girlfriend.”": "am_michael",
+        "“Anything else you can tell me?”": "am_michael"
+      },
+      "“Nope.” Yunshen shook his head again. “Anything else?”": {
+        "“Nope.”": "am_michael",
+        "“Anything else?”": "am_michael"
+      },
+      "“Two dinners.” Yunshen rolled his eyes. “Come on, spit it out.”": {
+        "“Two dinners.”": "am_michael",
+        "“Come on, spit it out.”": "am_michael"
+      },
+      "“Just how many women have you got information on?”": "am_michael",
+      "“Did I just see Xia Yunuo’s name in there?”": "am_michael",
+      "“Send me Xia Yunuo’s too.”": "am_michael",
+      "“Three dinners.”": "am_michael",
+      "“Where do you get all this stuff, anyway?” Yunshen asked.": {
+        "“Where do you get all this stuff, anyway?”": "am_michael"
+      },
+      "“Then how come you’ve got information on Xia Jinshu too?”": "am_michael",
+      "Yunshen paused. “...Hard pass.”": {
+        "“...Hard pass.”": "am_michael"
+      },
+      "“Not for now.” Yunshen took back the spreadsheet and turned around. He decided he’d go over to the Second-Year Class Four classroom.": {
+        "“Not for now.”": "am_michael"
+      },
+      "[Where’d she go? Could she be out sick?]": "am_michael",
+      "“Which problem?” Yunshen was used to it by now.": {
+        "“Which problem?”": "am_michael"
+      },
+      "[Am I really just that charming?]": "am_michael",
+      "[Or maybe Xia Yunuo really does love to learn.]": "am_michael",
+      "“This one’s not hard. Just draw a line here to split the region you’re integrating over.” Yunshen looked over the problem and began explaining. “See? Doesn’t it make sense right away now? The trick with problems like this is figuring out where that line goes in the first place. Think about it...”": {
+        "“This one’s not hard. Just draw a line here to split the region you’re integrating over.”": "am_michael",
+        "“See? Doesn’t it make sense right away now? The trick with problems like this is figuring out where that line goes in the first place. Think about it...”": "am_michael"
+      },
+      "“No.” Yunshen suppressed the smile tugging at the corners of his mouth and went on explaining the problem.": {
+        "“No.”": "am_michael"
+      },
+      "[Oh, come on. I know I’m handsome, Xia Yunuo, but you can’t keep staring at my face. Could you at least listen? Otherwise, what am I doing all this explaining for?]": "am_michael",
+      "“Of course I know her.” Zhong Long bobbed his head. “She definitely doesn’t know me, though.”": {
+        "“Of course I know her.”": "am_fenrir",
+        "“She definitely doesn’t know me, though.”": "am_fenrir"
+      },
+      "“If it’s Xia Jinshu you’re after, Bro Shen, I’d give up now.” Instead of giving him the details, Zhong Long tried to talk him out of it.": {
+        "“If it’s Xia Jinshu you’re after, Bro Shen, I’d give up now.”": "am_fenrir"
+      },
+      "“She’s completely focused on her studies. I hear her family is pretty strict, and she’s already turned down plenty of guys who confessed their feelings to her.” Zhong Long gave him a solemn look. “You two never even cross paths. I don’t see it happening.”": {
+        "“She’s completely focused on her studies. I hear her family is pretty strict, and she’s already turned down plenty of guys who confessed their feelings to her.”": "am_fenrir",
+        "“You two never even cross paths. I don’t see it happening.”": "am_fenrir"
+      },
+      "Seeing how determined he was, Zhong Long let it go. “Jinshu does really well academically. She’s almost always in the top ten among the sophomores overall. Sometimes she’s top three. She came first in the midterms a couple of months back.”": {
+        "“Jinshu does really well academically. She’s almost always in the top ten among the sophomores overall. Sometimes she’s top three. She came first in the midterms a couple of months back.”": "am_fenrir"
+      },
+      "“She even spoke at the college’s flag-raising ceremony and shared some of her study tips. You don’t remember?”": "am_fenrir",
+      "“I’ve got something more detailed.” Zhong Long grinned and rubbed his fingertips together.": {
+        "“I’ve got something more detailed.”": "am_fenrir"
+      },
+      "“You got it!” Zhong Long pulled out his phone, scrolled for a moment, then lowered his voice. “I’ll give you the basics. I’ll send you the whole thing separately in a minute.”": {
+        "“You got it!”": "am_fenrir",
+        "“I’ll give you the basics. I’ll send you the whole thing separately in a minute.”": "am_fenrir"
+      },
+      "“Xia Jinshu, twenty years old, class president of Second-Year Class Four and a student council officer.”": "am_fenrir",
+      "“Birthday, July twentieth. Cancer. Gentle, thoughtful, has her principles. Currently single.”": "am_fenrir",
+      "“Likes vegetables, isn’t keen on meat. No snack preferences on record yet.”": "am_fenrir",
+      "“There are a few other bits and pieces here. I won’t read it all out. I’ll send it over on QQ, and you can look for yourself.”": "am_fenrir",
+      "“Hey, hey! It’s not that many. Really.” Zhong Long quickly took back his phone and gave a sheepish grin. “A guy’s gotta earn his dinner.”": {
+        "“Hey, hey! It’s not that many. Really.”": "am_fenrir",
+        "“A guy’s gotta earn his dinner.”": "am_fenrir"
+      },
+      "“Ahem... You interested in Xia Yunuo too, Bro Shen?” Zhong Long waggled his eyebrows. “She’s been coming to you with calculus questions a lot lately. Isn’t she a better bet than Xia Jinshu?”": {
+        "“Ahem... You interested in Xia Yunuo too, Bro Shen?”": "am_fenrir",
+        "“She’s been coming to you with calculus questions a lot lately. Isn’t she a better bet than Xia Jinshu?”": "am_fenrir"
+      },
+      "“Uh... well...”": "am_fenrir",
+      "“Done!”": "am_fenrir",
+      "“Information is money these days,” Zhong Long said. “Xia Yunuo’s easily one of the most popular women in our year.”": {
+        "“Information is money these days,”": "am_fenrir",
+        "“Xia Yunuo’s easily one of the most popular women in our year.”": "am_fenrir"
+      },
+      "“Plenty of guys in other classes want to know more about her.”": "am_fenrir",
+      "“But they feel awkward asking her or the other women in our class directly. So who are they going to ask? Guys like us.”": "am_fenrir",
+      "“I’m expanding the business, aren’t I?” Zhong Long grinned. “I also take breakfast orders, copy out homework for people, save seats in the study room, and pick up food deliveries. Interested, Bro Shen?”": {
+        "“I’m expanding the business, aren’t I?”": "am_fenrir",
+        "“I also take breakfast orders, copy out homework for people, save seats in the study room, and pick up food deliveries. Interested, Bro Shen?”": "am_fenrir"
+      },
+      "“Well, you know where to find me.” Zhong Long handed him the list. “You don’t need me to look up any more of these names, right?”": {
+        "“Well, you know where to find me.”": "am_fenrir",
+        "“You don’t need me to look up any more of these names, right?”": "am_fenrir"
+      },
+      "“Um...”": "af_bella",
+      "“Thanks.” Yunuo thanked him without a change in expression, slipped into his seat, and held out her notebook for Yunshen to see.": {
+        "“Thanks.”": "af_bella"
+      },
+      "[He’s so good-looking. How can he be this full of himself?]": "af_bella",
+      "“I-is something wrong?”": "af_bella",
+      "[He’s so good-looking.]": "af_bella",
+      "“Sit, sit. I’m going to the bathroom.” Xu Zhuoyue saw Xia Yunuo approaching with her calculus notebook. He sprang out of his chair at once, grinning.": {
+        "“Sit, sit. I’m going to the bathroom.”": "am_adam"
+      }
     }
   }
 }
