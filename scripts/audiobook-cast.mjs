@@ -45,7 +45,7 @@ function findQuotes(text, patterns, overrides, context) {
       quote.voice = overrides[quotedText];
       continue;
     }
-    const left = text.slice(quotes[i - 1]?.end ?? 0, quote.start).trimStart();
+    const left = text.slice(quotes[i - 1]?.end ?? 0, quote.start);
     const right = text.slice(quote.end, quotes[i + 1]?.start ?? text.length);
     const nearbyName = Array.from(left.matchAll(patterns.subject)).at(-1)?.[1];
     const focusVoice = patterns.voice(nearbyName) ?? context.voice;

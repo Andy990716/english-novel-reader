@@ -42,15 +42,16 @@ test('chapter three keeps the selected voices and vocabulary edits keep its narr
   assert.notEqual(narrationVersion(chapter), plan.source);
 });
 
-test('chapter one opens with alternating voices and chapter three keeps Yunshen’s question', () => {
+test('named dialogue exchanges in chapters four and nine keep both speakers', () => {
   const readChapter = id => {
     const raw = readFileSync(new URL(`../future-girlfriend/chapters/chapter-00${id}.js`, import.meta.url), 'utf8');
     return JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
   };
-  const first = chapterNarration(book, readChapter(1));
-  assert.deepEqual(voices(first.sentences.slice(0, 6)), ['am_michael', 'am_adam', 'am_michael', 'am_adam', 'am_michael', 'am_adam']);
-  const third = chapterNarration(book, readChapter(3));
-  assert(third.sentences.some(s => s.pieces.some(p => p.voice === 'am_michael' && p.text === 'Little Yue, can I ask you something?')));
+  const [fourth, ninth] = [4, 9].map(id => chapterNarration(book, readChapter(id)).sentences.flatMap(s => s.pieces));
+  assert(fourth.some(p => p.voice === 'am_michael' && p.text === 'What are you getting at?'));
+  assert(fourth.some(p => p.voice === 'am_adam' && p.text === 'Finally figured it out, have you?'));
+  assert(ninth.some(p => p.voice === 'af_nova' && p.text === 'Xiao Nuo?'));
+  assert(ninth.some(p => p.voice === 'af_bella' && p.text === 'Why are you asking me that all of a sudden?'));
 });
 
 test('named messages keep their written label and assign the message to its author', () => {
