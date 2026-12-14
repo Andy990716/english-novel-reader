@@ -67,13 +67,13 @@ window.NOVEL_CATALOG = [
     "titleZh": "神秘女孩的筆跡",
     "image": "images/chapter-005.webp",
     "audio": {
-      "src": "audio/chapter-005.mp3?v=5b24b2b1aa1b",
-      "cues": "audio/chapter-005.json?v=dd51b13b590a",
+      "src": "audio/chapter-005.mp3?v=8ed8a6f529eb",
+      "cues": "audio/chapter-005.json?v=e478f4817de0",
       "source": "510e1feca961",
       "previous": [
+        "5b24b2b1aa1b",
         "8cbd5d106894",
-        "8cee04129e29",
-        "832982996080"
+        "8cee04129e29"
       ]
     }
   },
@@ -118,13 +118,13 @@ window.NOVEL_CATALOG = [
     "titleZh": "我想快點長大",
     "image": "images/chapter-008.webp",
     "audio": {
-      "src": "audio/chapter-008.mp3?v=69ab09b80dc8",
-      "cues": "audio/chapter-008.json?v=29a6fb07cf5b",
+      "src": "audio/chapter-008.mp3?v=d8d2a1cf87bb",
+      "cues": "audio/chapter-008.json?v=946b7e1d910d",
       "source": "897bbdd01805",
       "previous": [
+        "69ab09b80dc8",
         "00089192e4d0",
-        "12f6bdd3bc5d",
-        "68986ac0bc3a"
+        "12f6bdd3bc5d"
       ]
     }
   },
@@ -152,13 +152,13 @@ window.NOVEL_CATALOG = [
     "titleZh": "情侶杯",
     "image": "images/chapter-010.webp",
     "audio": {
-      "src": "audio/chapter-010.mp3?v=dbbdf65f91bc",
-      "cues": "audio/chapter-010.json?v=b13bdd28de08",
+      "src": "audio/chapter-010.mp3?v=60b960207442",
+      "cues": "audio/chapter-010.json?v=979b4664a8dd",
       "source": "9057218d3ca7",
       "previous": [
+        "dbbdf65f91bc",
         "b9c30fba208e",
-        "617c0f242dbe",
-        "c371e0385c6d"
+        "617c0f242dbe"
       ]
     }
   },
