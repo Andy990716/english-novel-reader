@@ -53,7 +53,7 @@ Edit `dictionary/characters.js` for names, alternate spellings and profile detai
 
 ## Render an audiobook chapter
 
-The [Build chapter audiobooks workflow](.github/workflows/audiobooks.yml) runs when chapter prose or casting changes on `main`. It renders new or outdated chapters in parallel, checks each recording and its sentence timings against the latest chapter, then publishes the matching audio through GitHub Pages. The Actions tab also supports a manual run and retry.
+The workflow automatically builds audiobooks for *Are You My Future Girlfriend, Too?* when its chapter prose or casting changes on `main`. It renders new or outdated chapters in parallel, checks each recording and its sentence timings against the latest chapter, then publishes the matching audio through GitHub Pages. The Actions tab also supports a manual run and retry. [Build chapter audiobooks workflow](.github/workflows/audiobooks.yml)
 
 The [cast settings](scripts/audiobook-cast.json) assign Heart to the narrator, Michael to the male leads and Bella to the female leads. The generator looks for a named speaker or an established exchange. Ambiguous speech uses the narrator. For a specific chapter, add an exact paragraph, thought or quoted line under `lines`, using `book:chapter` and the Kokoro voice ID. Changes to the cast rebuild only the chapters whose audible assignments changed. These settings do not change the chapter prose.
 

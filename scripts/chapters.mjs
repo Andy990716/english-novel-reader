@@ -6,6 +6,7 @@ import { chapterNarration, narrationVersion } from './audiobook-cast.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const books = { 'faceless-mask': root, fate: resolve(root, 'fate'), 'future-girlfriend': resolve(root, 'future-girlfriend') };
+const automaticAudiobook = 'future-girlfriend';
 const chapterScript = 'window.NovelReader.registerChapter';
 const checksum = text => createHash('sha256').update(text).digest('hex').slice(0, 12);
 const chapterName = id => 'chapter-' + String(id).padStart(3, '0');
@@ -48,20 +49,19 @@ function readAudioCandidate(path, plan) {
   }
 }
 
-function* audioChapters() {
-  for (const [book, directory] of Object.entries(books)) {
-    const chapterDir = resolve(directory, 'chapters');
-    for (const file of readdirSync(chapterDir).filter(name => /^chapter-\d+\.js$/.test(name))) {
-      const id = Number(file.match(/\d+/)[0]);
-      const chapter = readChapter(readFileSync(resolve(chapterDir, file), 'utf8'), id, relative(root, resolve(chapterDir, file)));
-      yield { book, chapter, audioBase: relative(root, resolve(directory, 'audio', chapterName(id))) };
-    }
+function* audioChapters(book) {
+  const directory = books[book];
+  const chapterDir = resolve(directory, 'chapters');
+  for (const file of readdirSync(chapterDir).filter(name => /^chapter-\d+\.js$/.test(name))) {
+    const id = Number(file.match(/\d+/)[0]);
+    const chapter = readChapter(readFileSync(resolve(chapterDir, file), 'utf8'), id, relative(root, resolve(chapterDir, file)));
+    yield { chapter, audioBase: relative(root, resolve(directory, 'audio', chapterName(id))) };
   }
 }
 
-function audioPlan() {
+function audioPlan(book) {
   const chapters = [];
-  for (const { book, chapter, audioBase } of audioChapters()) {
+  for (const { chapter, audioBase } of audioChapters(book)) {
     const plan = chapterNarration(book, chapter);
     if (!plan.sentences.length) continue;
     const voices = {};
@@ -74,8 +74,8 @@ function audioPlan() {
   return chapters;
 }
 
-function importAudio(stage) {
-  for (const { book, chapter, audioBase } of audioChapters()) {
+function importAudio(stage, book) {
+  for (const { chapter, audioBase } of audioChapters(book)) {
     const incoming = resolve(stage, audioBase);
     if (!existsSync(incoming + '.json')) continue;
     const plan = chapterNarration(book, chapter);
@@ -253,12 +253,12 @@ function run(args) {
   const [command = 'sync', book, number, draft] = args;
   const id = Number(number);
   const validTarget = Object.hasOwn(books, book) && /^[1-9]\d*$/.test(number) && Number.isSafeInteger(id);
-  if (command === 'audiobook-plan' && args.length === 1) {
-    console.log(JSON.stringify(audioPlan()));
+  if (command === 'audiobook-plan' && (args.length === 1 || (args.length === 2 && Object.hasOwn(books, book)))) {
+    console.log(JSON.stringify(audioPlan(book ?? automaticAudiobook)));
     return;
   }
-  if (command === 'import-audio' && args.length === 2) {
-    importAudio(resolve(book));
+  if (command === 'import-audio' && (args.length === 2 || (args.length === 3 && Object.hasOwn(books, number)))) {
+    importAudio(resolve(book), number ?? automaticAudiobook);
     run(['sync']);
     return;
   }
@@ -274,7 +274,7 @@ function run(args) {
   if (command === 'add' && args.length === 4 && validTarget) {
     addition = prepareAddition(book, id, draft);
   } else if (!['sync', 'check'].includes(command) || args.length > 1) {
-    throw new Error('Usage: npm run chapters -- [sync | check | audiobook-plan | import-audio <directory> | narration <book> <chapter-number> [draft.md] | add <book> <chapter-number> <draft.md>]');
+    throw new Error('Usage: npm run chapters -- [sync | check | audiobook-plan [book] | import-audio <directory> [book] | narration <book> <chapter-number> [draft.md] | add <book> <chapter-number> <draft.md>]');
   }
 
   const shelf = resolve(root, 'index.html');
