@@ -76,5 +76,12 @@ window.NOVEL_CATALOG = [
     "file": "chapters/chapter-009.js?v=32f98b5ffa5f",
     "titleZh": "夏瑾舒的懷疑",
     "image": "images/chapter-009.webp"
+  },
+  {
+    "id": 10,
+    "title": "The Couple’s Mugs",
+    "file": "chapters/chapter-010.js?v=ea849351dc18",
+    "titleZh": "情侶杯",
+    "image": "images/chapter-010.webp"
   }
 ];
