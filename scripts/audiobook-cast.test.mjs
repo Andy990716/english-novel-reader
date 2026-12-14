@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { chapterNarration, narrationVersion } from './audiobook-cast.mjs';
 
@@ -39,4 +40,23 @@ test('chapter three keeps the selected voices and vocabulary edits keep its narr
   assert.equal(chapterNarration(book, chapter).cast, plan.cast);
   chapter.parts[0].paragraphs[0] += ' She looked away.';
   assert.notEqual(narrationVersion(chapter), plan.source);
+});
+
+test('chapter one opens with alternating voices and chapter three keeps Yunshen’s question', () => {
+  const readChapter = id => {
+    const raw = readFileSync(new URL(`../future-girlfriend/chapters/chapter-00${id}.js`, import.meta.url), 'utf8');
+    return JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
+  };
+  const first = chapterNarration(book, readChapter(1));
+  assert.deepEqual(voices(first.sentences.slice(0, 6)), ['am_michael', 'am_adam', 'am_michael', 'am_adam', 'am_michael', 'am_adam']);
+  const third = chapterNarration(book, readChapter(3));
+  assert(third.sentences.some(s => s.pieces.some(p => p.voice === 'am_michael' && p.text === 'Little Yue, can I ask you something?')));
+});
+
+test('named messages keep their written label and assign the message to its author', () => {
+  const plan = chapterNarration(book, makeChapter('[Song Yunshen: Go ahead.]'));
+  assert.deepEqual(plan.sentences[0].pieces, [
+    { text: 'Song Yunshen:', voice: 'af_heart' },
+    { text: 'Go ahead.', voice: 'am_michael' },
+  ]);
 });

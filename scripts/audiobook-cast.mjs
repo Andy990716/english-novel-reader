@@ -26,18 +26,26 @@ function speakerPatterns(book) {
 }
 
 function findQuotes(text, patterns, overrides, context) {
-  if (Object.hasOwn(overrides, text)) return [{ start: 0, end: text.length, voice: overrides[text] }];
+  const override = Object.hasOwn(overrides, text) ? overrides[text] : undefined;
+  if (typeof override === 'string') return [{ start: 0, end: text.length, voice: override }];
+  const message = text.match(/^\[([^:\]]+):\s+/u);
+  const messageVoice = message && patterns.voice(message[1]);
+  if (messageVoice) return [{ start: message[0].length, end: text.length, voice: messageVoice }];
   const quotes = Array.from(text.matchAll(/“([^”]+)”|"([^"\n]+)"/gu))
     .filter(match => !patterns.voice(match[1] ?? match[2]))
     .map(match => ({ start: match.index, end: match.index + match[0].length }));
   for (let i = 0; i < quotes.length; i++) {
     const quote = quotes[i];
     const quotedText = text.slice(quote.start, quote.end);
+    if (override && Object.hasOwn(override, quotedText)) {
+      quote.voice = override[quotedText];
+      continue;
+    }
     if (Object.hasOwn(overrides, quotedText)) {
       quote.voice = overrides[quotedText];
       continue;
     }
-    const left = text.slice(quotes[i - 1]?.end ?? 0, quote.start);
+    const left = text.slice(quotes[i - 1]?.end ?? 0, quote.start).trimStart();
     const right = text.slice(quote.end, quotes[i + 1]?.start ?? text.length);
     const nearbyName = Array.from(left.matchAll(patterns.subject)).at(-1)?.[1];
     const focusVoice = patterns.voice(nearbyName) ?? context.voice;
