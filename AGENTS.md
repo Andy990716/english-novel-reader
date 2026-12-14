@@ -21,3 +21,11 @@ When translating a new Fate chapter, generate one wide chapter illustration from
 Make the characters fill most of the frame. Use close or medium shots, clear Japanese anime linework, and restrained cel shading. Keep scenery simple and use only the props and effects needed to read the scene at phone size. Avoid dense embroidery, ornate armor, busy backgrounds, and showers of particles.
 
 Save the selected illustration as `fate/images/chapter-NNN.webp` with the chapter number padded to at least three digits. Check the image against the source, run `npm run chapters` to register it, and verify that it loads on the chapter page after deployment.
+
+## Speaker handoff for Future Girlfriend audiobooks
+
+Work identifies speakers from the Chinese source while translating or reviewing an English chapter. Codex's existing multi-voice Kokoro renderer consumes that handoff from `scripts/audiobook-cast.json`. Do not alter the reader-facing prose, quotation style, or line breaks merely to carry labels, and do not add character names to material that should be read aloud unchanged.
+
+1. Pull the latest `main` and read the README audiobook section and `scripts/audiobook-cast.mjs`. Match each known speaker or viewpoint to the existing role-to-voice mapping in `books["future-girlfriend"]`; retain the same voice for that person across chapters.
+2. After the English text is final, record exact English spans in `lines["future-girlfriend:<chapter>"]`. Use the full paragraph as a key for a standalone dialogue, thought or diary entry with one voice. For a paragraph mixing narration and dialogue or the same quotation with different speakers in different paragraphs, key by the exact paragraph and supply an object mapping the exact quoted spans, including quotation marks, to voice IDs. Leave narration to Heart and do not guess ambiguous speech. Preserve spoilers: do not name an unidentified voice in the UI, and review that voice selection does not reveal a deliberately hidden identity.
+3. Inspect the ordered voice pieces via `npm run chapters -- narration future-girlfriend <chapter>` and run `npm run chapters -- check`. Commit the casting with the matching chapter. Use the existing **Build chapter audiobooks** workflow (or the README local command when needed) for synchronized MP3s, then verify the published audio and sentence timings.
