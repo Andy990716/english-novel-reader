@@ -50,10 +50,11 @@ window.NOVEL_CATALOG = [
     "titleZh": "未來女友",
     "image": "images/chapter-004.webp",
     "audio": {
-      "src": "audio/chapter-004.mp3?v=7eee412cfc62",
-      "cues": "audio/chapter-004.json?v=c4a6e592f46c",
+      "src": "audio/chapter-004.mp3?v=0ffbc693d0aa",
+      "cues": "audio/chapter-004.json?v=c422e9dd9a01",
       "source": "d694dd8ba163",
       "previous": [
+        "7eee412cfc62",
         "64df3caa8c9c"
       ]
     }
@@ -65,10 +66,11 @@ window.NOVEL_CATALOG = [
     "titleZh": "神秘女孩的筆跡",
     "image": "images/chapter-005.webp",
     "audio": {
-      "src": "audio/chapter-005.mp3?v=8cee04129e29",
-      "cues": "audio/chapter-005.json?v=c4a9c6d11877",
+      "src": "audio/chapter-005.mp3?v=8cbd5d106894",
+      "cues": "audio/chapter-005.json?v=5d80d8f1a87e",
       "source": "510e1feca961",
       "previous": [
+        "8cee04129e29",
         "832982996080"
       ]
     }
@@ -80,10 +82,11 @@ window.NOVEL_CATALOG = [
     "titleZh": "顏珍霞的女兒",
     "image": "images/chapter-006.webp",
     "audio": {
-      "src": "audio/chapter-006.mp3?v=7b485dec732f",
-      "cues": "audio/chapter-006.json?v=56bdba19d9eb",
+      "src": "audio/chapter-006.mp3?v=b0c17024fb77",
+      "cues": "audio/chapter-006.json?v=878f161f8366",
       "source": "2e71431e0ca3",
       "previous": [
+        "7b485dec732f",
         "ccea0fd490da"
       ]
     }
@@ -95,10 +98,11 @@ window.NOVEL_CATALOG = [
     "titleZh": "檸檸的水杯",
     "image": "images/chapter-007.webp",
     "audio": {
-      "src": "audio/chapter-007.mp3?v=661b24abffdf",
-      "cues": "audio/chapter-007.json?v=98e234b382a6",
+      "src": "audio/chapter-007.mp3?v=5c8a9259141b",
+      "cues": "audio/chapter-007.json?v=38d394fe8d6b",
       "source": "67a096b9a2ae",
       "previous": [
+        "661b24abffdf",
         "ef8338c7ec67"
       ]
     }
@@ -110,10 +114,11 @@ window.NOVEL_CATALOG = [
     "titleZh": "我想快點長大",
     "image": "images/chapter-008.webp",
     "audio": {
-      "src": "audio/chapter-008.mp3?v=12f6bdd3bc5d",
-      "cues": "audio/chapter-008.json?v=31eb4f04abce",
+      "src": "audio/chapter-008.mp3?v=00089192e4d0",
+      "cues": "audio/chapter-008.json?v=f9d7bf0aebc1",
       "source": "897bbdd01805",
       "previous": [
+        "12f6bdd3bc5d",
         "68986ac0bc3a"
       ]
     }
@@ -125,10 +130,11 @@ window.NOVEL_CATALOG = [
     "titleZh": "夏瑾舒的懷疑",
     "image": "images/chapter-009.webp",
     "audio": {
-      "src": "audio/chapter-009.mp3?v=eb90ccfa59a5",
-      "cues": "audio/chapter-009.json?v=3192a943cb53",
+      "src": "audio/chapter-009.mp3?v=b9bb48d66718",
+      "cues": "audio/chapter-009.json?v=d3229399b243",
       "source": "02f9d3cc04f1",
       "previous": [
+        "eb90ccfa59a5",
         "3f64fe9fe10d"
       ]
     }
@@ -140,10 +146,11 @@ window.NOVEL_CATALOG = [
     "titleZh": "情侶杯",
     "image": "images/chapter-010.webp",
     "audio": {
-      "src": "audio/chapter-010.mp3?v=617c0f242dbe",
-      "cues": "audio/chapter-010.json?v=5f29960a9c76",
+      "src": "audio/chapter-010.mp3?v=b9c30fba208e",
+      "cues": "audio/chapter-010.json?v=a66b11578126",
       "source": "9057218d3ca7",
       "previous": [
+        "617c0f242dbe",
         "c371e0385c6d"
       ]
     }
