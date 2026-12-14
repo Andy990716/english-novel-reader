@@ -56,7 +56,10 @@
     if (!chapter.audio) return;
     try {
       const position = JSON.parse(read(positionPrefix + chapter.id));
-      if (position?.revision === recordingRevision(chapter) && Number.isFinite(position.seconds) && position.seconds > 0) return position;
+      const revision = position?.revision;
+      const sameProse = chapter.audio.source && position?.source === chapter.audio.source && Number.isInteger(position.paragraph);
+      if (Number.isFinite(position?.seconds) && position.seconds > 0 &&
+          (revision === recordingRevision(chapter) || chapter.audio.previous?.includes(revision) || sameProse)) return position;
     } catch (_) {}
   }
 
@@ -69,12 +72,33 @@
     return last;
   }
 
-  async function fetchCues(chapter, signal) {
+  async function fetchTimings(chapter, signal) {
     const response = await fetch(chapter.audio.cues, { signal });
     if (!response.ok) throw new Error('Sentence timings unavailable');
     const timing = await response.json();
     if (timing.audio !== recordingRevision(chapter) || !Array.isArray(timing.cues) || !timing.cues.length) throw new Error('Sentence timings out of date');
-    return timing.cues;
+    return timing;
+  }
+
+  function moveListeningPosition(timing, position) {
+    if (position.revision === timing.audio) {
+      return { ...position, paragraph: cueAt(timing.cues, position.seconds)?.[1] ?? position.paragraph };
+    }
+    const earlier = timing.previous?.[position.revision];
+    let newCue;
+    if (Array.isArray(earlier)) {
+      const oldCue = cueAt(earlier, position.seconds);
+      if (!oldCue) return;
+      const paragraph = oldCue[1];
+      let sentence = 0;
+      for (let i = earlier.indexOf(oldCue) - 1; earlier[i]?.[1] === paragraph; i--) sentence++;
+      const matches = timing.cues.filter(cue => cue[1] === paragraph);
+      newCue = matches[sentence] ?? matches[0];
+    } else if (position.source === timing.source) {
+      const matches = timing.cues.filter(cue => cue[1] === position.paragraph);
+      newCue = matches.find(cue => cue[2] === position.start) ?? matches[0];
+    }
+    if (newCue) return { ...position, revision: timing.audio, paragraph: newCue[1], seconds: newCue[0] };
   }
 
   function positionLabel(position) {
@@ -86,8 +110,7 @@
   async function positionDetails(chapter, position) {
     if (Number.isInteger(position.paragraph)) return position;
     try {
-      const cues = await fetchCues(chapter);
-      return { ...position, paragraph: cueAt(cues, position.seconds)?.[1] };
+      return moveListeningPosition(await fetchTimings(chapter), position) ?? position;
     } catch (_) {
       return position;
     }
@@ -103,7 +126,8 @@
     const source = chapter.audio.src;
     const revision = recordingRevision(chapter);
     const position = listeningPosition(chapter);
-    let resumeAt = position?.seconds ?? 0;
+    let previousPosition = position?.revision !== revision ? position : undefined;
+    let resumeAt = previousPosition ? 0 : position?.seconds ?? 0;
 
     const panel = document.createElement('section');
     panel.className = 'audiobook';
@@ -154,7 +178,7 @@
     const highlight = window.CSS?.highlights;
     const highlightName = 'audiobook-sentence';
     let cues = [], activeCue, activeParagraph, range, ready = false, sessionActive = false;
-    let lastSave = 0, lastSeconds = resumeAt, lastParagraph = position?.paragraph, fetchingCues = false;
+    let lastSave = 0, lastSeconds = resumeAt, lastParagraph = position?.paragraph, cueRequest, playbackRequest = 0;
     let failed = false, scrubbing = false, followFrame = 0, returnTimer = 0, lastScroll = scrollY;
     const observer = new MutationObserver(drawHighlight);
     const dockSize = new ResizeObserver(() => {
@@ -163,14 +187,15 @@
     dockSize.observe(dock);
 
     function setResumeLabel() {
-      if (resumeAt > 0) {
+      if (previousPosition) start.textContent = '繼續聽本章 · ' + positionLabel(previousPosition);
+      else if (resumeAt > 0) {
         const paragraph = cueAt(cues, resumeAt)?.[1] ?? lastParagraph;
         start.textContent = '繼續聽本章 · ' + positionLabel({ seconds: resumeAt, paragraph });
       } else start.textContent = '播放有聲書';
     }
 
     setResumeLabel();
-    if (resumeAt > 0 && !Number.isInteger(lastParagraph)) loadCues();
+    if (previousPosition || (resumeAt > 0 && !Number.isInteger(lastParagraph))) loadCues();
     speed.value = read(speedKey) || '1';
     if (!speed.value) speed.value = '1';
     audio.playbackRate = audio.defaultPlaybackRate = Number(speed.value);
@@ -275,11 +300,12 @@
       if (!ready) return;
       lastSave = Date.now();
       const seconds = audio.ended ? 0 : audio.currentTime;
-      const paragraph = seconds > 0 ? cueAt(cues, seconds)?.[1] : undefined;
+      const cue = seconds > 0 ? cueAt(cues, seconds) : undefined;
+      const paragraph = cue?.[1];
       if (seconds === lastSeconds && (paragraph === undefined || paragraph === lastParagraph)) return;
       lastSeconds = seconds;
       lastParagraph = paragraph;
-      save(key, JSON.stringify({ revision, seconds, paragraph, savedAt: lastSave }));
+      save(key, JSON.stringify({ revision, source: chapter.audio.source, seconds, paragraph, start: cue?.[2], savedAt: lastSave }));
     }
 
     function seek(seconds) {
@@ -320,22 +346,29 @@
       play.textContent = needsTap ? '播放' : '重試';
     }
 
-    async function loadCues() {
-      if (cues.length || fetchingCues) return;
-      fetchingCues = true;
-      try {
-        cues = await fetchCues(chapter, controller.signal);
+    function loadCues() {
+      if (cues.length) return;
+      cueRequest ??= fetchTimings(chapter, controller.signal).then(timing => {
+        cues = timing.cues;
+        if (previousPosition) {
+          const moved = moveListeningPosition(timing, previousPosition);
+          if (moved) {
+            lastSeconds = resumeAt = moved.seconds;
+            lastParagraph = moved.paragraph;
+          }
+          previousPosition = undefined;
+        }
         if (dock.hidden) setResumeLabel();
         updateCue();
         savePosition();
-      } catch (_) {
+      }).catch(() => {
         if (!controller.signal.aborted && !audio.error) status.textContent = '句子提示暫時無法載入。';
-      } finally {
-        fetchingCues = false;
-      }
+      }).finally(() => { cueRequest = undefined; });
+      return cueRequest;
     }
 
-    function startPlayback() {
+    async function startPlayback() {
+      const request = ++playbackRequest;
       status.textContent = '音訊載入中…';
       if (failed) {
         resumeAt = lastSeconds;
@@ -347,8 +380,17 @@
       dock.hidden = false;
       play.textContent = '暫停';
       lastScroll = scrollY;
+      if (previousPosition) {
+        await loadCues();
+        if (request !== playbackRequest || controller.signal.aborted) return;
+        if (previousPosition) {
+          showError();
+          status.textContent = '續聽位置暫時無法載入，請重試。';
+          return;
+        }
+      }
       audio.src = source;
-      audio.play().catch(showError);
+      audio.play().catch(error => { if (request === playbackRequest) showError(error); });
       loadCues();
     }
 
@@ -449,6 +491,7 @@
 
     function stopPlayback() {
       const moveFocus = !controller.signal.aborted && dock.contains(document.activeElement);
+      playbackRequest++;
       savePosition();
       resumeAt = lastSeconds;
       ready = false;

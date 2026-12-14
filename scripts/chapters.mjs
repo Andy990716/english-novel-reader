@@ -17,13 +17,14 @@ function chapterAudio(directory, id, chapter) {
   const timings = resolve(directory, base + '.json');
   if (!existsSync(timings)) return;
   const bytes = readFileSync(timings);
-  const { source, audio, cues, previous } = JSON.parse(bytes);
+  const { source, audio, cast, cues, previous } = JSON.parse(bytes);
   if (source !== narrationVersion(chapter)) return;
   const recording = resolve(directory, base + '.mp3');
   if (!existsSync(recording) || checksum(readFileSync(recording)) !== audio || !Array.isArray(cues) || !cues.length) {
     throw new Error(relative(root, timings) + ' has no matching audio and sentence timings. Regenerate the recording.');
   }
   const entry = { src: base + '.mp3?v=' + audio, cues: base + '.json?v=' + checksum(bytes) };
+  if (cast) entry.source = source;
   if (previous) entry.previous = Object.keys(previous);
   return entry;
 }
