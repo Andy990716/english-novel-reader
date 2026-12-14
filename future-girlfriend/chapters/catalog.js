@@ -66,8 +66,15 @@ window.NOVEL_CATALOG = [
   {
     "id": 8,
     "title": "I Want to Grow Up Faster",
-    "file": "chapters/chapter-008.js?v=0e735a18c73c",
+    "file": "chapters/chapter-008.js?v=6660d138bc0b",
     "titleZh": "我想快點長大",
     "image": "images/chapter-008.webp"
+  },
+  {
+    "id": 9,
+    "title": "Xia Jinshu’s Suspicions",
+    "file": "chapters/chapter-009.js?v=32f98b5ffa5f",
+    "titleZh": "夏瑾舒的懷疑",
+    "image": "images/chapter-009.webp"
   }
 ];

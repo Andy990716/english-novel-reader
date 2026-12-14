@@ -59,7 +59,7 @@ window.NovelReader.registerChapter({
         "“Okay.” Yunshen didn’t think much more about it. His mind went back to summer break and part-time jobs, and his eyes suddenly lit up. “Oh, Dad?”",
         "“What is it?”",
         "“Didn’t you say last night you’d get an English teacher to tutor me over the summer?”",
-        "“Mm.” Mingyuan laughed. “Get more than a hundred on the English exam and I won’t hire anyone, all right?”",
+        "“Mm.” Mingyuan laughed. “Get at least a hundred on the English exam and I won’t hire anyone, all right?”",
         "“No, no, let’s get one. I really do need help with English.” Just yesterday Yunshen had flatly refused the idea. Now he kept a perfectly straight face. “I just don’t think a teacher is right for me.”",
         "“With one-on-one lessons, sitting right in front of a teacher would make me so nervous I wouldn’t get much out of it.”",
         "“So...”",
