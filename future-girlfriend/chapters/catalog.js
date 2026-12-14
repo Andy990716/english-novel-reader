@@ -147,5 +147,17 @@ window.NOVEL_CATALOG = [
         "c371e0385c6d"
       ]
     }
+  },
+  {
+    "id": 11,
+    "title": "The Summer of Xia",
+    "file": "chapters/chapter-011.js?v=d8a5e173b89b",
+    "titleZh": "「夏」至",
+    "image": "images/chapter-011.webp",
+    "audio": {
+      "src": "audio/chapter-011.mp3?v=7e42c9dd8917",
+      "cues": "audio/chapter-011.json?v=e05a4e11671c",
+      "source": "84bb1149c765"
+    }
   }
 ];
