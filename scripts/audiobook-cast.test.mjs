@@ -58,6 +58,20 @@ test('named messages keep their written label and assign the message to its auth
   const plan = chapterNarration(book, makeChapter('[Song Yunshen: Go ahead.]'));
   assert.deepEqual(plan.sentences[0].pieces, [
     { text: 'Song Yunshen:', voice: 'af_heart' },
-    { text: 'Go ahead.', voice: 'am_michael' },
+    { text: 'Go ahead.', voice: 'am_michael', speed: 0.88 },
   ]);
+});
+
+test('slows only character speech from chapter four, without changing the displayed sentence or narrator pace', () => {
+  const paragraphs = ['Yunshen asked, “Are you coming?”', '“Sure,” Yunuo said.', 'She shut the door.'];
+  const earlier = chapterNarration(book, { ...makeChapter(...paragraphs), id: 2 });
+  const relaxed = chapterNarration(book, { ...makeChapter(...paragraphs), id: 4 });
+  assert.equal(earlier.source, relaxed.source);
+  assert.notEqual(earlier.cast, relaxed.cast);
+  assert.deepEqual(earlier.sentences.flatMap(s => s.pieces).map(p => p.speed), [undefined, undefined, undefined, undefined, undefined]);
+  assert.deepEqual(relaxed.sentences.flatMap(s => s.pieces).map(p => p.speed), [undefined, 0.88, 0.94, undefined, undefined]);
+  assert.equal(relaxed.sentences[0].transition, 0.05);
+  assert.equal(relaxed.sentences[1].transition, 0.05);
+  assert.equal(relaxed.sentences[2].transition, undefined);
+  assert.equal(earlier.sentences[0].transition, undefined);
 });

@@ -54,7 +54,10 @@ class SentenceCache:
 
     def get(self, piece, paragraph):
         text, voice = piece['text'], piece['voice']
-        digest = hashlib.sha256((voice + '\0' + text).encode('utf-8')).hexdigest()
+        speed = piece.get('speed', 1.0)
+        # Keep original cached narrator takes; different deliveries must never reuse one another.
+        cache_key = voice + '\0' + text if speed == 1.0 else f'{voice}\0speed={speed}\0{text}'
+        digest = hashlib.sha256(cache_key.encode('utf-8')).hexdigest()
         path = self.directory / (digest + '.pcm.z')
         try:
             pcm = zlib.decompress(path.read_bytes())
@@ -76,7 +79,7 @@ class SentenceCache:
             session = ort.InferenceSession(str(self.model), settings, providers=['CPUExecutionProvider'])
             self.narrator = Kokoro.from_session(session, str(self.voices))
 
-        samples, rate = self.narrator.create(text, voice=voice, lang=LANGUAGE)
+        samples, rate = self.narrator.create(text, voice=voice, lang=LANGUAGE, speed=speed)
         if rate != SAMPLE_RATE or not samples.size or not np.all(np.isfinite(samples)) or not np.any(samples):
             raise ValueError(f'No usable narration for paragraph {paragraph + 1}.')
         samples = np.array(samples, dtype=np.float32, copy=True)
@@ -136,7 +139,7 @@ def encode(source, recording, timings, cache, previous):
             cues.append([round(offset / SAMPLE_RATE, 3), line['paragraph'], line['start'], line['end']])
             for i, piece in enumerate(line['pieces']):
                 if i:
-                    transition = round(0.08 * SAMPLE_RATE)
+                    transition = round(line.get('transition', 0.08) * SAMPLE_RATE)
                     encoder.stdin.write(bytes(transition * 2))
                     offset += transition
                 pcm = cache.get(piece, line['paragraph'])

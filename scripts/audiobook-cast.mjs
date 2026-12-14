@@ -119,6 +119,8 @@ export function chapterNarration(book, chapter) {
   const patterns = speakerPatterns(book);
   const overrides = config.lines[book + ':' + chapter.id] ?? {};
   const sentences = [];
+  // This book’s dialogue mix starts at chapter 4; leave older editions unchanged.
+  const relaxedDialogue = book === 'future-girlfriend' && chapter.id >= 4;
   let paragraph = 0;
   for (const part of chapter.parts) {
     const quotes = attributePart(part.paragraphs, patterns, overrides);
@@ -129,7 +131,16 @@ export function chapterNarration(book, chapter) {
         if (!englishText.test(text)) continue;
         const start = index + segment.length - segment.trimStart().length;
         const end = start + text.length;
-        sentences.push({ paragraph, start, end, pieces: speechParts(prose, start, end, quotes[i]), pause: 0.15 });
+        const pieces = speechParts(prose, start, end, quotes[i]);
+        if (relaxedDialogue) {
+          for (const piece of pieces) {
+            if (piece.voice !== config.narrator) piece.speed = piece.voice.startsWith('am_') ? 0.88 : 0.94;
+          }
+        }
+        const sentence = { paragraph, start, end, pieces, pause: 0.15 };
+        // Shorten only the artificial gap between dialogue and attribution within a sentence.
+        if (pieces.length > 1 && pieces.some(piece => piece.speed)) sentence.transition = 0.05;
+        sentences.push(sentence);
       }
       if (sentences.at(-1)?.paragraph === paragraph) sentences.at(-1).pause = 0.30;
       paragraph++;
